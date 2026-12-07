@@ -144,7 +144,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/runtime@npm:^7.12.5, @babel/runtime@npm:^7.13.8, @babel/runtime@npm:^7.18.3, @babel/runtime@npm:^7.20.7, @babel/runtime@npm:^7.23.2, @babel/runtime@npm:^7.28.3, @babel/runtime@npm:^7.28.4, @babel/runtime@npm:^7.28.6, @babel/runtime@npm:^7.29.2, @babel/runtime@npm:^7.5.5, @babel/runtime@npm:^7.6.3, @babel/runtime@npm:^7.8.7, @babel/runtime@npm:^7.9.2":
+"@babel/runtime@npm:^7.12.5, @babel/runtime@npm:^7.13.8, @babel/runtime@npm:^7.18.3, @babel/runtime@npm:^7.20.7, @babel/runtime@npm:^7.23.2, @babel/runtime@npm:^7.28.4, @babel/runtime@npm:^7.28.6, @babel/runtime@npm:^7.29.2, @babel/runtime@npm:^7.5.5, @babel/runtime@npm:^7.6.3, @babel/runtime@npm:^7.8.7, @babel/runtime@npm:^7.9.2":
   version: 7.29.7
   resolution: "@babel/runtime@npm:7.29.7"
   checksum: 10c0/ca11572f7146b21e0bde6a9ed4bb6a89eafbee5f0944c7eb54d0d8a2dac962c33638a1d611e14faa71dfbb92b4b5f9236232208568a6b7d5c6f3f39ddb91771e
@@ -187,9 +187,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@churchapps/apphelper@npm:^1.15.6":
-  version: 1.15.6
-  resolution: "@churchapps/apphelper@npm:1.15.6"
+"@churchapps/apphelper@npm:^1.15.7":
+  version: 1.15.7
+  resolution: "@churchapps/apphelper@npm:1.15.7"
   dependencies:
     "@emotion/cache": "npm:^11.14.0"
     "@emotion/react": "npm:^11.14.0"
@@ -205,19 +205,14 @@ __metadata:
     "@lexical/table": "npm:^0.33.1"
     "@lexical/utils": "npm:^0.33.1"
     "@mui/icons-material": "npm:^7.3.11"
-    "@mui/lab": "npm:^7.0.0-beta.17"
     "@mui/material": "npm:^7.3.11"
     "@react-google-maps/api": "npm:^2.20.8"
-    axios: "npm:^1.16.0"
     cropperjs: "npm:^1.6.2"
-    date-fns: "npm:^4.1.0"
-    flexsearch: "npm:0.8.212"
     i18next: "npm:^26.0.10"
     i18next-browser-languagedetector: "npm:^8.2.1"
     i18next-chained-backend: "npm:^5.0.3"
     i18next-http-backend: "npm:^4.0.0"
     isomorphic-dompurify: "npm:^3.22.0"
-    jwt-decode: "npm:^4.0.0"
     lexical: "npm:^0.33.1"
     marked: "npm:^18.0.3"
     material-symbols: "npm:^0.33.0"
@@ -229,11 +224,8 @@ __metadata:
     react-cropper: "npm:^2.3.3"
     react-csv: "npm:^2.2.2"
     react-dnd: "npm:^16.0.1"
-    react-dnd-html5-backend: "npm:^16.0.1"
     react-ga4: "npm:^3.0.1"
-    react-google-charts: "npm:^5.2.1"
     react-i18next: "npm:^17.0.7"
-    react-to-print: "npm:^3.3.0"
     rrule: "npm:^2.8.1"
     slug: "npm:^11.0.0"
   peerDependencies:
@@ -251,13 +243,13 @@ __metadata:
       optional: true
     react-google-recaptcha:
       optional: true
-  checksum: 10c0/207ba080222b705c5f4a3f9d0522710950d6833582d620f67c35592142ba5952604f7f0db99f8f57a0713c26fdd958f24af076d7dac15b899efc9c43f3ca32cd
+  checksum: 10c0/a41791aaa963b6a81f5fc6e39bc07bc5ba0918321ec6e7b9667cc7d81a6402537ff92349879780f44d925f7459da11e5b8bbeb40d697a93c2275da6e44c97fc0
   languageName: node
   linkType: hard
 
-"@churchapps/helpers@npm:^2.18.1":
-  version: 2.18.1
-  resolution: "@churchapps/helpers@npm:2.18.1"
+"@churchapps/helpers@npm:^2.18.2":
+  version: 2.18.2
+  resolution: "@churchapps/helpers@npm:2.18.2"
   dependencies:
     dayjs: "npm:^1.11.20"
   peerDependencies:
@@ -265,7 +257,7 @@ __metadata:
   peerDependenciesMeta:
     rrule:
       optional: true
-  checksum: 10c0/6a8bded2e8515de111d070a12b87e73ee4d13ae7a7a6a7c34ddd3fda4bc09607f7a5c1136acce4831763b356b8a958a30a746dded6a1a3d13d668335f21243a3
+  checksum: 10c0/0287dc46f3aa1f477a5101fd44845aa90e2a5e457cdac8d2972954a949ab354d6be4489c76c3c04fde5086055105ca4405f32eae370055b6043e06f1df3ddf02
   languageName: node
   linkType: hard
 
@@ -1223,37 +1215,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@mui/lab@npm:^7.0.0-beta.17":
-  version: 7.0.0-beta.17
-  resolution: "@mui/lab@npm:7.0.0-beta.17"
-  dependencies:
-    "@babel/runtime": "npm:^7.28.3"
-    "@mui/system": "npm:^7.3.2"
-    "@mui/types": "npm:^7.4.6"
-    "@mui/utils": "npm:^7.3.2"
-    clsx: "npm:^2.1.1"
-    prop-types: "npm:^15.8.1"
-  peerDependencies:
-    "@emotion/react": ^11.5.0
-    "@emotion/styled": ^11.3.0
-    "@mui/material": ^7.3.2
-    "@mui/material-pigment-css": ^7.3.2
-    "@types/react": ^17.0.0 || ^18.0.0 || ^19.0.0
-    react: ^17.0.0 || ^18.0.0 || ^19.0.0
-    react-dom: ^17.0.0 || ^18.0.0 || ^19.0.0
-  peerDependenciesMeta:
-    "@emotion/react":
-      optional: true
-    "@emotion/styled":
-      optional: true
-    "@mui/material-pigment-css":
-      optional: true
-    "@types/react":
-      optional: true
-  checksum: 10c0/3b8b7d230934f96f71b4ecb2badcf2b4546a5bcc8ac6da296daa9f2fedd19e62e06bb740283eb7e3cf2710493c4981a7dae13d0d595d710c4313ec555521ac80
-  languageName: node
-  linkType: hard
-
 "@mui/material-nextjs@npm:^9.0.1":
   version: 9.0.1
   resolution: "@mui/material-nextjs@npm:9.0.1"
@@ -1353,7 +1314,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@mui/system@npm:^7.3.11, @mui/system@npm:^7.3.2":
+"@mui/system@npm:^7.3.11":
   version: 7.3.11
   resolution: "@mui/system@npm:7.3.11"
   dependencies:
@@ -1381,7 +1342,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@mui/types@npm:^7.4.12, @mui/types@npm:^7.4.6":
+"@mui/types@npm:^7.4.12":
   version: 7.4.12
   resolution: "@mui/types@npm:7.4.12"
   dependencies:
@@ -1395,7 +1356,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@mui/utils@npm:^7.3.11, @mui/utils@npm:^7.3.2":
+"@mui/utils@npm:^7.3.11":
   version: 7.3.11
   resolution: "@mui/utils@npm:7.3.11"
   dependencies:
@@ -3112,7 +3073,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"axios@npm:^1.16.0, axios@npm:^1.20.0":
+"axios@npm:^1.20.0":
   version: 1.20.0
   resolution: "axios@npm:1.20.0"
   dependencies:
@@ -4234,13 +4195,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"flexsearch@npm:0.8.212":
-  version: 0.8.212
-  resolution: "flexsearch@npm:0.8.212"
-  checksum: 10c0/557a320fe028e694579d9f3f4cacd6acab6bcfa9101a63dbacf23ddbc872310a3370586a12007cf080ed2dfe3c99e6b21dd1e83697f2b4734722fbd43285d782
-  languageName: node
-  linkType: hard
-
 "follow-redirects@npm:^1.16.0":
   version: 1.16.2
   resolution: "follow-redirects@npm:1.16.2"
@@ -5170,13 +5124,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"jwt-decode@npm:^4.0.0":
-  version: 4.0.0
-  resolution: "jwt-decode@npm:4.0.0"
-  checksum: 10c0/de75bbf89220746c388cf6a7b71e56080437b77d2edb29bae1c2155048b02c6b8c59a3e5e8d6ccdfd54f0b8bda25226e491a4f1b55ac5f8da04cfbadec4e546c
-  languageName: node
-  linkType: hard
-
 "kdbush@npm:^4.0.2":
   version: 4.1.0
   resolution: "kdbush@npm:4.1.0"
@@ -5197,8 +5144,8 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "lesson-app@workspace:."
   dependencies:
-    "@churchapps/apphelper": "npm:^1.15.6"
-    "@churchapps/helpers": "npm:^2.18.1"
+    "@churchapps/apphelper": "npm:^1.15.7"
+    "@churchapps/helpers": "npm:^2.18.2"
     "@mui/icons-material": "npm:^7.3.11"
     "@mui/material": "npm:^7.3.11"
     "@mui/material-nextjs": "npm:^9.0.1"
@@ -6118,15 +6065,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-dnd-html5-backend@npm:^16.0.1":
-  version: 16.0.1
-  resolution: "react-dnd-html5-backend@npm:16.0.1"
-  dependencies:
-    dnd-core: "npm:^16.0.1"
-  checksum: 10c0/6e4b632a11e20211d71f5f3bedadf13ecec2fa73372fde388619838294b1375f15b717d1ce128e12c872ff7b15c32d26761d2026b33c14fc55e4fd5477c15289
-  languageName: node
-  linkType: hard
-
 "react-dnd@npm:^16.0.1":
   version: 16.0.1
   resolution: "react-dnd@npm:16.0.1"
@@ -6178,16 +6116,6 @@ __metadata:
   version: 3.0.1
   resolution: "react-ga4@npm:3.0.1"
   checksum: 10c0/b50437101057faf3ba1dff3e5646f0f5111731f7b752a6031b7ac4088306e6afa2629397fa208370e6c0d108cb42a7925c17a924354f9556e5d278b96f3617dc
-  languageName: node
-  linkType: hard
-
-"react-google-charts@npm:^5.2.1":
-  version: 5.2.1
-  resolution: "react-google-charts@npm:5.2.1"
-  peerDependencies:
-    react: ">=16.3.0"
-    react-dom: ">=16.3.0"
-  checksum: 10c0/de9e4a685a7f0db37a2b89fc91e88a702b56819d59f1f2a9f02b8fa94604964cf1e7f59223332220548ebfd04f5e27e3a4b8f4a8842c87f5d5634eb23da1ff2a
   languageName: node
   linkType: hard
 
