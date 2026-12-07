@@ -20,7 +20,7 @@
     "analyze": "ANALYZE=true next build",
     "analyze:server": "ANALYZE=true BUNDLE_ANALYZE=server next build",
     "analyze:browser": "ANALYZE=true BUNDLE_ANALYZE=browser next build",
-    "postinstall": "copyfiles -a -f node_modules/@churchapps/apphelper/dist/public/locales/** public/apphelper/locales && copyfiles -a -f node_modules/@churchapps/apphelper/dist/public/css/** public/apphelper/css"
+    "postinstall": "node -e \"const fs=require('fs');for(const d of ['locales','css']){const s='node_modules/@churchapps/apphelper/dist/public/'+d,t='public/apphelper/'+d;fs.mkdirSync(t,{recursive:true});for(const f of fs.readdirSync(s,{withFileTypes:true}))if(f.isFile())fs.copyFileSync(s+'/'+f.name,t+'/'+f.name)}\""
   },
   "engines": {
     "node": ">=24.0.0"
@@ -74,7 +74,6 @@
     "@types/react-simple-maps": "^3.0.6",
     "@typescript-eslint/eslint-plugin": "^8.59.2",
     "@typescript-eslint/parser": "^8.59.2",
-    "copyfiles": "^2.4.1",
     "eslint": "^9.39.4",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",
