@@ -3,7 +3,7 @@ import type { AxiosProgressEvent } from "axios";
 import { useEffect, useState } from "react";
 import { Box, LinearProgress, Typography, Button } from "@mui/material";
 import { CloudUpload as CloudUploadIcon } from "@mui/icons-material";
-import { ApiHelper, FileInterface, PresignedUploadInterface } from "@/helpers";
+import { ApiHelper, buildPresignedFormData, FileInterface, PresignedUploadInterface } from "@/helpers";
 
 interface Props {
   resourceId: string;
@@ -42,12 +42,7 @@ export function BulkFileUpload(props: Props) {
 
   //This will throw a CORS error if ran from localhost
   const postPresignedFile = (presigned: PresignedUploadInterface, uploadedFile: File, index: number) => {
-    const formData = new FormData();
-    formData.append("acl", "public-read");
-    formData.append("Content-Type", uploadedFile.type);
-
-    for (const property in presigned.fields) formData.append(property, presigned.fields[property]);
-    formData.append("file", uploadedFile);
+    const formData = buildPresignedFormData(presigned.fields, uploadedFile);
 
     const completedPercent = Math.round((index / uploadedFiles!.length) * 100);
 
