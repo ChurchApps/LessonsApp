@@ -4,3 +4,4 @@ export { Permissions } from "./Permissions";
 
 export * from "./interfaces";
 export { CustomizationHelper } from "./CustomizationHelper";
+export { buildPresignedFormData } from "./presignedFormData";
