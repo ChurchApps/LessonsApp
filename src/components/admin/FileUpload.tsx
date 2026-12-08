@@ -3,7 +3,7 @@ import type { AxiosProgressEvent } from "axios";
 import { useEffect, useState } from "react";
 import { Box, LinearProgress, Typography, Paper, Button } from "@mui/material";
 import { UploadFile as UploadFileIcon } from "@mui/icons-material";
-import { ApiHelper, FileInterface, PresignedUploadInterface } from "@/helpers";
+import { ApiHelper, buildPresignedFormData, FileInterface, PresignedUploadInterface } from "@/helpers";
 
 interface Props {
   resourceId?: string;
@@ -81,13 +81,9 @@ export function FileUpload(props: Props) {
   //This will throw a CORS error if ran from localhost
   const postPresignedFile = (presigned: PresignedUploadInterface) => {
     if (!presigned?.url) { console.error("Invalid presigned response - missing URL"); return Promise.reject(new Error("Invalid presigned response")); }
-    const formData = new FormData();
-    formData.append("acl", "public-read");
-    formData.append("Content-Type", uploadedFile.type);
-    for (const property in presigned.fields) formData.append(property, presigned.fields[property]);
     const f = document.getElementById("fileUpload") as HTMLInputElement;
     if (!f || !f.files || !f.files[0]) { console.error("File input not found or no file selected"); return Promise.reject(new Error("No file selected")); }
-    formData.append("file", f.files[0]);
+    const formData = buildPresignedFormData(presigned.fields, f.files[0]);
 
     const axiosConfig = {
       headers: { "Content-Type": "multipart/form-data" },
