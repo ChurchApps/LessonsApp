@@ -75,10 +75,12 @@
       "cover": "İşlem ücretlerini karşılamak için {} ekleyerek bağışınızın %100'ünü tutmanızı sağlayacağım.",
       "donate": "Bağış Yap",
       "editRecurring": "Tekrarlayan Bağışı Düzenle",
+      "enterNewCard": "Yeni kart girin",
       "fees": "{} işlem ücretleri uygulanır.",
       "frequency": "Frekans",
       "fund": "Fon",
       "funds": "Fonlar",
+      "loginToManage": "Mevcut bağışları yönetmek için giriş yapın",
       "make": "Bağış Yap",
       "makeRecurring": "Tekrarlayan Bağış Yap",
       "method": "Yöntem",
@@ -88,6 +90,7 @@
       "preview": "Bağış Önizlemesi",
       "quarterly": "Üç Aylık",
       "recurringUpdated": "Tekrarlayan bağış güncellendi.",
+      "saveCard": "Bu kartı gelecekteki bağışlar için kaydet",
       "startDate": "Başlangıç Tarihi",
       "thankYou": "Bağışınız için teşekkür ederiz!",
       "tooLow": "Bağış tutarı 0,50 USD'den fazla olmalıdır",
@@ -97,6 +100,7 @@
         "email": "Lütfen e-posta adresinizi girin.",
         "firstName": "Lütfen adınızı girin.",
         "lastName": "Lütfen soyadınızı girin.",
+        "negativeAmount": "Tutar negatif olamaz.",
         "validEmail": "Lütfen geçerli bir e-posta adresi girin."
       },
       "walletFailed": "Wallet payment could not be completed. Please try again.",
@@ -145,8 +149,10 @@
       "addBank": "Banka Hesabı Ekle",
       "addCard": "Kart Ekle",
       "confirmDelete": "Bu ödeme yöntemini silmek istediğinizden emin misiniz?",
+      "deleteFailed": "Ödeme yöntemi silinemedi. Lütfen tekrar deneyin.",
       "deleted": "Ödeme yöntemi silindi.",
-      "noMethod": "No Method",
+      "inUse": "Bu ödeme yöntemi düzenli bir bağış tarafından kullanılıyor. Bağışı başka bir ödeme yöntemine taşıyın, ardından bunu silin.",
+      "noSavedMethods": "Kayıtlı ödeme yöntemi yok.",
       "verify": "Hesabı Doğrula"
     },
     "paypal": {
@@ -238,12 +244,20 @@
   },
   "formSubmissionEdit": {
     "back": "Geri",
+    "captchaRequired": "Lütfen reCAPTCHA doğrulamasını tamamlayın",
+    "chooseFile": "Dosya Seç",
     "confirmDelete": "Bu form verilerini silmek istediğinizden emin misiniz?",
     "continue": "Devam",
     "editForm": "Formu Düzenle",
+    "fileHelp": "PDF, JPG veya PNG, en fazla 10 MB.",
+    "fileTooLarge": "Dosya en fazla 10 MB olmalıdır.",
+    "fileTypeError": "Lütfen bir PDF, JPG veya PNG dosyası seçin.",
     "isRequired": "gereklidir",
+    "removeFile": "Kaldır",
     "stepProgress": "{current} / {total}",
-    "submit": "Gönder"
+    "submit": "Gönder",
+    "uploadFailed": "Dosya yüklenemedi. Lütfen tekrar deneyin.",
+    "uploadsUnavailable": "Bu form için dosya yükleme şu anda kullanılamıyor."
   },
   "gallery": {
     "aspectRatio": "En Boy Oranı",
@@ -261,12 +275,19 @@
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
     "email": "Email",
+    "emailCode": "Bana e-postayla kod gönder",
+    "emailCodeInstructions": "E-posta adresinizi girin, giriş yapmanız için size 6 haneli bir kod gönderelim.",
+    "emailCodeTitle": "Kodla Giriş Yap",
     "enterCode": "Doğrulama Kodunu Girin",
     "enterCodeInstructions": "Size az önce e-postayla gönderdiğimiz 6 haneli kodu girin.",
     "expiredLink": "Mevcut bağlantı süresi dolmuş.",
     "forgot": "Şifremi Unuttum",
     "goLogin": "Go to Login",
     "login": "Giriş Yap",
+    "mfaCode": "Kod",
+    "mfaInstructions": "Kimlik doğrulama uygulamanızdaki 6 haneli kodu veya yedek kodlarınızdan birini girin.",
+    "mfaInvalid": "Bu kod çalışmadı. Lütfen tekrar deneyin.",
+    "mfaTitle": "İki Adımlı Giriş",
     "noAcc": "Hesabınız yok mu?",
     "noAccountFound": "Bu e-posta ile hesap bulunamadı. Devam etmek için lütfen kayıt olun.",
     "or": "or",
@@ -279,12 +300,15 @@
     "resetInstructions": "Şifre sıfırlaması istemek için e-posta adresinizi girin.",
     "resetPassword": "Şifreyi Sıfırla",
     "resetSent": "Password reset email sent!",
+    "sendCode": "Kod Gönder",
     "setPassword": "Şifre Belirle",
     "signIn": "Giriş Yap",
     "signInTitle": "Lütfen Giriş Yapın",
+    "usePassword": "Şifreyle giriş yap",
     "validate": {
       "code": "6 haneli kodu girin.",
       "email": "Lütfen geçerli bir e-posta adresi girin.",
+      "emailCode": "Bu kod çalışmadı veya süresi doldu. Lütfen tekrar deneyin ya da yeni bir kod isteyin.",
       "firstName": "Lütfen adınızı girin.",
       "invalid": "Geçersiz giriş. Lütfen e-postanız veya şifrenizi kontrol edin.",
       "lastName": "Lütfen soyadınızı girin.",
@@ -320,6 +344,14 @@
   "notes": {
     "comment": "yorum",
     "comments": "yorumlar",
+    "confirmDelete": "Bu not silinsin mi? Bu işlem geri alınamaz.",
+    "deletedNote": "Silinmiş not",
+    "deletedNoteBy": "{name} notu, {posted} · silindi {deleted}",
+    "editedViewHistory": "(düzenlendi · geçmişi görüntüle)",
+    "formatBold": "Kalın",
+    "formatBullets": "Madde işaretli liste",
+    "formatItalic": "İtalik",
+    "formatNumbered": "Numaralı liste",
     "notes": "Notlar",
     "notifyOff": "Notify Off",
     "notifyOn": "Notify On",
@@ -328,7 +360,8 @@
     "validate": {
       "content": "Lütfen bir not girin."
     },
-    "viewAll": "View all"
+    "viewAll": "View all",
+    "viewHistory": "Geçmişi görüntüle"
   },
   "person": {
     "email": "Email",
@@ -382,6 +415,14 @@
     },
     "zip": "Posta Kodu / Posta Kodu"
   },
+  "sermon": {
+    "back": "Geri",
+    "download": "İndir",
+    "linkCopied": "Bağlantı kopyalandı",
+    "playlists": "Çalma listeleri",
+    "share": "Paylaş",
+    "unableToShare": "Paylaşılamadı"
+  },
   "stockPhotos": {
     "photoBy": "Fotoğraf:",
     "providedBy": "Stok fotoğraflar tarafından sağlanmıştır"
@@ -402,15 +443,21 @@
     "required": "Bu alan zorunludur"
   },
   "wrapper": {
+    "allCaughtUp": "Hepsini gördünüz!",
     "chatWith": "Chat with",
+    "clearAll": "Tümünü Temizle",
+    "clearAllNotificationsConfirm": "Tüm bildirimler temizlensin mi?",
     "currentChurch": "Mevcut kilise",
     "deleteChurch": "Delete",
+    "deleteNotification": "Bildirimi sil",
     "editAccount": "Hesabı Düzenle",
     "editChurchProfile": "Kilise Profilini Düzenle",
     "editProfile": "Profili Düzenle",
     "logout": "Logout",
     "messages": "Messages",
+    "newBadge": "Yeni",
     "newPrivateMessage": "Yeni Özel Mesaj",
+    "noNotifications": "Bildirim yok",
     "notifications": "Notifications",
     "privateConversation": "Private Conversation",
     "privateMessage": "Özel Mesaj",
@@ -419,6 +466,7 @@
     "support": "Support",
     "sureRemoveChurch": "Are you sure you wish to delete this church? You no longer will be a member of {}.",
     "switchApp": "Switch App",
-    "switchChurch": "Switch Church"
+    "switchChurch": "Switch Church",
+    "viewDetails": "Ayrıntıları Görüntüle"
   }
 }

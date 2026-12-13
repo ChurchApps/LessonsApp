@@ -75,10 +75,12 @@
       "cover": "Я щедро додам {} для покриття комісій транзакцій, щоб ви могли зберегти 100% своєї пожертви.",
       "donate": "Пожертвувати",
       "editRecurring": "Редагувати періодичну пожертву",
+      "enterNewCard": "Введіть нову картку",
       "fees": "Застосовуються комісії за транзакції {}.",
       "frequency": "Частота",
       "fund": "Фонд",
       "funds": "Фонди",
+      "loginToManage": "Увійдіть, щоб керувати наявними пожертвами",
       "make": "Зробити пожертву",
       "makeRecurring": "Зробити періодичну пожертву",
       "method": "Метод",
@@ -88,6 +90,7 @@
       "preview": "Попередній перегляд пожертви",
       "quarterly": "Поквартально",
       "recurringUpdated": "Періодичну пожертву оновлено.",
+      "saveCard": "Зберегти цю картку для майбутніх пожертв",
       "startDate": "Дата початку",
       "thankYou": "Дякуємо за вашу пожертву!",
       "tooLow": "Сума пожертви повинна бути більша за $0,50",
@@ -97,6 +100,7 @@
         "email": "Будь ласка, введіть свою адресу електронної пошти.",
         "firstName": "Будь ласка, введіть своє ім'я.",
         "lastName": "Будь ласка, введіть своє прізвище.",
+        "negativeAmount": "Сума не може бути від'ємною.",
         "validEmail": "Будь ласка, введіть дійсну адресу електронної пошти."
       },
       "walletFailed": "Wallet payment could not be completed. Please try again.",
@@ -145,8 +149,10 @@
       "addBank": "Додати банківський рахунок",
       "addCard": "Додати карту",
       "confirmDelete": "Ви впевнені, що хочете видалити цей спосіб оплати?",
+      "deleteFailed": "Не вдалося видалити спосіб оплати. Будь ласка, спробуйте ще раз.",
       "deleted": "Спосіб оплати видалено.",
-      "noMethod": "No Method",
+      "inUse": "Цей спосіб оплати використовується для регулярної пожертви. Перенесіть пожертву на інший спосіб оплати, а потім видаліть цей.",
+      "noSavedMethods": "Немає збережених способів оплати.",
       "verify": "Перевірити рахунок"
     },
     "paypal": {
@@ -238,12 +244,20 @@
   },
   "formSubmissionEdit": {
     "back": "Назад",
+    "captchaRequired": "Будь ласка, пройдіть перевірку reCAPTCHA",
+    "chooseFile": "Вибрати файл",
     "confirmDelete": "Ви впевнені, що хочете видалити ці дані форми?",
     "continue": "Продовжити",
     "editForm": "Редагувати форму",
+    "fileHelp": "PDF, JPG або PNG, до 10 МБ.",
+    "fileTooLarge": "Розмір файлу не повинен перевищувати 10 МБ.",
+    "fileTypeError": "Виберіть файл PDF, JPG або PNG.",
     "isRequired": "обов'язково",
+    "removeFile": "Видалити",
     "stepProgress": "{current} з {total}",
-    "submit": "Надіслати"
+    "submit": "Надіслати",
+    "uploadFailed": "Не вдалося завантажити файл. Будь ласка, спробуйте ще раз.",
+    "uploadsUnavailable": "Завантаження файлів для цієї форми зараз недоступне."
   },
   "gallery": {
     "aspectRatio": "Співвідношення сторін",
@@ -261,12 +275,19 @@
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
     "email": "Email",
+    "emailCode": "Надіслати код на пошту",
+    "emailCodeInstructions": "Введіть свою електронну адресу, і ми надішлемо вам 6-значний код для входу.",
+    "emailCodeTitle": "Вхід за допомогою коду",
     "enterCode": "Введіть код підтвердження",
     "enterCodeInstructions": "Введіть 6-значний код, який ми щойно надіслали вам електронною поштою.",
     "expiredLink": "Поточне посилання закінчилось.",
     "forgot": "Забув пароль",
     "goLogin": "Go to Login",
     "login": "Вхід",
+    "mfaCode": "Код",
+    "mfaInstructions": "Введіть 6-значний код із застосунку автентифікації або один із резервних кодів.",
+    "mfaInvalid": "Цей код не спрацював. Спробуйте ще раз.",
+    "mfaTitle": "Двофакторний вхід",
     "noAcc": "Немаєте облікового запису?",
     "noAccountFound": "Обліковий запис із цією електронною адресою не знайдено. Зареєструйтеся, щоб продовжити.",
     "or": "or",
@@ -279,12 +300,15 @@
     "resetInstructions": "Введіть свою адресу електронної пошти, щоб запросити скидання пароля.",
     "resetPassword": "Скинути пароль",
     "resetSent": "Password reset email sent!",
+    "sendCode": "Надіслати код",
     "setPassword": "Встановити пароль",
     "signIn": "Вхід",
     "signInTitle": "Будь ласка, увійдіть",
+    "usePassword": "Увійти з паролем",
     "validate": {
       "code": "Введіть 6-значний код.",
       "email": "Будь ласка, введіть дійсну адресу електронної пошти.",
+      "emailCode": "Цей код не спрацював або термін його дії минув. Спробуйте ще раз або запросіть новий код.",
       "firstName": "Будь ласка, введіть своє ім'я.",
       "invalid": "Невірний вхід. Будь ласка, перевірте свою електронну пошту або пароль.",
       "lastName": "Будь ласка, введіть своє прізвище.",
@@ -320,6 +344,14 @@
   "notes": {
     "comment": "коментар",
     "comments": "коментарі",
+    "confirmDelete": "Видалити цю нотатку? Цю дію не можна скасувати.",
+    "deletedNote": "Видалена нотатка",
+    "deletedNoteBy": "Нотатка від {name}, {posted} · видалено {deleted}",
+    "editedViewHistory": "(змінено · переглянути історію)",
+    "formatBold": "Жирний",
+    "formatBullets": "Маркований список",
+    "formatItalic": "Курсив",
+    "formatNumbered": "Нумерований список",
     "notes": "Примітки",
     "notifyOff": "Notify Off",
     "notifyOn": "Notify On",
@@ -328,7 +360,8 @@
     "validate": {
       "content": "Будь ласка, введіть примітку."
     },
-    "viewAll": "View all"
+    "viewAll": "View all",
+    "viewHistory": "Переглянути історію"
   },
   "person": {
     "email": "Email",
@@ -382,6 +415,14 @@
     },
     "zip": "Поштовий індекс / Поштовий код"
   },
+  "sermon": {
+    "back": "Назад",
+    "download": "Завантажити",
+    "linkCopied": "Посилання скопійовано",
+    "playlists": "Плейлисти",
+    "share": "Поділитися",
+    "unableToShare": "Не вдалося поділитися"
+  },
   "stockPhotos": {
     "photoBy": "Фото від:",
     "providedBy": "Стокові фотографії надані"
@@ -402,15 +443,21 @@
     "required": "Це поле є обов'язковим"
   },
   "wrapper": {
+    "allCaughtUp": "Ви все переглянули!",
     "chatWith": "Chat with",
+    "clearAll": "Очистити все",
+    "clearAllNotificationsConfirm": "Очистити всі сповіщення?",
     "currentChurch": "Поточна церква",
     "deleteChurch": "Delete",
+    "deleteNotification": "Видалити сповіщення",
     "editAccount": "Редагувати обліковий запис",
     "editChurchProfile": "Редагувати профіль у церкві",
     "editProfile": "Редагувати профіль",
     "logout": "Logout",
     "messages": "Messages",
+    "newBadge": "Нове",
     "newPrivateMessage": "Нове приватне повідомлення",
+    "noNotifications": "Немає сповіщень",
     "notifications": "Notifications",
     "privateConversation": "Private Conversation",
     "privateMessage": "Приватне повідомлення",
@@ -419,6 +466,7 @@
     "support": "Support",
     "sureRemoveChurch": "Are you sure you wish to delete this church? You no longer will be a member of {}.",
     "switchApp": "Switch App",
-    "switchChurch": "Switch Church"
+    "switchChurch": "Switch Church",
+    "viewDetails": "Докладніше"
   }
 }

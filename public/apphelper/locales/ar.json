@@ -75,10 +75,12 @@
       "cover": "سأضيف {} بسخاء لتغطية رسوم المعاملات حتى تحتفظ بنسبة 100٪ من تبرعي.",
       "donate": "تبرع",
       "editRecurring": "تعديل التبرع المتكرر",
+      "enterNewCard": "أدخل بطاقة جديدة",
       "fees": "يتم تطبيق رسوم معاملات {}.",
       "frequency": "التكرار",
       "fund": "صندوق",
       "funds": "الأموال",
+      "loginToManage": "سجّل الدخول لإدارة التبرعات الحالية",
       "make": "تقديم تبرع",
       "makeRecurring": "تقديم تبرع متكرر",
       "method": "الطريقة",
@@ -88,6 +90,7 @@
       "preview": "معاينة التبرع",
       "quarterly": "ربع سنوي",
       "recurringUpdated": "تم تحديث التبرع المتكرر.",
+      "saveCard": "احفظ هذه البطاقة للتبرعات المستقبلية",
       "startDate": "تاريخ البداية",
       "thankYou": "شكراً لتبرعك!",
       "tooLow": "يجب أن يكون مبلغ التبرع أكثر من 0.50 دولار",
@@ -97,6 +100,7 @@
         "email": "يرجى إدخال عنوان بريدك الإلكتروني.",
         "firstName": "يرجى إدخال اسمك الأول.",
         "lastName": "يرجى إدخال اسمك الأخير.",
+        "negativeAmount": "لا يمكن أن يكون المبلغ سالبًا.",
         "validEmail": "يرجى إدخال عنوان بريد إلكتروني صحيح."
       },
       "walletFailed": "Wallet payment could not be completed. Please try again.",
@@ -145,8 +149,10 @@
       "addBank": "إضافة حساب بنكي",
       "addCard": "إضافة بطاقة",
       "confirmDelete": "هل أنت متأكد من رغبتك في حذف طريقة الدفع هذه؟",
+      "deleteFailed": "فشل حذف طريقة الدفع. يرجى المحاولة مرة أخرى.",
       "deleted": "تم حذف طريقة الدفع.",
-      "noMethod": "No Method",
+      "inUse": "طريقة الدفع هذه مستخدمة في تبرع متكرر. انقل التبرع إلى طريقة دفع أخرى، ثم احذف هذه الطريقة.",
+      "noSavedMethods": "لا توجد طرق دفع محفوظة.",
       "verify": "التحقق من الحساب"
     },
     "paypal": {
@@ -238,12 +244,20 @@
   },
   "formSubmissionEdit": {
     "back": "رجوع",
+    "captchaRequired": "يرجى إكمال التحقق من reCAPTCHA",
+    "chooseFile": "اختر ملفًا",
     "confirmDelete": "هل أنت متأكد من رغبتك في حذف بيانات النموذج هذه؟",
     "continue": "متابعة",
     "editForm": "تعديل النموذج",
+    "fileHelp": "PDF أو JPG أو PNG، بحد أقصى 10 ميغابايت.",
+    "fileTooLarge": "يجب أن يكون حجم الملف 10 ميغابايت أو أقل.",
+    "fileTypeError": "يرجى اختيار ملف PDF أو JPG أو PNG.",
     "isRequired": "مطلوب",
+    "removeFile": "إزالة",
     "stepProgress": "{current} من {total}",
-    "submit": "إرسال"
+    "submit": "إرسال",
+    "uploadFailed": "تعذر رفع الملف. يرجى المحاولة مرة أخرى.",
+    "uploadsUnavailable": "رفع الملفات غير متاح لهذا النموذج حاليًا."
   },
   "gallery": {
     "aspectRatio": "نسبة العرض إلى الارتفاع",
@@ -261,12 +275,19 @@
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
     "email": "البريد الإلكتروني",
+    "emailCode": "أرسل لي رمزًا عبر البريد الإلكتروني",
+    "emailCodeInstructions": "أدخل بريدك الإلكتروني وسنرسل لك رمزًا مكونًا من 6 أرقام لتسجيل الدخول.",
+    "emailCodeTitle": "تسجيل الدخول باستخدام رمز",
     "enterCode": "أدخل رمز التحقق",
     "enterCodeInstructions": "أدخل الرمز المكون من 6 أرقام الذي أرسلناه إليك للتو عبر البريد الإلكتروني.",
     "expiredLink": "الرابط الحالي منتهي الصلاحية.",
     "forgot": "هل نسيت كلمة المرور",
     "goLogin": "Go to Login",
     "login": "تسجيل الدخول",
+    "mfaCode": "الرمز",
+    "mfaInstructions": "أدخل الرمز المكوّن من 6 أرقام من تطبيق المصادقة، أو أحد رموزك الاحتياطية.",
+    "mfaInvalid": "لم يعمل هذا الرمز. يرجى المحاولة مرة أخرى.",
+    "mfaTitle": "تسجيل الدخول بخطوتين",
     "noAcc": "ليس لديك حساب؟",
     "noAccountFound": "لم يتم العثور على حساب بهذا البريد الإلكتروني. يرجى التسجيل للمتابعة.",
     "or": "or",
@@ -279,12 +300,15 @@
     "resetInstructions": "أدخل عنوان بريدك الإلكتروني لطلب إعادة تعيين كلمة المرور.",
     "resetPassword": "إعادة تعيين كلمة المرور",
     "resetSent": "Password reset email sent!",
+    "sendCode": "إرسال الرمز",
     "setPassword": "تعيين كلمة المرور",
     "signIn": "تسجيل الدخول",
     "signInTitle": "يرجى تسجيل الدخول",
+    "usePassword": "تسجيل الدخول بكلمة المرور",
     "validate": {
       "code": "يرجى إدخال الرمز المكون من 6 أرقام.",
       "email": "يرجى إدخال عنوان بريد إلكتروني صحيح.",
+      "emailCode": "هذا الرمز غير صالح أو انتهت صلاحيته. يرجى المحاولة مرة أخرى أو طلب رمز جديد.",
       "firstName": "يرجى إدخال اسمك الأول.",
       "invalid": "تسجيل دخول غير صحيح. يرجى التحقق من بريدك الإلكتروني أو كلمة المرور.",
       "lastName": "يرجى إدخال اسمك الأخير.",
@@ -320,6 +344,14 @@
   "notes": {
     "comment": "تعليق",
     "comments": "تعليقات",
+    "confirmDelete": "هل تريد حذف هذه الملاحظة؟ لا يمكن التراجع عن ذلك.",
+    "deletedNote": "ملاحظة محذوفة",
+    "deletedNoteBy": "ملاحظة من {name}، {posted} · حُذفت {deleted}",
+    "editedViewHistory": "(معدّلة · عرض السجل)",
+    "formatBold": "غامق",
+    "formatBullets": "قائمة نقطية",
+    "formatItalic": "مائل",
+    "formatNumbered": "قائمة مرقمة",
     "notes": "ملاحظات",
     "notifyOff": "Notify Off",
     "notifyOn": "Notify On",
@@ -328,7 +360,8 @@
     "validate": {
       "content": "يرجى إدخال ملاحظة."
     },
-    "viewAll": "View all"
+    "viewAll": "View all",
+    "viewHistory": "عرض السجل"
   },
   "person": {
     "email": "البريد الإلكتروني",
@@ -382,6 +415,14 @@
     },
     "zip": "الرمز البريدي"
   },
+  "sermon": {
+    "back": "رجوع",
+    "download": "تنزيل",
+    "linkCopied": "تم نسخ الرابط",
+    "playlists": "قوائم التشغيل",
+    "share": "مشاركة",
+    "unableToShare": "تعذرت المشاركة"
+  },
   "stockPhotos": {
     "photoBy": "الصورة بواسطة:",
     "providedBy": "صور المخزون المقدمة من قبل"
@@ -402,15 +443,21 @@
     "required": "هذا الحقل مطلوب"
   },
   "wrapper": {
+    "allCaughtUp": "لقد اطلعت على كل شيء!",
     "chatWith": "Chat with",
+    "clearAll": "مسح الكل",
+    "clearAllNotificationsConfirm": "هل تريد مسح جميع الإشعارات؟",
     "currentChurch": "الكنيسة الحالية",
     "deleteChurch": "Delete",
+    "deleteNotification": "حذف الإشعار",
     "editAccount": "تعديل الحساب",
     "editChurchProfile": "تعديل ملف الكنيسة الشخصي",
     "editProfile": "تعديل الملف الشخصي",
     "logout": "Logout",
     "messages": "Messages",
+    "newBadge": "جديد",
     "newPrivateMessage": "رسالة خاصة جديدة",
+    "noNotifications": "لا توجد إشعارات",
     "notifications": "Notifications",
     "privateConversation": "Private Conversation",
     "privateMessage": "رسالة خاصة",
@@ -419,6 +466,7 @@
     "support": "Support",
     "sureRemoveChurch": "Are you sure you wish to delete this church? You no longer will be a member of {}.",
     "switchApp": "Switch App",
-    "switchChurch": "Switch Church"
+    "switchChurch": "Switch Church",
+    "viewDetails": "عرض التفاصيل"
   }
 }

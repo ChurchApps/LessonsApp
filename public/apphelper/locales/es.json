@@ -75,10 +75,12 @@
       "cover": "Generosamente agregaré {} para cubrir las tarifas de transacción para que pueda mantener el 100% de mi donación.",
       "donate": "Donar",
       "editRecurring": "Editar Donación Recurrente",
+      "enterNewCard": "Introducir nueva tarjeta",
       "fees": "Se aplican tarifas de transacción de {}.",
       "frequency": "Frecuencia",
       "fund": "Fondo",
       "funds": "Fondos",
+      "loginToManage": "Inicia sesión para administrar las donaciones existentes",
       "make": "Hacer una Donación",
       "makeRecurring": "Hacer una Donación Recurrente",
       "method": "Método",
@@ -88,6 +90,7 @@
       "preview": "Vista Previa de la Donación",
       "quarterly": "Trimestral",
       "recurringUpdated": "Donación recurrente actualizada.",
+      "saveCard": "Guardar esta tarjeta para futuras donaciones",
       "startDate": "Fecha de Inicio",
       "thankYou": "¡Gracias por su donación!",
       "tooLow": "La cantidad de la donación debe ser mayor a $0.50",
@@ -97,6 +100,7 @@
         "email": "Por favor ingrese su dirección de correo electrónico.",
         "firstName": "Por favor ingrese su nombre.",
         "lastName": "Por favor ingrese su apellido.",
+        "negativeAmount": "El monto no puede ser negativo.",
         "validEmail": "Por favor ingrese una dirección de correo electrónico válida."
       },
       "walletFailed": "Wallet payment could not be completed. Please try again.",
@@ -145,8 +149,10 @@
       "addBank": "Agregar Cuenta Bancaria",
       "addCard": "Agregar Tarjeta",
       "confirmDelete": "¿Está seguro de que desea eliminar este método de pago?",
+      "deleteFailed": "No se pudo eliminar el método de pago. Por favor intente de nuevo.",
       "deleted": "Método de pago eliminado.",
-      "noMethod": "No Method",
+      "inUse": "Este método de pago se usa en una donación recurrente. Mueva la donación a otro método de pago y luego elimine este.",
+      "noSavedMethods": "No hay métodos de pago guardados.",
       "verify": "Verificar Cuenta"
     },
     "paypal": {
@@ -238,12 +244,20 @@
   },
   "formSubmissionEdit": {
     "back": "Atrás",
+    "captchaRequired": "Por favor complete la verificación reCAPTCHA",
+    "chooseFile": "Elegir archivo",
     "confirmDelete": "¿Está seguro de que desea eliminar estos datos del formulario?",
     "continue": "Continuar",
     "editForm": "Editar Formulario",
+    "fileHelp": "PDF, JPG o PNG, hasta 10 MB.",
+    "fileTooLarge": "El archivo debe tener 10 MB o menos.",
+    "fileTypeError": "Por favor elija un archivo PDF, JPG o PNG.",
     "isRequired": "es requerido",
+    "removeFile": "Quitar",
     "stepProgress": "{current} de {total}",
-    "submit": "Enviar"
+    "submit": "Enviar",
+    "uploadFailed": "No se pudo subir el archivo. Por favor intente de nuevo.",
+    "uploadsUnavailable": "La carga de archivos no está disponible para este formulario en este momento."
   },
   "gallery": {
     "aspectRatio": "Relación de Aspecto",
@@ -261,12 +275,19 @@
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
     "email": "Correo Electrónico",
+    "emailCode": "Envíame un código por correo",
+    "emailCodeInstructions": "Ingrese su correo electrónico y le enviaremos un código de 6 dígitos para iniciar sesión.",
+    "emailCodeTitle": "Iniciar sesión con un código",
     "enterCode": "Ingrese el Código de Verificación",
     "enterCodeInstructions": "Ingrese el código de 6 dígitos que acabamos de enviarle por correo electrónico.",
     "expiredLink": "El enlace actual ha expirado.",
     "forgot": "Olvidó la Contraseña",
     "goLogin": "Go to Login",
     "login": "Iniciar Sesión",
+    "mfaCode": "Código",
+    "mfaInstructions": "Introduce el código de 6 dígitos de tu aplicación de autenticación o uno de tus códigos de respaldo.",
+    "mfaInvalid": "Ese código no funcionó. Inténtalo de nuevo.",
+    "mfaTitle": "Inicio de sesión en dos pasos",
     "noAcc": "¿No tiene una cuenta?",
     "noAccountFound": "No se encontró ninguna cuenta con ese correo electrónico. Por favor regístrese para continuar.",
     "or": "or",
@@ -279,12 +300,15 @@
     "resetInstructions": "Ingrese su dirección de correo electrónico para solicitar un restablecimiento de contraseña.",
     "resetPassword": "Restablecer Contraseña",
     "resetSent": "Password reset email sent!",
+    "sendCode": "Enviar código",
     "setPassword": "Establecer Contraseña",
     "signIn": "Iniciar Sesión",
     "signInTitle": "Por favor Inicie Sesión",
+    "usePassword": "Iniciar sesión con contraseña",
     "validate": {
       "code": "Por favor ingrese el código de 6 dígitos.",
       "email": "Por favor ingrese una dirección de correo electrónico válida.",
+      "emailCode": "Ese código no funcionó o ha expirado. Por favor intente de nuevo o solicite un código nuevo.",
       "firstName": "Por favor ingrese su nombre.",
       "invalid": "Inicio de sesión inválido. Por favor verifique su correo electrónico o contraseña.",
       "lastName": "Por favor ingrese su apellido.",
@@ -320,6 +344,14 @@
   "notes": {
     "comment": "comentario",
     "comments": "comentarios",
+    "confirmDelete": "¿Eliminar esta nota? Esta acción no se puede deshacer.",
+    "deletedNote": "Nota eliminada",
+    "deletedNoteBy": "Nota de {name}, {posted} · eliminada {deleted}",
+    "editedViewHistory": "(editada · ver historial)",
+    "formatBold": "Negrita",
+    "formatBullets": "Lista con viñetas",
+    "formatItalic": "Cursiva",
+    "formatNumbered": "Lista numerada",
     "notes": "Notas",
     "notifyOff": "Notify Off",
     "notifyOn": "Notify On",
@@ -328,7 +360,8 @@
     "validate": {
       "content": "Por favor ingrese una nota."
     },
-    "viewAll": "View all"
+    "viewAll": "View all",
+    "viewHistory": "Ver historial"
   },
   "person": {
     "email": "Correo Electrónico",
@@ -382,6 +415,14 @@
     },
     "zip": "Código Postal"
   },
+  "sermon": {
+    "back": "Atrás",
+    "download": "Descargar",
+    "linkCopied": "Enlace copiado",
+    "playlists": "Listas de reproducción",
+    "share": "Compartir",
+    "unableToShare": "No se pudo compartir"
+  },
   "stockPhotos": {
     "photoBy": "Foto por:",
     "providedBy": "Fotos de stock proporcionadas por"
@@ -402,15 +443,21 @@
     "required": "Este campo es obligatorio"
   },
   "wrapper": {
+    "allCaughtUp": "¡Estás al día!",
     "chatWith": "Chat with",
+    "clearAll": "Borrar todo",
+    "clearAllNotificationsConfirm": "¿Borrar todas las notificaciones?",
     "currentChurch": "Iglesia actual",
     "deleteChurch": "Delete",
+    "deleteNotification": "Eliminar notificación",
     "editAccount": "Editar cuenta",
     "editChurchProfile": "Editar perfil de la iglesia",
     "editProfile": "Editar perfil",
     "logout": "Logout",
     "messages": "Messages",
+    "newBadge": "Nuevo",
     "newPrivateMessage": "Nuevo Mensaje Privado",
+    "noNotifications": "No hay notificaciones",
     "notifications": "Notifications",
     "privateConversation": "Private Conversation",
     "privateMessage": "Mensaje Privado",
@@ -419,6 +466,7 @@
     "support": "Support",
     "sureRemoveChurch": "Are you sure you wish to delete this church? You no longer will be a member of {}.",
     "switchApp": "Switch App",
-    "switchChurch": "Switch Church"
+    "switchChurch": "Switch Church",
+    "viewDetails": "Ver detalles"
   }
 }

@@ -75,10 +75,12 @@
       "cover": "Gościnnie dodam {} na pokrycie opłat transakcyjnych, aby mogłeś zatrzymać 100% mojej darowizny.",
       "donate": "Wnieś darowiznę",
       "editRecurring": "Edytuj darowiznę cykliczną",
+      "enterNewCard": "Wprowadź nową kartę",
       "fees": "Opłaty transakcyjne {} są stosowane.",
       "frequency": "Częstotliwość",
       "fund": "Fundusz",
       "funds": "Fundusze",
+      "loginToManage": "Zaloguj się, aby zarządzać istniejącymi darowiznami",
       "make": "Wnieś darowiznę",
       "makeRecurring": "Wnieś darowiznę cykliczną",
       "method": "Metoda",
@@ -88,6 +90,7 @@
       "preview": "Podgląd darowizny",
       "quarterly": "Kwartalnie",
       "recurringUpdated": "Darowizna cykliczna zaktualizowana.",
+      "saveCard": "Zapisz tę kartę do przyszłych darowizn",
       "startDate": "Data rozpoczęcia",
       "thankYou": "Dziękuję za twoją darowiznę!",
       "tooLow": "Kwota darowizny musi być większa niż 0,50 USD",
@@ -97,6 +100,7 @@
         "email": "Proszę podaj swój adres email.",
         "firstName": "Proszę podaj swoje imię.",
         "lastName": "Proszę podaj swoje nazwisko.",
+        "negativeAmount": "Kwota nie może być ujemna.",
         "validEmail": "Proszę podaj prawidłowy adres email."
       },
       "walletFailed": "Wallet payment could not be completed. Please try again.",
@@ -145,8 +149,10 @@
       "addBank": "Dodaj konto bankowe",
       "addCard": "Dodaj kartę",
       "confirmDelete": "Czy na pewno chcesz usunąć tę metodę płatności?",
+      "deleteFailed": "Nie udało się usunąć metody płatności. Spróbuj ponownie.",
       "deleted": "Metoda płatności usunięta.",
-      "noMethod": "No Method",
+      "inUse": "Ta metoda płatności jest używana przez cykliczny datek. Przenieś datek na inną metodę płatności, a następnie usuń tę.",
+      "noSavedMethods": "Brak zapisanych metod płatności.",
       "verify": "Zweryfikuj konto"
     },
     "paypal": {
@@ -238,12 +244,20 @@
   },
   "formSubmissionEdit": {
     "back": "Wstecz",
+    "captchaRequired": "Ukończ weryfikację reCAPTCHA",
+    "chooseFile": "Wybierz plik",
     "confirmDelete": "Czy na pewno chcesz usunąć te dane formularza?",
     "continue": "Dalej",
     "editForm": "Edytuj formularz",
+    "fileHelp": "PDF, JPG lub PNG, do 10 MB.",
+    "fileTooLarge": "Plik musi mieć rozmiar nie większy niż 10 MB.",
+    "fileTypeError": "Wybierz plik PDF, JPG lub PNG.",
     "isRequired": "jest wymagane",
+    "removeFile": "Usuń",
     "stepProgress": "{current} z {total}",
-    "submit": "Wyślij"
+    "submit": "Wyślij",
+    "uploadFailed": "Nie udało się przesłać pliku. Spróbuj ponownie.",
+    "uploadsUnavailable": "Przesyłanie plików jest obecnie niedostępne dla tego formularza."
   },
   "gallery": {
     "aspectRatio": "Proporcje",
@@ -261,12 +275,19 @@
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
     "email": "Email",
+    "emailCode": "Wyślij mi kod e-mailem",
+    "emailCodeInstructions": "Wpisz swój adres e-mail, a wyślemy Ci 6-cyfrowy kod do logowania.",
+    "emailCodeTitle": "Zaloguj się kodem",
     "enterCode": "Wprowadź kod weryfikacyjny",
     "enterCodeInstructions": "Wprowadź 6-cyfrowy kod, który właśnie wysłaliśmy e-mailem.",
     "expiredLink": "Bieżące łącze wygasło.",
     "forgot": "Zapomniałeś hasła",
     "goLogin": "Go to Login",
     "login": "Zaloguj się",
+    "mfaCode": "Kod",
+    "mfaInstructions": "Wprowadź 6-cyfrowy kod z aplikacji uwierzytelniającej lub jeden z kodów zapasowych.",
+    "mfaInvalid": "Ten kod nie zadziałał. Spróbuj ponownie.",
+    "mfaTitle": "Logowanie dwuetapowe",
     "noAcc": "Nie masz konta?",
     "noAccountFound": "Nie znaleziono konta z tym adresem e-mail. Zarejestruj się, aby kontynuować.",
     "or": "or",
@@ -279,12 +300,15 @@
     "resetInstructions": "Podaj swój adres email, aby poprosić o reset hasła.",
     "resetPassword": "Resetuj hasło",
     "resetSent": "Password reset email sent!",
+    "sendCode": "Wyślij kod",
     "setPassword": "Ustaw hasło",
     "signIn": "Zaloguj się",
     "signInTitle": "Proszę zaloguj się",
+    "usePassword": "Zaloguj się hasłem",
     "validate": {
       "code": "Wprowadź 6-cyfrowy kod.",
       "email": "Proszę podaj prawidłowy adres email.",
+      "emailCode": "Ten kod nie zadziałał lub wygasł. Spróbuj ponownie lub poproś o nowy kod.",
       "firstName": "Proszę podaj swoje imię.",
       "invalid": "Nieprawidłowe logowanie. Proszę sprawdź swój email lub hasło.",
       "lastName": "Proszę podaj swoje nazwisko.",
@@ -320,6 +344,14 @@
   "notes": {
     "comment": "komentarz",
     "comments": "komentarze",
+    "confirmDelete": "Usunąć tę notatkę? Tej operacji nie można cofnąć.",
+    "deletedNote": "Usunięta notatka",
+    "deletedNoteBy": "Notatka od {name}, {posted} · usunięta {deleted}",
+    "editedViewHistory": "(edytowano · zobacz historię)",
+    "formatBold": "Pogrubienie",
+    "formatBullets": "Lista punktowana",
+    "formatItalic": "Kursywa",
+    "formatNumbered": "Lista numerowana",
     "notes": "Notatki",
     "notifyOff": "Notify Off",
     "notifyOn": "Notify On",
@@ -328,7 +360,8 @@
     "validate": {
       "content": "Proszę podaj notatkę."
     },
-    "viewAll": "View all"
+    "viewAll": "View all",
+    "viewHistory": "Zobacz historię"
   },
   "person": {
     "email": "Email",
@@ -382,6 +415,14 @@
     },
     "zip": "Kod pocztowy / Pocztowy"
   },
+  "sermon": {
+    "back": "Wstecz",
+    "download": "Pobierz",
+    "linkCopied": "Link skopiowany",
+    "playlists": "Playlisty",
+    "share": "Udostępnij",
+    "unableToShare": "Nie można udostępnić"
+  },
   "stockPhotos": {
     "photoBy": "Zdjęcie autorstwa:",
     "providedBy": "Zdjęcia stockowe dostarczone przez"
@@ -402,15 +443,21 @@
     "required": "To pole jest wymagane"
   },
   "wrapper": {
+    "allCaughtUp": "Wszystko przejrzane!",
     "chatWith": "Chat with",
+    "clearAll": "Wyczyść wszystko",
+    "clearAllNotificationsConfirm": "Wyczyścić wszystkie powiadomienia?",
     "currentChurch": "Bieżący kościół",
     "deleteChurch": "Delete",
+    "deleteNotification": "Usuń powiadomienie",
     "editAccount": "Edytuj konto",
     "editChurchProfile": "Edytuj profil w kościele",
     "editProfile": "Edytuj profil",
     "logout": "Logout",
     "messages": "Messages",
+    "newBadge": "Nowe",
     "newPrivateMessage": "Nowa wiadomość prywatna",
+    "noNotifications": "Brak powiadomień",
     "notifications": "Notifications",
     "privateConversation": "Private Conversation",
     "privateMessage": "Wiadomość prywatna",
@@ -419,6 +466,7 @@
     "support": "Support",
     "sureRemoveChurch": "Are you sure you wish to delete this church? You no longer will be a member of {}.",
     "switchApp": "Switch App",
-    "switchChurch": "Switch Church"
+    "switchChurch": "Switch Church",
+    "viewDetails": "Zobacz szczegóły"
   }
 }
