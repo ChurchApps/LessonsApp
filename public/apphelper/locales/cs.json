@@ -75,10 +75,12 @@
       "cover": "Rád/a přidám {} na pokrytí transakčních poplatků, abyste mohli ponechat 100 % mého daru.",
       "donate": "Darovat",
       "editRecurring": "Upravit opakovaný dar",
+      "enterNewCard": "Zadejte novou kartu",
       "fees": "Jsou účtovány transakční poplatky ve výši {}.",
       "frequency": "Frekvence",
       "fund": "Fond",
       "funds": "Fondy",
+      "loginToManage": "Přihlaste se pro správu stávajících darů",
       "make": "Přispět darem",
       "makeRecurring": "Nastavit opakovaný dar",
       "method": "Metoda",
@@ -88,6 +90,7 @@
       "preview": "Náhled daru",
       "quarterly": "Čtvrtletně",
       "recurringUpdated": "Opakovaný dar aktualizován.",
+      "saveCard": "Uložit tuto kartu pro budoucí dary",
       "startDate": "Datum zahájení",
       "thankYou": "Děkujeme za váš dar!",
       "tooLow": "Částka daru musí být vyšší než $0,50",
@@ -97,6 +100,7 @@
         "email": "Prosím zadejte svou e-mailovou adresu.",
         "firstName": "Prosím zadejte své jméno.",
         "lastName": "Prosím zadejte své příjmení.",
+        "negativeAmount": "Částka nemůže být záporná.",
         "validEmail": "Prosím zadejte platnou e-mailovou adresu."
       },
       "walletFailed": "Wallet payment could not be completed. Please try again.",
@@ -145,8 +149,10 @@
       "addBank": "Přidat bankovní účet",
       "addCard": "Přidat kartu",
       "confirmDelete": "Opravdu chcete smazat tuto platební metodu?",
+      "deleteFailed": "Platební metodu se nepodařilo smazat. Zkuste to prosím znovu.",
       "deleted": "Platební metoda smazána.",
-      "noMethod": "No Method",
+      "inUse": "Tato platební metoda je použita u opakovaného daru. Přesuňte dar na jinou platební metodu a poté tuto smažte.",
+      "noSavedMethods": "Žádné uložené platební metody.",
       "verify": "Ověřit účet"
     },
     "paypal": {
@@ -238,12 +244,20 @@
   },
   "formSubmissionEdit": {
     "back": "Zpět",
+    "captchaRequired": "Dokončete prosím ověření reCAPTCHA",
+    "chooseFile": "Vybrat soubor",
     "confirmDelete": "Opravdu chcete smazat tyto údaje formuláře?",
     "continue": "Pokračovat",
     "editForm": "Upravit formulář",
+    "fileHelp": "PDF, JPG nebo PNG, max. 10 MB.",
+    "fileTooLarge": "Soubor musí mít nejvýše 10 MB.",
+    "fileTypeError": "Vyberte prosím soubor PDF, JPG nebo PNG.",
     "isRequired": "je povinné",
+    "removeFile": "Odebrat",
     "stepProgress": "{current} z {total}",
-    "submit": "Odeslat"
+    "submit": "Odeslat",
+    "uploadFailed": "Soubor se nepodařilo nahrát. Zkuste to prosím znovu.",
+    "uploadsUnavailable": "Nahrávání souborů není pro tento formulář momentálně k dispozici."
   },
   "gallery": {
     "aspectRatio": "Poměr stran",
@@ -261,12 +275,19 @@
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
     "email": "E-mail",
+    "emailCode": "Poslat kód e-mailem",
+    "emailCodeInstructions": "Zadejte svůj e-mail a my vám pošleme 6místný kód pro přihlášení.",
+    "emailCodeTitle": "Přihlášení pomocí kódu",
     "enterCode": "Zadejte ověřovací kód",
     "enterCodeInstructions": "Zadejte 6místný kód, který jsme vám právě odeslali e-mailem.",
     "expiredLink": "Aktuální odkaz vypršel.",
     "forgot": "Zapomenuté heslo",
     "goLogin": "Go to Login",
     "login": "Přihlásit se",
+    "mfaCode": "Kód",
+    "mfaInstructions": "Zadejte 6místný kód z ověřovací aplikace nebo jeden ze svých záložních kódů.",
+    "mfaInvalid": "Tento kód nefungoval. Zkuste to prosím znovu.",
+    "mfaTitle": "Dvoufázové přihlášení",
     "noAcc": "Nemáte účet?",
     "noAccountFound": "Pro tento e-mail nebyl nalezen žádný účet. Pokračujte registrací.",
     "or": "or",
@@ -279,12 +300,15 @@
     "resetInstructions": "Zadejte svou e-mailovou adresu pro obnovení hesla.",
     "resetPassword": "Obnovit heslo",
     "resetSent": "Password reset email sent!",
+    "sendCode": "Odeslat kód",
     "setPassword": "Nastavit heslo",
     "signIn": "Přihlásit se",
     "signInTitle": "Prosím přihlaste se",
+    "usePassword": "Přihlásit se heslem",
     "validate": {
       "code": "Zadejte prosím 6místný kód.",
       "email": "Prosím zadejte platnou e-mailovou adresu.",
+      "emailCode": "Tento kód nefunguje nebo vypršel. Zkuste to prosím znovu nebo si vyžádejte nový kód.",
       "firstName": "Prosím zadejte své jméno.",
       "invalid": "Neplatné přihlášení. Zkontrolujte prosím svůj e-mail nebo heslo.",
       "lastName": "Prosím zadejte své příjmení.",
@@ -320,6 +344,14 @@
   "notes": {
     "comment": "komentář",
     "comments": "komentáře",
+    "confirmDelete": "Smazat tuto poznámku? Tuto akci nelze vrátit zpět.",
+    "deletedNote": "Smazaná poznámka",
+    "deletedNoteBy": "Poznámka od {name}, {posted} · smazáno {deleted}",
+    "editedViewHistory": "(upraveno · zobrazit historii)",
+    "formatBold": "Tučné",
+    "formatBullets": "Odrážkový seznam",
+    "formatItalic": "Kurzíva",
+    "formatNumbered": "Číslovaný seznam",
     "notes": "Poznámky",
     "notifyOff": "Notify Off",
     "notifyOn": "Notify On",
@@ -328,7 +360,8 @@
     "validate": {
       "content": "Prosím zadejte poznámku."
     },
-    "viewAll": "View all"
+    "viewAll": "View all",
+    "viewHistory": "Zobrazit historii"
   },
   "person": {
     "email": "E-mail",
@@ -382,6 +415,14 @@
     },
     "zip": "PSČ"
   },
+  "sermon": {
+    "back": "Zpět",
+    "download": "Stáhnout",
+    "linkCopied": "Odkaz zkopírován",
+    "playlists": "Seznamy skladeb",
+    "share": "Sdílet",
+    "unableToShare": "Sdílení se nezdařilo"
+  },
   "stockPhotos": {
     "photoBy": "Foto:",
     "providedBy": "Fotobanku poskytuje"
@@ -402,15 +443,21 @@
     "required": "Toto pole je povinné"
   },
   "wrapper": {
+    "allCaughtUp": "Vše máte přečteno!",
     "chatWith": "Chat with",
+    "clearAll": "Vymazat vše",
+    "clearAllNotificationsConfirm": "Vymazat všechna oznámení?",
     "currentChurch": "Aktuální církev",
     "deleteChurch": "Delete",
+    "deleteNotification": "Smazat oznámení",
     "editAccount": "Upravit účet",
     "editChurchProfile": "Upravit profil v církvi",
     "editProfile": "Upravit profil",
     "logout": "Logout",
     "messages": "Messages",
+    "newBadge": "Nové",
     "newPrivateMessage": "Nová soukromá zpráva",
+    "noNotifications": "Žádná oznámení",
     "notifications": "Notifications",
     "privateConversation": "Private Conversation",
     "privateMessage": "Soukromá zpráva",
@@ -419,6 +466,7 @@
     "support": "Support",
     "sureRemoveChurch": "Are you sure you wish to delete this church? You no longer will be a member of {}.",
     "switchApp": "Switch App",
-    "switchChurch": "Switch Church"
+    "switchChurch": "Switch Church",
+    "viewDetails": "Zobrazit podrobnosti"
   }
 }

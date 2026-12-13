@@ -75,10 +75,12 @@
       "cover": "我将慷慨地添加 {} 来支付交易费用，以便您可以保留我的 100% 捐款。",
       "donate": "捐",
       "editRecurring": "编辑经常性捐赠",
+      "enterNewCard": "输入新卡",
       "fees": "应用 {} 的交易费用。",
       "frequency": "频率",
       "fund": "基金",
       "funds": "资金",
+      "loginToManage": "登录以管理现有捐款",
       "make": "做捐献",
       "makeRecurring": "定期捐款",
       "method": "方法",
@@ -88,6 +90,7 @@
       "preview": "预览捐赠",
       "quarterly": "季刊",
       "recurringUpdated": "经常性捐款已更新。",
+      "saveCard": "保存此卡以供将来捐款",
       "startDate": "开始日期",
       "thankYou": "感谢您的捐赠！",
       "tooLow": "捐款金额必须大于 0.50 美元",
@@ -97,6 +100,7 @@
         "email": "请输入您的电子邮件地址。",
         "firstName": "请输入您的名字。",
         "lastName": "请输入您的姓氏。",
+        "negativeAmount": "金额不能为负数。",
         "validEmail": "请输入有效的电子邮件地址。"
       },
       "walletFailed": "Wallet payment could not be completed. Please try again.",
@@ -145,8 +149,10 @@
       "addBank": "添加银行账户",
       "addCard": "添加卡",
       "confirmDelete": "您确定要删除此付款方式吗？",
+      "deleteFailed": "删除付款方式失败。请重试。",
       "deleted": "付款方式已删除。",
-      "noMethod": "No Method",
+      "inUse": "此付款方式正被定期奉献使用。请将该奉献转移到其他付款方式，然后再删除此付款方式。",
+      "noSavedMethods": "没有已保存的付款方式。",
       "verify": "验证账户"
     },
     "paypal": {
@@ -238,12 +244,20 @@
   },
   "formSubmissionEdit": {
     "back": "返回",
+    "captchaRequired": "请完成 reCAPTCHA 验证",
+    "chooseFile": "选择文件",
     "confirmDelete": "您确定要删除此表单数据吗？",
     "continue": "继续",
     "editForm": "编辑表格",
+    "fileHelp": "PDF、JPG 或 PNG，最大 10 MB。",
+    "fileTooLarge": "文件大小不得超过 10 MB。",
+    "fileTypeError": "请选择 PDF、JPG 或 PNG 文件。",
     "isRequired": "是必须的",
+    "removeFile": "移除",
     "stepProgress": "{current} / {total}",
-    "submit": "提交"
+    "submit": "提交",
+    "uploadFailed": "无法上传文件，请重试。",
+    "uploadsUnavailable": "此表单目前无法上传文件。"
   },
   "gallery": {
     "aspectRatio": "纵横比",
@@ -261,12 +275,19 @@
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
     "email": "电子邮件",
+    "emailCode": "通过电子邮件向我发送验证码",
+    "emailCodeInstructions": "输入您的电子邮件，我们将向您发送一个 6 位数验证码用于登录。",
+    "emailCodeTitle": "使用验证码登录",
     "enterCode": "输入验证码",
     "enterCodeInstructions": "输入我们刚刚通过电子邮件发送给您的6位数代码。",
     "expiredLink": "当前链接已过期。",
     "forgot": "忘记密码",
     "goLogin": "Go to Login",
     "login": "登录",
+    "mfaCode": "验证码",
+    "mfaInstructions": "请输入身份验证器应用中的 6 位验证码，或您的一个备用码。",
+    "mfaInvalid": "该验证码无效。请重试。",
+    "mfaTitle": "两步验证登录",
     "noAcc": "没有账户？",
     "noAccountFound": "未找到该电子邮件对应的账户。请注册以继续。",
     "or": "or",
@@ -279,12 +300,15 @@
     "resetInstructions": "输入您的电子邮件地址以请求重置密码。",
     "resetPassword": "重设密码",
     "resetSent": "Password reset email sent!",
+    "sendCode": "发送验证码",
     "setPassword": "设置密码",
     "signIn": "登入",
     "signInTitle": "请登录",
+    "usePassword": "使用密码登录",
     "validate": {
       "code": "请输入6位数代码。",
       "email": "请输入有效的电子邮件地址。",
+      "emailCode": "该验证码无效或已过期。请重试或申请新的验证码。",
       "firstName": "请输入您的名字。",
       "invalid": "登录无效。",
       "lastName": "请输入您的姓氏。",
@@ -320,6 +344,14 @@
   "notes": {
     "comment": "评论",
     "comments": "评论",
+    "confirmDelete": "删除此笔记？此操作无法撤销。",
+    "deletedNote": "已删除的笔记",
+    "deletedNoteBy": "{name} 的笔记，{posted} · 已于 {deleted} 删除",
+    "editedViewHistory": "（已编辑 · 查看历史记录）",
+    "formatBold": "粗体",
+    "formatBullets": "项目符号列表",
+    "formatItalic": "斜体",
+    "formatNumbered": "编号列表",
     "notes": "笔记",
     "notifyOff": "Notify Off",
     "notifyOn": "Notify On",
@@ -328,7 +360,8 @@
     "validate": {
       "content": "请输入注释。"
     },
-    "viewAll": "View all"
+    "viewAll": "View all",
+    "viewHistory": "查看历史记录"
   },
   "person": {
     "email": "电子邮件",
@@ -382,6 +415,14 @@
     },
     "zip": "邮编/邮政编码"
   },
+  "sermon": {
+    "back": "返回",
+    "download": "下载",
+    "linkCopied": "链接已复制",
+    "playlists": "播放列表",
+    "share": "分享",
+    "unableToShare": "无法分享"
+  },
   "stockPhotos": {
     "photoBy": "拍摄者：",
     "providedBy": "库存照片由提供"
@@ -402,15 +443,21 @@
     "required": "此字段为必填项"
   },
   "wrapper": {
+    "allCaughtUp": "您已全部查看！",
     "chatWith": "Chat with",
+    "clearAll": "全部清除",
+    "clearAllNotificationsConfirm": "清除所有通知？",
     "currentChurch": "当前教会",
     "deleteChurch": "Delete",
+    "deleteNotification": "删除通知",
     "editAccount": "编辑账户",
     "editChurchProfile": "编辑教会资料",
     "editProfile": "编辑个人资料",
     "logout": "Logout",
     "messages": "Messages",
+    "newBadge": "新",
     "newPrivateMessage": "新私信",
+    "noNotifications": "没有通知",
     "notifications": "Notifications",
     "privateConversation": "Private Conversation",
     "privateMessage": "私人信息",
@@ -419,6 +466,7 @@
     "support": "Support",
     "sureRemoveChurch": "Are you sure you wish to delete this church? You no longer will be a member of {}.",
     "switchApp": "Switch App",
-    "switchChurch": "Switch Church"
+    "switchChurch": "Switch Church",
+    "viewDetails": "查看详情"
   }
 }

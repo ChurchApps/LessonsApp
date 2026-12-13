@@ -75,10 +75,12 @@
       "cover": "Я щедро добавлю {}, чтобы покрыть комиссию за транзакцию, чтобы вы могли сохранить 100 % моего пожертвования.",
       "donate": "Пожертвовать",
       "editRecurring": "Изменить регулярное пожертвование",
+      "enterNewCard": "Введите новую карту",
       "fees": "Взимается комиссия за транзакцию в размере {}.",
       "frequency": "Частота",
       "fund": "Фонд",
       "funds": "Фонды",
+      "loginToManage": "Войдите, чтобы управлять существующими пожертвованиями",
       "make": "Сделать пожертвование",
       "makeRecurring": "Сделайте регулярное пожертвование",
       "method": "Метод",
@@ -88,6 +90,7 @@
       "preview": "Предварительный просмотр пожертвования",
       "quarterly": "Ежеквартальный",
       "recurringUpdated": "Регулярное пожертвование обновлено.",
+      "saveCard": "Сохранить эту карту для будущих пожертвований",
       "startDate": "Дата начала",
       "thankYou": "Благодарим за пожертвование!",
       "tooLow": "Сумма пожертвования должна быть больше 0,50 доллара США.",
@@ -97,6 +100,7 @@
         "email": "Пожалуйста, введите Ваш адрес электронной почты.",
         "firstName": "Пожалуйста, введите ваше имя.",
         "lastName": "Пожалуйста, введите свою фамилию.",
+        "negativeAmount": "Сумма не может быть отрицательной.",
         "validEmail": "Пожалуйста, введите действительный адрес электронной почты."
       },
       "walletFailed": "Wallet payment could not be completed. Please try again.",
@@ -145,8 +149,10 @@
       "addBank": "Добавить банковский счет",
       "addCard": "Добавить карту",
       "confirmDelete": "Вы уверены, что хотите удалить этот способ оплаты?",
+      "deleteFailed": "Не удалось удалить способ оплаты. Пожалуйста, попробуйте ещё раз.",
       "deleted": "Способ оплаты удален.",
-      "noMethod": "No Method",
+      "inUse": "Этот способ оплаты используется для регулярного пожертвования. Перенесите пожертвование на другой способ оплаты, затем удалите этот.",
+      "noSavedMethods": "Нет сохранённых способов оплаты.",
       "verify": "подтвердить учетную запись"
     },
     "paypal": {
@@ -238,12 +244,20 @@
   },
   "formSubmissionEdit": {
     "back": "Назад",
+    "captchaRequired": "Пожалуйста, пройдите проверку reCAPTCHA",
+    "chooseFile": "Выбрать файл",
     "confirmDelete": "Вы уверены, что хотите удалить данные этой формы?",
     "continue": "Продолжить",
     "editForm": "Редактировать форму",
+    "fileHelp": "PDF, JPG или PNG, до 10 МБ.",
+    "fileTooLarge": "Размер файла не должен превышать 10 МБ.",
+    "fileTypeError": "Выберите файл PDF, JPG или PNG.",
     "isRequired": "требуется",
+    "removeFile": "Удалить",
     "stepProgress": "{current} из {total}",
-    "submit": "Представлять на рассмотрение"
+    "submit": "Представлять на рассмотрение",
+    "uploadFailed": "Не удалось загрузить файл. Пожалуйста, попробуйте ещё раз.",
+    "uploadsUnavailable": "Загрузка файлов для этой формы сейчас недоступна."
   },
   "gallery": {
     "aspectRatio": "Соотношение сторон",
@@ -261,12 +275,19 @@
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
     "email": "Электронная почта",
+    "emailCode": "Отправить код на почту",
+    "emailCodeInstructions": "Введите адрес электронной почты, и мы отправим вам 6-значный код для входа.",
+    "emailCodeTitle": "Вход с помощью кода",
     "enterCode": "Введите код подтверждения",
     "enterCodeInstructions": "Введите 6-значный код, который мы только что отправили вам по электронной почте.",
     "expiredLink": "Текущая ссылка устарела.",
     "forgot": "Забыли пароль",
     "goLogin": "Go to Login",
     "login": "Авторизоваться",
+    "mfaCode": "Код",
+    "mfaInstructions": "Введите 6-значный код из приложения-аутентификатора или один из резервных кодов.",
+    "mfaInvalid": "Этот код не подошёл. Попробуйте ещё раз.",
+    "mfaTitle": "Двухфакторный вход",
     "noAcc": "Нет учетной записи?",
     "noAccountFound": "Учетная запись с таким адресом электронной почты не найдена. Пожалуйста, зарегистрируйтесь, чтобы продолжить.",
     "or": "or",
@@ -279,12 +300,15 @@
     "resetInstructions": "Введите свой адрес электронной почты, чтобы запросить сброс пароля.",
     "resetPassword": "Сброс пароля",
     "resetSent": "Password reset email sent!",
+    "sendCode": "Отправить код",
     "setPassword": "Установка пароля",
     "signIn": "Войти",
     "signInTitle": "Пожалуйста войдите",
+    "usePassword": "Войти с паролем",
     "validate": {
       "code": "Пожалуйста, введите 6-значный код.",
       "email": "Пожалуйста, введите действительный адрес электронной почты.",
+      "emailCode": "Этот код не подошёл или срок его действия истёк. Попробуйте ещё раз или запросите новый код.",
       "firstName": "Пожалуйста, введите ваше имя.",
       "invalid": "Неверный логин. ",
       "lastName": "Пожалуйста, введите свою фамилию.",
@@ -320,6 +344,14 @@
   "notes": {
     "comment": "комментарий",
     "comments": "Комментарии",
+    "confirmDelete": "Удалить эту заметку? Это действие нельзя отменить.",
+    "deletedNote": "Удалённая заметка",
+    "deletedNoteBy": "Заметка от {name}, {posted} · удалена {deleted}",
+    "editedViewHistory": "(изменено · посмотреть историю)",
+    "formatBold": "Жирный",
+    "formatBullets": "Маркированный список",
+    "formatItalic": "Курсив",
+    "formatNumbered": "Нумерованный список",
     "notes": "Примечания",
     "notifyOff": "Notify Off",
     "notifyOn": "Notify On",
@@ -328,7 +360,8 @@
     "validate": {
       "content": "Пожалуйста, введите примечание."
     },
-    "viewAll": "View all"
+    "viewAll": "View all",
+    "viewHistory": "Посмотреть историю"
   },
   "person": {
     "email": "Электронная почта",
@@ -382,6 +415,14 @@
     },
     "zip": "Почтовый индекс"
   },
+  "sermon": {
+    "back": "Назад",
+    "download": "Скачать",
+    "linkCopied": "Ссылка скопирована",
+    "playlists": "Плейлисты",
+    "share": "Поделиться",
+    "unableToShare": "Не удалось поделиться"
+  },
   "stockPhotos": {
     "photoBy": "Фото:",
     "providedBy": "Стоковые фотографии предоставлены"
@@ -402,15 +443,21 @@
     "required": "Это поле обязательно для заполнения"
   },
   "wrapper": {
+    "allCaughtUp": "Вы всё просмотрели!",
     "chatWith": "Chat with",
+    "clearAll": "Очистить все",
+    "clearAllNotificationsConfirm": "Очистить все уведомления?",
     "currentChurch": "Текущая церковь",
     "deleteChurch": "Delete",
+    "deleteNotification": "Удалить уведомление",
     "editAccount": "Редактировать аккаунт",
     "editChurchProfile": "Редактировать профиль в церкви",
     "editProfile": "Редактировать профиль",
     "logout": "Logout",
     "messages": "Messages",
+    "newBadge": "Новое",
     "newPrivateMessage": "Новое личное сообщение",
+    "noNotifications": "Нет уведомлений",
     "notifications": "Notifications",
     "privateConversation": "Private Conversation",
     "privateMessage": "Личное сообщение",
@@ -419,6 +466,7 @@
     "support": "Support",
     "sureRemoveChurch": "Are you sure you wish to delete this church? You no longer will be a member of {}.",
     "switchApp": "Switch App",
-    "switchChurch": "Switch Church"
+    "switchChurch": "Switch Church",
+    "viewDetails": "Подробнее"
   }
 }
