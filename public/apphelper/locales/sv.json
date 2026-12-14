@@ -75,10 +75,12 @@
       "cover": "Jag lägger gärna till {} för att täcka transaktionsavgifterna så att ni kan behålla 100 % av min donation.",
       "donate": "Donera",
       "editRecurring": "Redigera återkommande donation",
+      "enterNewCard": "Ange nytt kort",
       "fees": "Transaktionsavgifter på {} tillkommer.",
       "frequency": "Frekvens",
       "fund": "Fond",
       "funds": "Fonder",
+      "loginToManage": "Logga in för att hantera befintliga gåvor",
       "make": "Gör en donation",
       "makeRecurring": "Gör en återkommande donation",
       "method": "Metod",
@@ -88,6 +90,7 @@
       "preview": "Förhandsgranska donation",
       "quarterly": "Kvartalsvis",
       "recurringUpdated": "Återkommande donation uppdaterad.",
+      "saveCard": "Spara detta kort för framtida gåvor",
       "startDate": "Startdatum",
       "thankYou": "Tack för din donation!",
       "tooLow": "Donationsbeloppet måste vara större än $0,50",
@@ -97,6 +100,7 @@
         "email": "Vänligen ange din e-postadress.",
         "firstName": "Vänligen ange ditt förnamn.",
         "lastName": "Vänligen ange ditt efternamn.",
+        "negativeAmount": "Beloppet kan inte vara negativt.",
         "validEmail": "Vänligen ange en giltig e-postadress."
       },
       "walletFailed": "Wallet payment could not be completed. Please try again.",
@@ -145,8 +149,10 @@
       "addBank": "Lägg till bankkonto",
       "addCard": "Lägg till kort",
       "confirmDelete": "Är du säker på att du vill radera denna betalningsmetod?",
+      "deleteFailed": "Det gick inte att ta bort betalningsmetoden. Försök igen.",
       "deleted": "Betalningsmetod raderad.",
-      "noMethod": "No Method",
+      "inUse": "Den här betalningsmetoden används av en återkommande gåva. Flytta gåvan till en annan betalningsmetod och ta sedan bort den här.",
+      "noSavedMethods": "Inga sparade betalningsmetoder.",
       "verify": "Verifiera konto"
     },
     "paypal": {
@@ -238,12 +244,20 @@
   },
   "formSubmissionEdit": {
     "back": "Tillbaka",
+    "captchaRequired": "Slutför reCAPTCHA-verifieringen",
+    "chooseFile": "Välj fil",
     "confirmDelete": "Är du säker på att du vill radera dessa formulärdata?",
     "continue": "Fortsätt",
     "editForm": "Redigera formulär",
+    "fileHelp": "PDF, JPG eller PNG, upp till 10 MB.",
+    "fileTooLarge": "Filen får vara högst 10 MB.",
+    "fileTypeError": "Välj en PDF-, JPG- eller PNG-fil.",
     "isRequired": "är obligatoriskt",
+    "removeFile": "Ta bort",
     "stepProgress": "{current} av {total}",
-    "submit": "Skicka"
+    "submit": "Skicka",
+    "uploadFailed": "Filen kunde inte laddas upp. Försök igen.",
+    "uploadsUnavailable": "Filuppladdning är inte tillgänglig för det här formuläret just nu."
   },
   "gallery": {
     "aspectRatio": "Bildförhållande",
@@ -261,12 +275,19 @@
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
     "email": "E-post",
+    "emailCode": "Skicka en kod till min e-post",
+    "emailCodeInstructions": "Ange din e-postadress så skickar vi en 6-siffrig kod för att logga in.",
+    "emailCodeTitle": "Logga in med en kod",
     "enterCode": "Ange verifieringskod",
     "enterCodeInstructions": "Ange den 6-siffriga koden vi precis skickade till dig via e-post.",
     "expiredLink": "Den aktuella länken har utgått.",
     "forgot": "Glömt lösenord",
     "goLogin": "Go to Login",
     "login": "Logga in",
+    "mfaCode": "Kod",
+    "mfaInstructions": "Ange den 6-siffriga koden från din autentiseringsapp eller en av dina reservkoder.",
+    "mfaInvalid": "Den koden fungerade inte. Försök igen.",
+    "mfaTitle": "Tvåstegsinloggning",
     "noAcc": "Har du inget konto?",
     "noAccountFound": "Inget konto hittades med den e-postadressen. Registrera dig för att fortsätta.",
     "or": "or",
@@ -279,12 +300,15 @@
     "resetInstructions": "Ange din e-postadress för att begära en lösenordsåterställning.",
     "resetPassword": "Återställ lösenord",
     "resetSent": "Password reset email sent!",
+    "sendCode": "Skicka kod",
     "setPassword": "Ange lösenord",
     "signIn": "Logga in",
     "signInTitle": "Vänligen logga in",
+    "usePassword": "Logga in med lösenord",
     "validate": {
       "code": "Ange den 6-siffriga koden.",
       "email": "Vänligen ange en giltig e-postadress.",
+      "emailCode": "Koden fungerade inte eller har gått ut. Försök igen eller begär en ny kod.",
       "firstName": "Vänligen ange ditt förnamn.",
       "invalid": "Ogiltig inloggning. Vänligen kontrollera din e-post eller ditt lösenord.",
       "lastName": "Vänligen ange ditt efternamn.",
@@ -320,6 +344,14 @@
   "notes": {
     "comment": "kommentar",
     "comments": "kommentarer",
+    "confirmDelete": "Ta bort den här anteckningen? Det går inte att ångra.",
+    "deletedNote": "Borttagen anteckning",
+    "deletedNoteBy": "Anteckning av {name}, {posted} · borttagen {deleted}",
+    "editedViewHistory": "(redigerad · visa historik)",
+    "formatBold": "Fet",
+    "formatBullets": "Punktlista",
+    "formatItalic": "Kursiv",
+    "formatNumbered": "Numrerad lista",
     "notes": "Anteckningar",
     "notifyOff": "Notify Off",
     "notifyOn": "Notify On",
@@ -328,7 +360,8 @@
     "validate": {
       "content": "Vänligen ange en anteckning."
     },
-    "viewAll": "View all"
+    "viewAll": "View all",
+    "viewHistory": "Visa historik"
   },
   "person": {
     "email": "E-post",
@@ -382,6 +415,14 @@
     },
     "zip": "Postnummer"
   },
+  "sermon": {
+    "back": "Tillbaka",
+    "download": "Ladda ner",
+    "linkCopied": "Länk kopierad",
+    "playlists": "Spellistor",
+    "share": "Dela",
+    "unableToShare": "Det gick inte att dela"
+  },
   "stockPhotos": {
     "photoBy": "Foto av:",
     "providedBy": "Stockfoton tillhandahålls av"
@@ -402,15 +443,21 @@
     "required": "Detta fält är obligatoriskt"
   },
   "wrapper": {
+    "allCaughtUp": "Du är helt ikapp!",
     "chatWith": "Chat with",
+    "clearAll": "Rensa alla",
+    "clearAllNotificationsConfirm": "Rensa alla aviseringar?",
     "currentChurch": "Nuvarande kyrka",
     "deleteChurch": "Delete",
+    "deleteNotification": "Ta bort avisering",
     "editAccount": "Redigera konto",
     "editChurchProfile": "Redigera kyrkprofil",
     "editProfile": "Redigera profil",
     "logout": "Logout",
     "messages": "Messages",
+    "newBadge": "Ny",
     "newPrivateMessage": "Nytt privat meddelande",
+    "noNotifications": "Inga aviseringar",
     "notifications": "Notifications",
     "privateConversation": "Private Conversation",
     "privateMessage": "Privat meddelande",
@@ -419,6 +466,7 @@
     "support": "Support",
     "sureRemoveChurch": "Are you sure you wish to delete this church? You no longer will be a member of {}.",
     "switchApp": "Switch App",
-    "switchChurch": "Switch Church"
+    "switchChurch": "Switch Church",
+    "viewDetails": "Visa detaljer"
   }
 }

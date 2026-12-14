@@ -75,10 +75,12 @@
       "cover": "Великодушно ћу додати {} да покрије трошкове трансакције како би могли задржати 100% своје донације.",
       "donate": "Донирај",
       "editRecurring": "Уреди периодичну донацију",
+      "enterNewCard": "Унесите нову картицу",
       "fees": "Примењљиви су трошкови трансакције {}.",
       "frequency": "Учесталост",
       "fund": "Фонд",
       "funds": "Фондови",
+      "loginToManage": "Пријавите се да бисте управљали постојећим донацијама",
       "make": "Направи донацију",
       "makeRecurring": "Направи периодичну донацију",
       "method": "Метод",
@@ -88,6 +90,7 @@
       "preview": "Преглед донације",
       "quarterly": "Тромесечно",
       "recurringUpdated": "Периодична донација је ажурирана.",
+      "saveCard": "Сачувај ову картицу за будуће донације",
       "startDate": "Датум почетка",
       "thankYou": "Хвала на вашој донацији!",
       "tooLow": "Износ донације мора бити већи од 0,50 USD",
@@ -97,6 +100,7 @@
         "email": "Молим унесите своју имејл адресу.",
         "firstName": "Молим унесите своје име.",
         "lastName": "Молим унесите своје презиме.",
+        "negativeAmount": "Износ не може бити негативан.",
         "validEmail": "Молим унесите важећу имејл адресу."
       },
       "walletFailed": "Wallet payment could not be completed. Please try again.",
@@ -145,8 +149,10 @@
       "addBank": "Додај банкарски рачун",
       "addCard": "Додај картицу",
       "confirmDelete": "Да ли сте сигурни да желите избрисати овај начин плаћања?",
+      "deleteFailed": "Брисање начина плаћања није успело. Покушајте поново.",
       "deleted": "Начин плаћања је избрисан.",
-      "noMethod": "No Method",
+      "inUse": "Овај начин плаћања користи понављајући прилог. Пребаците прилог на други начин плаћања, а затим обришите овај.",
+      "noSavedMethods": "Нема сачуваних начина плаћања.",
       "verify": "Потврди рачун"
     },
     "paypal": {
@@ -238,12 +244,20 @@
   },
   "formSubmissionEdit": {
     "back": "Назад",
+    "captchaRequired": "Довршите reCAPTCHA верификацију",
+    "chooseFile": "Izaberi datoteku",
     "confirmDelete": "Да ли сте сигурни да желите избрисати ове податке обрасца?",
     "continue": "Настави",
     "editForm": "Уреди образац",
+    "fileHelp": "PDF, JPG ili PNG, do 10 MB.",
+    "fileTooLarge": "Datoteka mora imati najviše 10 MB.",
+    "fileTypeError": "Izaberite PDF, JPG ili PNG datoteku.",
     "isRequired": "је обавезно",
+    "removeFile": "Ukloni",
     "stepProgress": "{current} од {total}",
-    "submit": "Пошаљи"
+    "submit": "Пошаљи",
+    "uploadFailed": "Datoteka nije mogla biti otpremljena. Pokušajte ponovo.",
+    "uploadsUnavailable": "Otpremanje datoteka trenutno nije dostupno za ovaj obrazac."
   },
   "gallery": {
     "aspectRatio": "Однос сторна",
@@ -261,12 +275,19 @@
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
     "email": "Email",
+    "emailCode": "Пошаљи ми код имејлом",
+    "emailCodeInstructions": "Унесите своју имејл адресу и послаћемо вам шестоцифрени код за пријаву.",
+    "emailCodeTitle": "Пријава помоћу кода",
     "enterCode": "Унесите верификациони код",
     "enterCodeInstructions": "Унесите 6-цифрени код који смо вам управо послали е-поштом.",
     "expiredLink": "Тренутна веза је истекла.",
     "forgot": "Заборављена лозинка",
     "goLogin": "Go to Login",
     "login": "Пријава",
+    "mfaCode": "Код",
+    "mfaInstructions": "Унесите шестоцифрени код из апликације за аутентификацију или један од резервних кодова.",
+    "mfaInvalid": "Тај код није успео. Покушајте поново.",
+    "mfaTitle": "Пријава у два корака",
     "noAcc": "Немате налог?",
     "noAccountFound": "Налог са том е-поштом није пронађен. Региструјте се за наставак.",
     "or": "or",
@@ -279,12 +300,15 @@
     "resetInstructions": "Унесите своју имејл адресу да бисте затражили ресетовање лозинке.",
     "resetPassword": "Ресетуј лозинку",
     "resetSent": "Password reset email sent!",
+    "sendCode": "Пошаљи код",
     "setPassword": "Постави лозинку",
     "signIn": "Пријава",
     "signInTitle": "Молим пријавите се",
+    "usePassword": "Пријава лозинком",
     "validate": {
       "code": "Унесите 6-цифрени код.",
       "email": "Молим унесите важећу имејл адресу.",
+      "emailCode": "Тај код није успео или је истекао. Покушајте поново или затражите нови код.",
       "firstName": "Молим унесите своје име.",
       "invalid": "Неважећа пријава. Молим проверите своју имејл адресу или лозинку.",
       "lastName": "Молим унесите своје презиме.",
@@ -320,6 +344,14 @@
   "notes": {
     "comment": "коментар",
     "comments": "коментари",
+    "confirmDelete": "Обрисати ову напомену? Ова радња се не може опозвати.",
+    "deletedNote": "Обрисана напомена",
+    "deletedNoteBy": "Напомена: {name}, {posted} · обрисано {deleted}",
+    "editedViewHistory": "(измењено · прикажи историју)",
+    "formatBold": "Подебљано",
+    "formatBullets": "Листа са ознакама",
+    "formatItalic": "Курзив",
+    "formatNumbered": "Нумерисана листа",
     "notes": "Напомене",
     "notifyOff": "Notify Off",
     "notifyOn": "Notify On",
@@ -328,7 +360,8 @@
     "validate": {
       "content": "Молим унесите напомену."
     },
-    "viewAll": "View all"
+    "viewAll": "View all",
+    "viewHistory": "Прикажи историју"
   },
   "person": {
     "email": "Email",
@@ -382,6 +415,14 @@
     },
     "zip": "Поштански број / Поштански код"
   },
+  "sermon": {
+    "back": "Назад",
+    "download": "Преузми",
+    "linkCopied": "Линк је копиран",
+    "playlists": "Плејлисте",
+    "share": "Подели",
+    "unableToShare": "Дељење није успело"
+  },
   "stockPhotos": {
     "photoBy": "Фотографија од:",
     "providedBy": "Слике фонда добијене од"
@@ -402,15 +443,21 @@
     "required": "Ovo polje je obavezno"
   },
   "wrapper": {
+    "allCaughtUp": "Све сте прегледали!",
     "chatWith": "Chat with",
+    "clearAll": "Обриши све",
+    "clearAllNotificationsConfirm": "Обрисати сва обавештења?",
     "currentChurch": "Тренутна црква",
     "deleteChurch": "Delete",
+    "deleteNotification": "Обриши обавештење",
     "editAccount": "Измени налог",
     "editChurchProfile": "Измени црквени профил",
     "editProfile": "Измени профил",
     "logout": "Logout",
     "messages": "Messages",
+    "newBadge": "Ново",
     "newPrivateMessage": "Нова приватна порука",
+    "noNotifications": "Нема обавештења",
     "notifications": "Notifications",
     "privateConversation": "Private Conversation",
     "privateMessage": "Приватна порука",
@@ -419,6 +466,7 @@
     "support": "Support",
     "sureRemoveChurch": "Are you sure you wish to delete this church? You no longer will be a member of {}.",
     "switchApp": "Switch App",
-    "switchChurch": "Switch Church"
+    "switchChurch": "Switch Church",
+    "viewDetails": "Прикажи детаље"
   }
 }

@@ -75,10 +75,12 @@
       "cover": "Szívesen hozzáadok {} a tranzakciós díjak fedezésére, így az adományzás 100% -á marad.",
       "donate": "Adományzás",
       "editRecurring": "Ismétlődő adományzás szerkesztése",
+      "enterNewCard": "Új kártya megadása",
       "fees": "Tranzakciós díjak {} alkalmazódnak.",
       "frequency": "Gyakorisá",
       "fund": "Alap",
       "funds": "Alapok",
+      "loginToManage": "Jelentkezzen be a meglévő adományok kezeléséhez",
       "make": "Adományzás",
       "makeRecurring": "Ismétlődő adományzás",
       "method": "Módszer",
@@ -88,6 +90,7 @@
       "preview": "Adományzás előnézete",
       "quarterly": "Negyedévente",
       "recurringUpdated": "Ismétlődő adományzás frissítve.",
+      "saveCard": "Kártya mentése a jövőbeli adományokhoz",
       "startDate": "Kezdés dátuma",
       "thankYou": "Köszönjük az adományzást!",
       "tooLow": "Az adományzás összegének több mint 0,50 dollárnak kell lennie",
@@ -97,6 +100,7 @@
         "email": "Kérjük, adja meg az e-mail címét.",
         "firstName": "Kérjük, adja meg a keresztnevét.",
         "lastName": "Kérjük, adja meg a vezetéknevét.",
+        "negativeAmount": "Az összeg nem lehet negatív.",
         "validEmail": "Kérjük, adjon meg egy érvényes e-mail címet."
       },
       "walletFailed": "Wallet payment could not be completed. Please try again.",
@@ -145,8 +149,10 @@
       "addBank": "Bankszámla hozzáadása",
       "addCard": "Kártya hozzáadása",
       "confirmDelete": "Biztosan szeretné törölni ezt a fizetési módszert?",
+      "deleteFailed": "Nem sikerült törölni a fizetési módot. Kérjük, próbálja újra.",
       "deleted": "Fizetési módszer törlésre.",
-      "noMethod": "No Method",
+      "inUse": "Ezt a fizetési módot egy ismétlődő adomány használja. Helyezze át az adományt egy másik fizetési módra, majd törölje ezt.",
+      "noSavedMethods": "Nincsenek mentett fizetési módok.",
       "verify": "Számla ellenőrzése"
     },
     "paypal": {
@@ -238,12 +244,20 @@
   },
   "formSubmissionEdit": {
     "back": "Vissza",
+    "captchaRequired": "Kérjük, végezze el a reCAPTCHA-ellenőrzést",
+    "chooseFile": "Fájl kiválasztása",
     "confirmDelete": "Biztosan szeretné törölni az adatokat?",
     "continue": "Tovább",
     "editForm": "Nyomtatvány szerkesztése",
+    "fileHelp": "PDF, JPG vagy PNG, legfeljebb 10 MB.",
+    "fileTooLarge": "A fájl legfeljebb 10 MB lehet.",
+    "fileTypeError": "Kérjük, válasszon PDF, JPG vagy PNG fájlt.",
     "isRequired": "szükséges",
+    "removeFile": "Eltávolítás",
     "stepProgress": "{current} / {total}",
-    "submit": "Beküldés"
+    "submit": "Beküldés",
+    "uploadFailed": "A fájlt nem sikerült feltölteni. Kérjük, próbálja újra.",
+    "uploadsUnavailable": "A fájlfeltöltés jelenleg nem érhető el ennél az űrlapnál."
   },
   "gallery": {
     "aspectRatio": "Oldalarány",
@@ -261,12 +275,19 @@
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
     "email": "E-mail",
+    "emailCode": "Kód küldése e-mailben",
+    "emailCodeInstructions": "Adja meg e-mail-címét, és küldünk egy 6 jegyű kódot a bejelentkezéshez.",
+    "emailCodeTitle": "Bejelentkezés kóddal",
     "enterCode": "Adja meg az ellenőrző kódot",
     "enterCodeInstructions": "Adja meg a 6 jegyű kódot, amelyet most küldtünk e-mailben.",
     "expiredLink": "A jelenlegi link lejárt.",
     "forgot": "Elfelejtette a jelszavát",
     "goLogin": "Go to Login",
     "login": "Bejelentkezés",
+    "mfaCode": "Kód",
+    "mfaInstructions": "Adja meg a hitelesítő alkalmazás 6 jegyű kódját vagy valamelyik tartalékkódját.",
+    "mfaInvalid": "Ez a kód nem működött. Kérjük, próbálja újra.",
+    "mfaTitle": "Kétlépcsős bejelentkezés",
     "noAcc": "Nem rendelkezik fiókkal?",
     "noAccountFound": "Ezzel az e-mail címmel nem található fiók. Regisztráljon a folytatáshoz.",
     "or": "or",
@@ -279,12 +300,15 @@
     "resetInstructions": "Adja meg az e-mail címét a jelszó alaphelyzetbe állítása kéréséhez.",
     "resetPassword": "Jelszó alaphelyzetbe állítása",
     "resetSent": "Password reset email sent!",
+    "sendCode": "Kód küldése",
     "setPassword": "Jelszó beállítása",
     "signIn": "Bejelentkezés",
     "signInTitle": "Kérjük, jelentkezzen be",
+    "usePassword": "Bejelentkezés jelszóval",
     "validate": {
       "code": "Adja meg a 6 jegyű kódot.",
       "email": "Kérjük, adjon meg egy érvényes e-mail címet.",
+      "emailCode": "A kód nem működött vagy lejárt. Kérjük, próbálja újra, vagy kérjen új kódot.",
       "firstName": "Kérjük, adja meg a keresztnevét.",
       "invalid": "Érvénytelen bejelentkezés. Kérjük, ellenőrizze az e-mail címet vagy a jelszót.",
       "lastName": "Kérjük, adja meg a vezetéknevét.",
@@ -320,6 +344,14 @@
   "notes": {
     "comment": "hozzászólás",
     "comments": "hozzászólások",
+    "confirmDelete": "Törli ezt a jegyzetet? Ez nem vonható vissza.",
+    "deletedNote": "Törölt jegyzet",
+    "deletedNoteBy": "{name} jegyzete, {posted} · törölve {deleted}",
+    "editedViewHistory": "(szerkesztve · előzmények megtekintése)",
+    "formatBold": "Félkövér",
+    "formatBullets": "Felsorolás",
+    "formatItalic": "Dőlt",
+    "formatNumbered": "Számozott lista",
     "notes": "Megjegyzések",
     "notifyOff": "Notify Off",
     "notifyOn": "Notify On",
@@ -328,7 +360,8 @@
     "validate": {
       "content": "Kérjük, adjon meg egy megjegyzést."
     },
-    "viewAll": "View all"
+    "viewAll": "View all",
+    "viewHistory": "Előzmények megtekintése"
   },
   "person": {
     "email": "E-mail",
@@ -382,6 +415,14 @@
     },
     "zip": "Irányítószám"
   },
+  "sermon": {
+    "back": "Vissza",
+    "download": "Letöltés",
+    "linkCopied": "Link másolva",
+    "playlists": "Lejátszási listák",
+    "share": "Megosztás",
+    "unableToShare": "A megosztás nem sikerült"
+  },
   "stockPhotos": {
     "photoBy": "Foto által:",
     "providedBy": "Készletfotók által biztosítva"
@@ -402,15 +443,21 @@
     "required": "Ez a mező kötelező"
   },
   "wrapper": {
+    "allCaughtUp": "Mindent megnézett!",
     "chatWith": "Chat with",
+    "clearAll": "Összes törlése",
+    "clearAllNotificationsConfirm": "Törli az összes értesítést?",
     "currentChurch": "Jelenlegi gyülekezet",
     "deleteChurch": "Delete",
+    "deleteNotification": "Értesítés törlése",
     "editAccount": "Fiók szerkesztése",
     "editChurchProfile": "Gyülekezeti profil szerkesztése",
     "editProfile": "Profil szerkesztése",
     "logout": "Logout",
     "messages": "Messages",
+    "newBadge": "Új",
     "newPrivateMessage": "Új személyes üzenet",
+    "noNotifications": "Nincsenek értesítések",
     "notifications": "Notifications",
     "privateConversation": "Private Conversation",
     "privateMessage": "Személyes üzenet",
@@ -419,6 +466,7 @@
     "support": "Support",
     "sureRemoveChurch": "Are you sure you wish to delete this church? You no longer will be a member of {}.",
     "switchApp": "Switch App",
-    "switchChurch": "Switch Church"
+    "switchChurch": "Switch Church",
+    "viewDetails": "Részletek megtekintése"
   }
 }

@@ -75,10 +75,12 @@
       "cover": "Sagana akong magdaragdag ng {} upang mabayaran ang mga bayarin sa transaksyon upang mapanatili mo ang 100% ng aking donasyon.",
       "donate": "Mag-donate",
       "editRecurring": "I-edit ang Paulit-ulit na Donasyon",
+      "enterNewCard": "Maglagay ng bagong card",
       "fees": "Inilapat ang mga bayarin sa transaksyon ng {}.",
       "frequency": "Dalas",
       "fund": "Pondo",
       "funds": "Mga pondo",
+      "loginToManage": "Mag-log in para pamahalaan ang mga kasalukuyang donasyon",
       "make": "Magbigay ng Donasyon",
       "makeRecurring": "Gumawa ng Paulit-ulit na Donasyon",
       "method": "Pamamaraan",
@@ -88,6 +90,7 @@
       "preview": "Silipin ang Donasyon",
       "quarterly": "quarterly",
       "recurringUpdated": "Na-update ang umuulit na donasyon.",
+      "saveCard": "I-save ang card na ito para sa mga susunod na donasyon",
       "startDate": "Petsa ng Pagsisimula",
       "thankYou": "Salamat sa iyong donasyon!",
       "tooLow": "Ang halaga ng donasyon ay dapat na higit sa $0.50",
@@ -97,6 +100,7 @@
         "email": "Pakilagay ang iyong email address.",
         "firstName": "Pakilagay ang iyong pangalan.",
         "lastName": "Pakilagay ang iyong apelyido.",
+        "negativeAmount": "Hindi maaaring negatibo ang halaga.",
         "validEmail": "Mangyaring magpasok ng wastong email address."
       },
       "walletFailed": "Wallet payment could not be completed. Please try again.",
@@ -145,8 +149,10 @@
       "addBank": "Magdagdag ng Bank Account",
       "addCard": "Magdagdag ng Card",
       "confirmDelete": "Sigurado ka bang gusto mong tanggalin ang paraan ng pagbabayad na ito?",
+      "deleteFailed": "Hindi natanggal ang paraan ng pagbabayad. Pakisubukang muli.",
       "deleted": "Ang paraan ng pagbabayad ay tinanggal.",
-      "noMethod": "No Method",
+      "inUse": "Ginagamit ang paraan ng pagbabayad na ito ng isang paulit-ulit na kaloob. Ilipat ang kaloob sa ibang paraan ng pagbabayad, pagkatapos ay tanggalin ito.",
+      "noSavedMethods": "Walang naka-save na paraan ng pagbabayad.",
       "verify": "I-verify ang Account"
     },
     "paypal": {
@@ -238,12 +244,20 @@
   },
   "formSubmissionEdit": {
     "back": "Bumalik",
+    "captchaRequired": "Pakikumpleto ang reCAPTCHA verification",
+    "chooseFile": "Pumili ng File",
     "confirmDelete": "Sigurado ka bang gusto mong tanggalin ang data ng form na ito?",
     "continue": "Magpatuloy",
     "editForm": "I-edit ang Form",
+    "fileHelp": "PDF, JPG o PNG, hanggang 10 MB.",
+    "fileTooLarge": "Ang file ay dapat 10 MB o mas maliit.",
+    "fileTypeError": "Pumili ng PDF, JPG o PNG na file.",
     "isRequired": "ay kinakailangan",
+    "removeFile": "Alisin",
     "stepProgress": "{current} ng {total}",
-    "submit": "Ipasa"
+    "submit": "Ipasa",
+    "uploadFailed": "Hindi ma-upload ang file. Pakisubukang muli.",
+    "uploadsUnavailable": "Hindi available ang pag-upload ng file para sa form na ito sa ngayon."
   },
   "gallery": {
     "aspectRatio": "Aspect Ratio",
@@ -261,12 +275,19 @@
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
     "email": "Email",
+    "emailCode": "I-email sa akin ang code",
+    "emailCodeInstructions": "Ilagay ang iyong email at padadalhan ka namin ng 6-digit na code para mag-sign in.",
+    "emailCodeTitle": "Mag-sign In gamit ang Code",
     "enterCode": "Ipasok ang Verification Code",
     "enterCodeInstructions": "Ipasok ang 6-digit na code na kaka-email lang namin sa iyo.",
     "expiredLink": "Ang kasalukuyang link ay nag-expire na.",
     "forgot": "Nakalimutan ang password",
     "goLogin": "Go to Login",
     "login": "Mag log in",
+    "mfaCode": "Code",
+    "mfaInstructions": "Ilagay ang 6-digit na code mula sa iyong authenticator app, o isa sa iyong mga backup code.",
+    "mfaInvalid": "Hindi gumana ang code na iyon. Pakisubukang muli.",
+    "mfaTitle": "Two-Factor na Pag-sign In",
     "noAcc": "Wala ka pang account?",
     "noAccountFound": "Walang account na natagpuan sa email na iyon. Mangyaring magparehistro upang magpatuloy.",
     "or": "or",
@@ -279,12 +300,15 @@
     "resetInstructions": "Ilagay ang iyong email address upang humiling ng pag-reset ng password.",
     "resetPassword": "I-reset ang Password",
     "resetSent": "Password reset email sent!",
+    "sendCode": "Ipadala ang Code",
     "setPassword": "Itakda ang Password",
     "signIn": "Mag-sign In",
     "signInTitle": "Mangyaring Mag-sign In",
+    "usePassword": "Mag-sign in gamit ang password",
     "validate": {
       "code": "Mangyaring ipasok ang 6-digit na code.",
       "email": "Mangyaring magpasok ng wastong email address.",
+      "emailCode": "Hindi gumana o expired na ang code na iyon. Pakisubukang muli o humiling ng bagong code.",
       "firstName": "Pakilagay ang iyong pangalan.",
       "invalid": "Di-wastong pag-login. ",
       "lastName": "Pakilagay ang iyong apelyido.",
@@ -320,6 +344,14 @@
   "notes": {
     "comment": "komento",
     "comments": "mga komento",
+    "confirmDelete": "Burahin ang talang ito? Hindi na ito maibabalik.",
+    "deletedNote": "Binurang tala",
+    "deletedNoteBy": "Tala ni {name}, {posted} · binura {deleted}",
+    "editedViewHistory": "(na-edit · tingnan ang kasaysayan)",
+    "formatBold": "Bold",
+    "formatBullets": "Listahang may bullet",
+    "formatItalic": "Italic",
+    "formatNumbered": "Listahang may numero",
     "notes": "Mga Tala",
     "notifyOff": "Notify Off",
     "notifyOn": "Notify On",
@@ -328,7 +360,8 @@
     "validate": {
       "content": "Mangyaring maglagay ng tala."
     },
-    "viewAll": "View all"
+    "viewAll": "View all",
+    "viewHistory": "Tingnan ang kasaysayan"
   },
   "person": {
     "email": "Email",
@@ -382,6 +415,14 @@
     },
     "zip": "Zip / Postal Code"
   },
+  "sermon": {
+    "back": "Bumalik",
+    "download": "I-download",
+    "linkCopied": "Nakopya ang link",
+    "playlists": "Mga Playlist",
+    "share": "Ibahagi",
+    "unableToShare": "Hindi maibahagi"
+  },
   "stockPhotos": {
     "photoBy": "Larawan ni:",
     "providedBy": "Mga stock na larawan na ibinigay ni"
@@ -402,15 +443,21 @@
     "required": "Kinakailangan ang field na ito"
   },
   "wrapper": {
+    "allCaughtUp": "Nakita mo na ang lahat!",
     "chatWith": "Chat with",
+    "clearAll": "I-clear Lahat",
+    "clearAllNotificationsConfirm": "I-clear ang lahat ng notification?",
     "currentChurch": "Kasalukuyang simbahan",
     "deleteChurch": "Delete",
+    "deleteNotification": "Burahin ang notification",
     "editAccount": "I-edit ang Account",
     "editChurchProfile": "I-edit ang Profile sa Simbahan",
     "editProfile": "I-edit ang Profile",
     "logout": "Logout",
     "messages": "Messages",
+    "newBadge": "Bago",
     "newPrivateMessage": "Bagong Pribadong Mensahe",
+    "noNotifications": "Walang notification",
     "notifications": "Notifications",
     "privateConversation": "Private Conversation",
     "privateMessage": "Pribadong Mensahe",
@@ -419,6 +466,7 @@
     "support": "Support",
     "sureRemoveChurch": "Are you sure you wish to delete this church? You no longer will be a member of {}.",
     "switchApp": "Switch App",
-    "switchChurch": "Switch Church"
+    "switchChurch": "Switch Church",
+    "viewDetails": "Tingnan ang Detalye"
   }
 }

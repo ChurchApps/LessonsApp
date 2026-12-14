@@ -75,10 +75,12 @@
       "cover": "Su malonumi pridėsiu {} operacijos mokesčiams padengti, kad galėtumėte išsaugoti 100% mano aukos.",
       "donate": "Aukoti",
       "editRecurring": "Redaguoti pasikartojančią auką",
+      "enterNewCard": "Įveskite naują kortelę",
       "fees": "Taikomos operacijos mokesčiai {}.",
       "frequency": "Dažnumas",
       "fund": "Fondas",
       "funds": "Fondai",
+      "loginToManage": "Prisijunkite, kad galėtumėte tvarkyti esamas aukas",
       "make": "Padaryk auką",
       "makeRecurring": "Padaryk pasikartojančią auką",
       "method": "Metodas",
@@ -88,6 +90,7 @@
       "preview": "Peržiūrėti auką",
       "quarterly": "Kas ketvirtį",
       "recurringUpdated": "Pasikartojanti auka atnaujinta.",
+      "saveCard": "Išsaugoti šią kortelę būsimoms aukoms",
       "startDate": "Pradžios data",
       "thankYou": "Ačiū už auką!",
       "tooLow": "Aukos suma turi būti didesnė nei 0,50 USD",
@@ -97,6 +100,7 @@
         "email": "Prašome įvesti savo el. pašto adresą.",
         "firstName": "Prašome įvesti savo vardą.",
         "lastName": "Prašome įvesti savo pavardę.",
+        "negativeAmount": "Suma negali būti neigiama.",
         "validEmail": "Prašome įvesti galiojantį el. pašto adresą."
       },
       "walletFailed": "Wallet payment could not be completed. Please try again.",
@@ -145,8 +149,10 @@
       "addBank": "Pridėti banko sąskaitą",
       "addCard": "Pridėti kortelę",
       "confirmDelete": "Ar tikrai norite ištrinti šį mokėjimo būdą?",
+      "deleteFailed": "Nepavyko ištrinti mokėjimo būdo. Bandykite dar kartą.",
       "deleted": "Mokėjimo būdas ištrintas.",
-      "noMethod": "No Method",
+      "inUse": "Šis mokėjimo būdas naudojamas pasikartojančiai aukai. Perkelkite auką į kitą mokėjimo būdą, tada ištrinkite šį.",
+      "noSavedMethods": "Nėra išsaugotų mokėjimo būdų.",
       "verify": "Patvirtinti sąskaitą"
     },
     "paypal": {
@@ -238,12 +244,20 @@
   },
   "formSubmissionEdit": {
     "back": "Atgal",
+    "captchaRequired": "Užbaikite reCAPTCHA patikrinimą",
+    "chooseFile": "Pasirinkti failą",
     "confirmDelete": "Ar tikrai norite ištrinti šiuos formos duomenis?",
     "continue": "Tęsti",
     "editForm": "Redaguoti formą",
+    "fileHelp": "PDF, JPG arba PNG, iki 10 MB.",
+    "fileTooLarge": "Failas turi būti ne didesnis nei 10 MB.",
+    "fileTypeError": "Pasirinkite PDF, JPG arba PNG failą.",
     "isRequired": "reikalinga",
+    "removeFile": "Pašalinti",
     "stepProgress": "{current} iš {total}",
-    "submit": "Pateikti"
+    "submit": "Pateikti",
+    "uploadFailed": "Nepavyko įkelti failo. Bandykite dar kartą.",
+    "uploadsUnavailable": "Failų įkėlimas šiai formai šiuo metu negalimas."
   },
   "gallery": {
     "aspectRatio": "Vaizdo santykis",
@@ -261,12 +275,19 @@
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
     "email": "El. paštas",
+    "emailCode": "Atsiųsti kodą el. paštu",
+    "emailCodeInstructions": "Įveskite savo el. pašto adresą ir atsiųsime 6 skaitmenų prisijungimo kodą.",
+    "emailCodeTitle": "Prisijungti su kodu",
     "enterCode": "Enter Verification Code",
     "enterCodeInstructions": "Enter the 6-digit code we just emailed you.",
     "expiredLink": "Dabartinė nuoroda yra pasibaigusi.",
     "forgot": "Pamiršote slaptažodį",
     "goLogin": "Go to Login",
     "login": "Prisijungti",
+    "mfaCode": "Kodas",
+    "mfaInstructions": "Įveskite 6 skaitmenų kodą iš autentifikavimo programėlės arba vieną iš atsarginių kodų.",
+    "mfaInvalid": "Šis kodas netiko. Bandykite dar kartą.",
+    "mfaTitle": "Dviejų veiksnių prisijungimas",
     "noAcc": "Neturite sąskaitos?",
     "noAccountFound": "No account was found with that email. Please register to continue.",
     "or": "or",
@@ -279,12 +300,15 @@
     "resetInstructions": "Įveskite savo el. pašto adresą, norėdami paprašyti slaptažodžio atstatymo.",
     "resetPassword": "Iš naujo nustatyti slaptažodį",
     "resetSent": "Password reset email sent!",
+    "sendCode": "Siųsti kodą",
     "setPassword": "Nustatyti slaptažodį",
     "signIn": "Prisijungti",
     "signInTitle": "Prašome prisijungti",
+    "usePassword": "Prisijungti su slaptažodžiu",
     "validate": {
       "code": "Please enter the 6-digit code.",
       "email": "Prašome įvesti galiojantį el. pašto adresą.",
+      "emailCode": "Kodas netinka arba jo galiojimas baigėsi. Bandykite dar kartą arba paprašykite naujo kodo.",
       "firstName": "Prašome įvesti savo vardą.",
       "invalid": "Negaliojantis prisijungimas. Patikrinkite savo el. pašto adresą arba slaptažodį.",
       "lastName": "Prašome įvesti savo pavardę.",
@@ -320,6 +344,14 @@
   "notes": {
     "comment": "komentaras",
     "comments": "komentarai",
+    "confirmDelete": "Ištrinti šią pastabą? Šio veiksmo negalima atšaukti.",
+    "deletedNote": "Ištrinta pastaba",
+    "deletedNoteBy": "{name} pastaba, {posted} · ištrinta {deleted}",
+    "editedViewHistory": "(redaguota · peržiūrėti istoriją)",
+    "formatBold": "Paryškintas",
+    "formatBullets": "Ženklinamasis sąrašas",
+    "formatItalic": "Kursyvas",
+    "formatNumbered": "Numeruotas sąrašas",
     "notes": "Pastabos",
     "notifyOff": "Notify Off",
     "notifyOn": "Notify On",
@@ -328,7 +360,8 @@
     "validate": {
       "content": "Prašome įvesti pastabą."
     },
-    "viewAll": "View all"
+    "viewAll": "View all",
+    "viewHistory": "Peržiūrėti istoriją"
   },
   "person": {
     "email": "El. paštas",
@@ -382,6 +415,14 @@
     },
     "zip": "Pašto kodas"
   },
+  "sermon": {
+    "back": "Atgal",
+    "download": "Atsisiųsti",
+    "linkCopied": "Nuoroda nukopijuota",
+    "playlists": "Grojaraščiai",
+    "share": "Bendrinti",
+    "unableToShare": "Nepavyko bendrinti"
+  },
   "stockPhotos": {
     "photoBy": "Nuotrauka iš:",
     "providedBy": "Akcijų nuotraukos teikia"
@@ -402,15 +443,21 @@
     "required": "Šis laukas yra privalomas"
   },
   "wrapper": {
+    "allCaughtUp": "Viską peržiūrėjote!",
     "chatWith": "Chat with",
+    "clearAll": "Išvalyti viską",
+    "clearAllNotificationsConfirm": "Išvalyti visus pranešimus?",
     "currentChurch": "Dabartinė bažnyčia",
     "deleteChurch": "Delete",
+    "deleteNotification": "Ištrinti pranešimą",
     "editAccount": "Redaguoti paskyrą",
     "editChurchProfile": "Redaguoti bažnyčios profilį",
     "editProfile": "Redaguoti profilį",
     "logout": "Logout",
     "messages": "Messages",
+    "newBadge": "Nauja",
     "newPrivateMessage": "Nauja privati žinutė",
+    "noNotifications": "Pranešimų nėra",
     "notifications": "Notifications",
     "privateConversation": "Private Conversation",
     "privateMessage": "Privati žinutė",
@@ -419,6 +466,7 @@
     "support": "Support",
     "sureRemoveChurch": "Are you sure you wish to delete this church? You no longer will be a member of {}.",
     "switchApp": "Switch App",
-    "switchChurch": "Switch Church"
+    "switchChurch": "Switch Church",
+    "viewDetails": "Peržiūrėti išsamiau"
   }
 }

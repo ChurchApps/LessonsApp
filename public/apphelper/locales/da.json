@@ -75,10 +75,12 @@
       "cover": "Jeg tilføjer gerne {} for at dække transaktionsgebyrerne, så du kan beholde 100% af min donation.",
       "donate": "Doner",
       "editRecurring": "Rediger tilbagevendende donation",
+      "enterNewCard": "Indtast nyt kort",
       "fees": "Transaktionsgebyrer på {} anvendes.",
       "frequency": "Frekvens",
       "fund": "Fond",
       "funds": "Fonde",
+      "loginToManage": "Log ind for at administrere eksisterende donationer",
       "make": "Foretag en donation",
       "makeRecurring": "Foretag en tilbagevendende donation",
       "method": "Metode",
@@ -88,6 +90,7 @@
       "preview": "Forhåndsvisning af donation",
       "quarterly": "Kvartalsvis",
       "recurringUpdated": "Tilbagevendende donation opdateret.",
+      "saveCard": "Gem dette kort til fremtidige donationer",
       "startDate": "Startdato",
       "thankYou": "Tak for din donation!",
       "tooLow": "Donationsbeløb skal være større end $0,50",
@@ -97,6 +100,7 @@
         "email": "Indtast venligst din e-mailadresse.",
         "firstName": "Indtast venligst dit fornavn.",
         "lastName": "Indtast venligst dit efternavn.",
+        "negativeAmount": "Beløbet kan ikke være negativt.",
         "validEmail": "Indtast venligst en gyldig e-mailadresse."
       },
       "walletFailed": "Wallet payment could not be completed. Please try again.",
@@ -145,8 +149,10 @@
       "addBank": "Tilføj bankkonto",
       "addCard": "Tilføj kort",
       "confirmDelete": "Er du sikker på, at du vil slette denne betalingsmetode?",
+      "deleteFailed": "Betalingsmetoden kunne ikke slettes. Prøv igen.",
       "deleted": "Betalingsmetode slettet.",
-      "noMethod": "No Method",
+      "inUse": "Denne betalingsmetode bruges af en tilbagevendende gave. Flyt gaven til en anden betalingsmetode, og slet derefter denne.",
+      "noSavedMethods": "Ingen gemte betalingsmetoder.",
       "verify": "Verificer konto"
     },
     "paypal": {
@@ -238,12 +244,20 @@
   },
   "formSubmissionEdit": {
     "back": "Tilbage",
+    "captchaRequired": "Gennemfør venligst reCAPTCHA-bekræftelsen",
+    "chooseFile": "Vælg fil",
     "confirmDelete": "Er du sikker på, at du vil slette disse formulardata?",
     "continue": "Fortsæt",
     "editForm": "Rediger formular",
+    "fileHelp": "PDF, JPG eller PNG, op til 10 MB.",
+    "fileTooLarge": "Filen må højst være 10 MB.",
+    "fileTypeError": "Vælg venligst en PDF-, JPG- eller PNG-fil.",
     "isRequired": "er påkrævet",
+    "removeFile": "Fjern",
     "stepProgress": "{current} af {total}",
-    "submit": "Indsend"
+    "submit": "Indsend",
+    "uploadFailed": "Filen kunne ikke uploades. Prøv venligst igen.",
+    "uploadsUnavailable": "Filupload er ikke tilgængelig for denne formular lige nu."
   },
   "gallery": {
     "aspectRatio": "Billedformat",
@@ -261,12 +275,19 @@
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
     "email": "E-mail",
+    "emailCode": "Send mig en kode på e-mail",
+    "emailCodeInstructions": "Indtast din e-mail, så sender vi dig en 6-cifret kode til at logge ind.",
+    "emailCodeTitle": "Log ind med en kode",
     "enterCode": "Indtast bekræftelseskode",
     "enterCodeInstructions": "Indtast den 6-cifrede kode, vi lige har sendt dig på e-mail.",
     "expiredLink": "Det aktuelle link er udløbet.",
     "forgot": "Glemt adgangskode",
     "goLogin": "Go to Login",
     "login": "Log ind",
+    "mfaCode": "Kode",
+    "mfaInstructions": "Indtast den 6-cifrede kode fra din godkendelsesapp eller en af dine backupkoder.",
+    "mfaInvalid": "Den kode virkede ikke. Prøv igen.",
+    "mfaTitle": "Totrinslogin",
     "noAcc": "Har du ikke en konto?",
     "noAccountFound": "Ingen konto blev fundet med denne e-mail. Registrer dig for at fortsætte.",
     "or": "or",
@@ -279,12 +300,15 @@
     "resetInstructions": "Indtast din e-mailadresse for at anmode om nulstilling af adgangskode.",
     "resetPassword": "Nulstil adgangskode",
     "resetSent": "Password reset email sent!",
+    "sendCode": "Send kode",
     "setPassword": "Indstil adgangskode",
     "signIn": "Log ind",
     "signInTitle": "Log venligst ind",
+    "usePassword": "Log ind med adgangskode",
     "validate": {
       "code": "Indtast venligst den 6-cifrede kode.",
       "email": "Indtast venligst en gyldig e-mailadresse.",
+      "emailCode": "Koden virkede ikke eller er udløbet. Prøv igen, eller anmod om en ny kode.",
       "firstName": "Indtast venligst dit fornavn.",
       "invalid": "Ugyldigt login. Tjek venligst din e-mail eller adgangskode.",
       "lastName": "Indtast venligst dit efternavn.",
@@ -320,6 +344,14 @@
   "notes": {
     "comment": "kommentar",
     "comments": "kommentarer",
+    "confirmDelete": "Slet denne note? Det kan ikke fortrydes.",
+    "deletedNote": "Slettet note",
+    "deletedNoteBy": "Note af {name}, {posted} · slettet {deleted}",
+    "editedViewHistory": "(redigeret · vis historik)",
+    "formatBold": "Fed",
+    "formatBullets": "Punktopstilling",
+    "formatItalic": "Kursiv",
+    "formatNumbered": "Nummereret liste",
     "notes": "Noter",
     "notifyOff": "Notify Off",
     "notifyOn": "Notify On",
@@ -328,7 +360,8 @@
     "validate": {
       "content": "Indtast venligst en note."
     },
-    "viewAll": "View all"
+    "viewAll": "View all",
+    "viewHistory": "Vis historik"
   },
   "person": {
     "email": "E-mail",
@@ -382,6 +415,14 @@
     },
     "zip": "Postnummer"
   },
+  "sermon": {
+    "back": "Tilbage",
+    "download": "Download",
+    "linkCopied": "Link kopieret",
+    "playlists": "Afspilningslister",
+    "share": "Del",
+    "unableToShare": "Kunne ikke dele"
+  },
   "stockPhotos": {
     "photoBy": "Foto af:",
     "providedBy": "Stockfotos leveret af"
@@ -402,15 +443,21 @@
     "required": "Dette felt er påkrævet"
   },
   "wrapper": {
+    "allCaughtUp": "Du er helt opdateret!",
     "chatWith": "Chat with",
+    "clearAll": "Ryd alle",
+    "clearAllNotificationsConfirm": "Ryd alle notifikationer?",
     "currentChurch": "Nuværende kirke",
     "deleteChurch": "Delete",
+    "deleteNotification": "Slet notifikation",
     "editAccount": "Rediger konto",
     "editChurchProfile": "Rediger kirkeprofil",
     "editProfile": "Rediger profil",
     "logout": "Logout",
     "messages": "Messages",
+    "newBadge": "Ny",
     "newPrivateMessage": "Ny privat besked",
+    "noNotifications": "Ingen notifikationer",
     "notifications": "Notifications",
     "privateConversation": "Private Conversation",
     "privateMessage": "Privat besked",
@@ -419,6 +466,7 @@
     "support": "Support",
     "sureRemoveChurch": "Are you sure you wish to delete this church? You no longer will be a member of {}.",
     "switchApp": "Switch App",
-    "switchChurch": "Switch Church"
+    "switchChurch": "Switch Church",
+    "viewDetails": "Vis detaljer"
   }
 }

@@ -75,10 +75,12 @@
       "cover": "Saya akan dengan murah hati menambahkan {} untuk menutup biaya transaksi sehingga Anda dapat menyimpan 100% dari donasi saya.",
       "donate": "Donasi",
       "editRecurring": "Edit Donasi Berulang",
+      "enterNewCard": "Masukkan kartu baru",
       "fees": "Biaya transaksi {} diterapkan.",
       "frequency": "Frekuensi",
       "fund": "Dana",
       "funds": "Dana",
+      "loginToManage": "Masuk untuk mengelola donasi yang ada",
       "make": "Buat Donasi",
       "makeRecurring": "Buat Donasi Berulang",
       "method": "Metode",
@@ -88,6 +90,7 @@
       "preview": "Pratinjau Donasi",
       "quarterly": "Triwulanan",
       "recurringUpdated": "Donasi berulang diperbarui.",
+      "saveCard": "Simpan kartu ini untuk donasi berikutnya",
       "startDate": "Tanggal Mulai",
       "thankYou": "Terima kasih atas donasi Anda!",
       "tooLow": "Jumlah donasi harus lebih besar dari $0,50",
@@ -97,6 +100,7 @@
         "email": "Silakan masukkan alamat email Anda.",
         "firstName": "Silakan masukkan nama depan Anda.",
         "lastName": "Silakan masukkan nama belakang Anda.",
+        "negativeAmount": "Jumlah tidak boleh negatif.",
         "validEmail": "Silakan masukkan alamat email yang valid."
       },
       "walletFailed": "Wallet payment could not be completed. Please try again.",
@@ -145,8 +149,10 @@
       "addBank": "Tambah Rekening Bank",
       "addCard": "Tambah Kartu",
       "confirmDelete": "Apakah Anda yakin ingin menghapus metode pembayaran ini?",
+      "deleteFailed": "Gagal menghapus metode pembayaran. Silakan coba lagi.",
       "deleted": "Metode pembayaran dihapus.",
-      "noMethod": "No Method",
+      "inUse": "Metode pembayaran ini digunakan oleh donasi berulang. Pindahkan donasi ke metode pembayaran lain, lalu hapus metode ini.",
+      "noSavedMethods": "Tidak ada metode pembayaran tersimpan.",
       "verify": "Verifikasi Akun"
     },
     "paypal": {
@@ -238,12 +244,20 @@
   },
   "formSubmissionEdit": {
     "back": "Kembali",
+    "captchaRequired": "Harap selesaikan verifikasi reCAPTCHA",
+    "chooseFile": "Pilih File",
     "confirmDelete": "Apakah Anda yakin ingin menghapus data formulir ini?",
     "continue": "Lanjutkan",
     "editForm": "Edit Formulir",
+    "fileHelp": "PDF, JPG, atau PNG, hingga 10 MB.",
+    "fileTooLarge": "Ukuran file harus 10 MB atau lebih kecil.",
+    "fileTypeError": "Silakan pilih file PDF, JPG, atau PNG.",
     "isRequired": "diperlukan",
+    "removeFile": "Hapus",
     "stepProgress": "{current} dari {total}",
-    "submit": "Kirim"
+    "submit": "Kirim",
+    "uploadFailed": "File tidak dapat diunggah. Silakan coba lagi.",
+    "uploadsUnavailable": "Unggah file saat ini tidak tersedia untuk formulir ini."
   },
   "gallery": {
     "aspectRatio": "Rasio Aspek",
@@ -261,12 +275,19 @@
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
     "email": "Email",
+    "emailCode": "Kirimkan kode lewat email",
+    "emailCodeInstructions": "Masukkan email Anda dan kami akan mengirimkan kode 6 digit untuk masuk.",
+    "emailCodeTitle": "Masuk dengan Kode",
     "enterCode": "Masukkan Kode Verifikasi",
     "enterCodeInstructions": "Masukkan kode 6 digit yang baru saja kami kirim melalui email.",
     "expiredLink": "Tautan saat ini telah kadaluarsa.",
     "forgot": "Lupa Kata Sandi",
     "goLogin": "Go to Login",
     "login": "Masuk",
+    "mfaCode": "Kode",
+    "mfaInstructions": "Masukkan kode 6 digit dari aplikasi autentikator Anda, atau salah satu kode cadangan Anda.",
+    "mfaInvalid": "Kode tersebut tidak berhasil. Silakan coba lagi.",
+    "mfaTitle": "Masuk Dua Langkah",
     "noAcc": "Tidak punya akun?",
     "noAccountFound": "Tidak ada akun yang ditemukan dengan email tersebut. Silakan daftar untuk melanjutkan.",
     "or": "or",
@@ -279,12 +300,15 @@
     "resetInstructions": "Masukkan alamat email Anda untuk meminta pengaturan ulang kata sandi.",
     "resetPassword": "Atur Ulang Kata Sandi",
     "resetSent": "Password reset email sent!",
+    "sendCode": "Kirim Kode",
     "setPassword": "Tetapkan Kata Sandi",
     "signIn": "Masuk",
     "signInTitle": "Silakan Masuk",
+    "usePassword": "Masuk dengan kata sandi",
     "validate": {
       "code": "Masukkan kode 6 digit.",
       "email": "Silakan masukkan alamat email yang valid.",
+      "emailCode": "Kode tersebut tidak berfungsi atau sudah kedaluwarsa. Silakan coba lagi atau minta kode baru.",
       "firstName": "Silakan masukkan nama depan Anda.",
       "invalid": "Masuk tidak valid. Silakan periksa email atau kata sandi Anda.",
       "lastName": "Silakan masukkan nama belakang Anda.",
@@ -320,6 +344,14 @@
   "notes": {
     "comment": "komentar",
     "comments": "komentar",
+    "confirmDelete": "Hapus catatan ini? Tindakan ini tidak dapat dibatalkan.",
+    "deletedNote": "Catatan dihapus",
+    "deletedNoteBy": "Catatan oleh {name}, {posted} · dihapus {deleted}",
+    "editedViewHistory": "(diedit · lihat riwayat)",
+    "formatBold": "Tebal",
+    "formatBullets": "Daftar berpoin",
+    "formatItalic": "Miring",
+    "formatNumbered": "Daftar bernomor",
     "notes": "Catatan",
     "notifyOff": "Notify Off",
     "notifyOn": "Notify On",
@@ -328,7 +360,8 @@
     "validate": {
       "content": "Silakan masukkan catatan."
     },
-    "viewAll": "View all"
+    "viewAll": "View all",
+    "viewHistory": "Lihat riwayat"
   },
   "person": {
     "email": "Email",
@@ -382,6 +415,14 @@
     },
     "zip": "Kode Pos"
   },
+  "sermon": {
+    "back": "Kembali",
+    "download": "Unduh",
+    "linkCopied": "Tautan disalin",
+    "playlists": "Daftar putar",
+    "share": "Bagikan",
+    "unableToShare": "Tidak dapat membagikan"
+  },
   "stockPhotos": {
     "photoBy": "Foto oleh:",
     "providedBy": "Foto stok disediakan oleh"
@@ -402,15 +443,21 @@
     "required": "Kolom ini wajib diisi"
   },
   "wrapper": {
+    "allCaughtUp": "Semua sudah Anda lihat!",
     "chatWith": "Chat with",
+    "clearAll": "Hapus Semua",
+    "clearAllNotificationsConfirm": "Hapus semua notifikasi?",
     "currentChurch": "Gereja saat ini",
     "deleteChurch": "Delete",
+    "deleteNotification": "Hapus notifikasi",
     "editAccount": "Edit Akun",
     "editChurchProfile": "Edit Profil Gereja",
     "editProfile": "Edit Profil",
     "logout": "Logout",
     "messages": "Messages",
+    "newBadge": "Baru",
     "newPrivateMessage": "Pesan Pribadi Baru",
+    "noNotifications": "Tidak ada notifikasi",
     "notifications": "Notifications",
     "privateConversation": "Private Conversation",
     "privateMessage": "Pesan Pribadi",
@@ -419,6 +466,7 @@
     "support": "Support",
     "sureRemoveChurch": "Are you sure you wish to delete this church? You no longer will be a member of {}.",
     "switchApp": "Switch App",
-    "switchChurch": "Switch Church"
+    "switchChurch": "Switch Church",
+    "viewDetails": "Lihat Detail"
   }
 }

@@ -75,10 +75,12 @@
       "cover": "Lisään mukaansa {} lahjoitukseen, jotta voit säilyttää 100 % lahjoituksestani.",
       "donate": "Lahjoita",
       "editRecurring": "Muokkaa toistuvaa lahjoitusta",
+      "enterNewCard": "Syötä uusi kortti",
       "fees": "Transaktiomaksut {}: ssa käytetään.",
       "frequency": "Tiheys",
       "fund": "Rahasto",
       "funds": "Rahastot",
+      "loginToManage": "Kirjaudu sisään hallitaksesi olemassa olevia lahjoituksia",
       "make": "Tee lahjoitus",
       "makeRecurring": "Tee toistuva lahjoitus",
       "method": "Menetelmä",
@@ -88,6 +90,7 @@
       "preview": "Esikatsele lahjoitus",
       "quarterly": "Neljännesvuosittain",
       "recurringUpdated": "Toistuva lahjoitus päivitetty.",
+      "saveCard": "Tallenna tämä kortti tulevia lahjoituksia varten",
       "startDate": "Alkamispäivä",
       "thankYou": "Kiitos lahjoituksestasi!",
       "tooLow": "Lahjoituksen summan on oltava yli 0,50 dollaria",
@@ -97,6 +100,7 @@
         "email": "Kirjoita sähköpostiosoitteesi.",
         "firstName": "Kirjoita etunimesi.",
         "lastName": "Kirjoita sukunimesi.",
+        "negativeAmount": "Summa ei voi olla negatiivinen.",
         "validEmail": "Syötä kelvollinen sähköpostiosoite."
       },
       "walletFailed": "Wallet payment could not be completed. Please try again.",
@@ -145,8 +149,10 @@
       "addBank": "Lisää pankkitili",
       "addCard": "Lisää kortti",
       "confirmDelete": "Haluatko varmasti poistaa tämän maksutavan?",
+      "deleteFailed": "Maksutavan poistaminen epäonnistui. Yritä uudelleen.",
       "deleted": "Maksutapa poistettu.",
-      "noMethod": "No Method",
+      "inUse": "Tätä maksutapaa käyttää toistuva lahjoitus. Siirrä lahjoitus toiselle maksutavalle ja poista sitten tämä.",
+      "noSavedMethods": "Ei tallennettuja maksutapoja.",
       "verify": "Vahvista tili"
     },
     "paypal": {
@@ -238,12 +244,20 @@
   },
   "formSubmissionEdit": {
     "back": "Takaisin",
+    "captchaRequired": "Suorita reCAPTCHA-vahvistus",
+    "chooseFile": "Valitse tiedosto",
     "confirmDelete": "Haluatko varmasti poistaa nämä lomakkeen tiedot?",
     "continue": "Jatka",
     "editForm": "Muokkaa lomaketta",
+    "fileHelp": "PDF, JPG tai PNG, enintään 10 Mt.",
+    "fileTooLarge": "Tiedoston koko saa olla enintään 10 Mt.",
+    "fileTypeError": "Valitse PDF-, JPG- tai PNG-tiedosto.",
     "isRequired": "vaaditaan",
+    "removeFile": "Poista",
     "stepProgress": "{current} / {total}",
-    "submit": "Lähetä"
+    "submit": "Lähetä",
+    "uploadFailed": "Tiedoston lataaminen epäonnistui. Yritä uudelleen.",
+    "uploadsUnavailable": "Tiedostojen lataus ei ole tällä hetkellä käytettävissä tässä lomakkeessa."
   },
   "gallery": {
     "aspectRatio": "Kuvasuhde",
@@ -261,12 +275,19 @@
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
     "email": "Sähköposti",
+    "emailCode": "Lähetä minulle koodi sähköpostiin",
+    "emailCodeInstructions": "Anna sähköpostiosoitteesi, niin lähetämme sinulle 6-numeroisen kirjautumiskoodin.",
+    "emailCodeTitle": "Kirjaudu koodilla",
     "enterCode": "Syötä vahvistuskoodi",
     "enterCodeInstructions": "Syötä 6-numeroinen koodi, jonka lähetimme juuri sähköpostiisi.",
     "expiredLink": "Nykyinen linkki on vanhentunut.",
     "forgot": "Unohditko salasanan",
     "goLogin": "Go to Login",
     "login": "Kirjaudu sisään",
+    "mfaCode": "Koodi",
+    "mfaInstructions": "Syötä todennussovelluksesi 6-numeroinen koodi tai jokin varakoodeistasi.",
+    "mfaInvalid": "Koodi ei toiminut. Yritä uudelleen.",
+    "mfaTitle": "Kaksivaiheinen kirjautuminen",
     "noAcc": "Eikö sinulla ole tiliä?",
     "noAccountFound": "Tällä sähköpostilla ei löytynyt tiliä. Jatka rekisteröitymällä.",
     "or": "or",
@@ -279,12 +300,15 @@
     "resetInstructions": "Kirjoita sähköpostiosoitteesi pyytääksesi salasanan nollausta.",
     "resetPassword": "Nollaa salasana",
     "resetSent": "Password reset email sent!",
+    "sendCode": "Lähetä koodi",
     "setPassword": "Aseta salasana",
     "signIn": "Kirjaudu",
     "signInTitle": "Kirjaudu sisään",
+    "usePassword": "Kirjaudu salasanalla",
     "validate": {
       "code": "Syötä 6-numeroinen koodi.",
       "email": "Syötä kelvollinen sähköpostiosoite.",
+      "emailCode": "Koodi ei toiminut tai se on vanhentunut. Yritä uudelleen tai pyydä uusi koodi.",
       "firstName": "Kirjoita etunimesi.",
       "invalid": "Virheellinen kirjautuminen. Tarkista sähköpostiosoitteesi tai salasanasi.",
       "lastName": "Kirjoita sukunimesi.",
@@ -320,6 +344,14 @@
   "notes": {
     "comment": "kommentti",
     "comments": "kommentit",
+    "confirmDelete": "Poistetaanko tämä muistiinpano? Toimintoa ei voi kumota.",
+    "deletedNote": "Poistettu muistiinpano",
+    "deletedNoteBy": "Muistiinpano: {name}, {posted} · poistettu {deleted}",
+    "editedViewHistory": "(muokattu · näytä historia)",
+    "formatBold": "Lihavointi",
+    "formatBullets": "Luettelomerkit",
+    "formatItalic": "Kursiivi",
+    "formatNumbered": "Numeroitu luettelo",
     "notes": "Muistiinpanot",
     "notifyOff": "Notify Off",
     "notifyOn": "Notify On",
@@ -328,7 +360,8 @@
     "validate": {
       "content": "Kirjoita muistiinpano."
     },
-    "viewAll": "View all"
+    "viewAll": "View all",
+    "viewHistory": "Näytä historia"
   },
   "person": {
     "email": "Sähköposti",
@@ -382,6 +415,14 @@
     },
     "zip": "Postinumero"
   },
+  "sermon": {
+    "back": "Takaisin",
+    "download": "Lataa",
+    "linkCopied": "Linkki kopioitu",
+    "playlists": "Soittolistat",
+    "share": "Jaa",
+    "unableToShare": "Jakaminen epäonnistui"
+  },
   "stockPhotos": {
     "photoBy": "Kuva tekijältä:",
     "providedBy": "Pörssikuvat toimittajalta"
@@ -402,15 +443,21 @@
     "required": "Tämä kenttä on pakollinen"
   },
   "wrapper": {
+    "allCaughtUp": "Olet ajan tasalla!",
     "chatWith": "Chat with",
+    "clearAll": "Tyhjennä kaikki",
+    "clearAllNotificationsConfirm": "Tyhjennetäänkö kaikki ilmoitukset?",
     "currentChurch": "Nykyinen seurakunta",
     "deleteChurch": "Delete",
+    "deleteNotification": "Poista ilmoitus",
     "editAccount": "Muokkaa tiliä",
     "editChurchProfile": "Muokkaa seurakuntaprofiilia",
     "editProfile": "Muokkaa profiilia",
     "logout": "Logout",
     "messages": "Messages",
+    "newBadge": "Uusi",
     "newPrivateMessage": "Uusi yksityinen viesti",
+    "noNotifications": "Ei ilmoituksia",
     "notifications": "Notifications",
     "privateConversation": "Private Conversation",
     "privateMessage": "Yksityinen viesti",
@@ -419,6 +466,7 @@
     "support": "Support",
     "sureRemoveChurch": "Are you sure you wish to delete this church? You no longer will be a member of {}.",
     "switchApp": "Switch App",
-    "switchChurch": "Switch Church"
+    "switchChurch": "Switch Church",
+    "viewDetails": "Näytä tiedot"
   }
 }

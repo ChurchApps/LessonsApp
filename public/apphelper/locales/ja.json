@@ -75,10 +75,12 @@
       "cover": "取引手数料をカバーするために喜んで {} を追加して、寄付の 100% を保つことができます。",
       "donate": "寄付する",
       "editRecurring": "定期的な寄付を編集",
+      "enterNewCard": "新しいカードを入力",
       "fees": "取引手数料 {} が適用されます。",
       "frequency": "頻度",
       "fund": "ファンド",
       "funds": "ファンド",
+      "loginToManage": "既存の寄付を管理するにはログインしてください",
       "make": "寄付をする",
       "makeRecurring": "定期的な寄付をする",
       "method": "方法",
@@ -88,6 +90,7 @@
       "preview": "寄付をプレビュー",
       "quarterly": "四半期ごと",
       "recurringUpdated": "定期的な寄付が更新されました。",
+      "saveCard": "今後の寄付のためにこのカードを保存する",
       "startDate": "開始日",
       "thankYou": "ご寄付ありがとうございます!",
       "tooLow": "寄付額は $0.50 より大きい必要があります",
@@ -97,6 +100,7 @@
         "email": "メールアドレスを入力してください。",
         "firstName": "名を入力してください。",
         "lastName": "姓を入力してください。",
+        "negativeAmount": "金額を負の値にすることはできません。",
         "validEmail": "有効なメール アドレスを入力してください。"
       },
       "walletFailed": "ウォレット決済を完了できませんでした。もう一度お試しください。",
@@ -145,8 +149,10 @@
       "addBank": "銀行口座を追加",
       "addCard": "カードを追加",
       "confirmDelete": "この支払い方法を削除してもよろしいですか?",
+      "deleteFailed": "支払い方法を削除できませんでした。もう一度お試しください。",
       "deleted": "支払い方法が削除されました。",
-      "noMethod": "支払い方法なし",
+      "inUse": "この支払い方法は定期献金で使用されています。献金を別の支払い方法に移してから、この支払い方法を削除してください。",
+      "noSavedMethods": "保存された支払い方法はありません。",
       "verify": "アカウントを確認"
     },
     "paypal": {
@@ -238,12 +244,20 @@
   },
   "formSubmissionEdit": {
     "back": "戻る",
+    "captchaRequired": "reCAPTCHA認証を完了してください",
+    "chooseFile": "ファイルを選択",
     "confirmDelete": "このフォームデータを削除してもよろしいですか?",
     "continue": "続ける",
     "editForm": "フォームを編集",
+    "fileHelp": "PDF、JPG、PNG（最大10 MB）",
+    "fileTooLarge": "ファイルサイズは10 MB以下にしてください。",
+    "fileTypeError": "PDF、JPG、PNGファイルを選択してください。",
     "isRequired": "必須",
+    "removeFile": "削除",
     "stepProgress": "{total} 中 {current}",
-    "submit": "送信"
+    "submit": "送信",
+    "uploadFailed": "ファイルをアップロードできませんでした。もう一度お試しください。",
+    "uploadsUnavailable": "現在、このフォームではファイルのアップロードを利用できません。"
   },
   "gallery": {
     "aspectRatio": "アスペクト比",
@@ -261,12 +275,19 @@
     "continueMicrosoft": "Microsoft で続行",
     "createAccount": "Create an Account",
     "email": "メール",
+    "emailCode": "メールでコードを受け取る",
+    "emailCodeInstructions": "メールアドレスを入力すると、ログイン用の6桁のコードをお送りします。",
+    "emailCodeTitle": "コードでログイン",
     "enterCode": "認証コードを入力",
     "enterCodeInstructions": "メールでお送りした6桁のコードを入力してください。",
     "expiredLink": "現在のリンクは期限切れです。",
     "forgot": "パスワードをお忘れですか",
     "goLogin": "Go to Login",
     "login": "ログイン",
+    "mfaCode": "コード",
+    "mfaInstructions": "認証アプリの6桁のコード、またはバックアップコードのいずれかを入力してください。",
+    "mfaInvalid": "そのコードは無効でした。もう一度お試しください。",
+    "mfaTitle": "2段階認証サインイン",
     "noAcc": "アカウントがありませんか?",
     "noAccountFound": "そのメールアドレスのアカウントが見つかりませんでした。続行するには登録してください。",
     "or": "または",
@@ -279,12 +300,15 @@
     "resetInstructions": "メール アドレスを入力して、パスワードのリセットをリクエストしてください。",
     "resetPassword": "パスワードをリセット",
     "resetSent": "Password reset email sent!",
+    "sendCode": "コードを送信",
     "setPassword": "パスワードを設定",
     "signIn": "ログイン",
     "signInTitle": "ログインしてください",
+    "usePassword": "パスワードでログイン",
     "validate": {
       "code": "6桁のコードを入力してください。",
       "email": "有効なメール アドレスを入力してください。",
+      "emailCode": "そのコードは無効か、有効期限が切れています。もう一度お試しいただくか、新しいコードをリクエストしてください。",
       "firstName": "名を入力してください。",
       "invalid": "ログインが無効です。メール アドレスまたはパスワードを確認してください。",
       "lastName": "姓を入力してください。",
@@ -320,6 +344,14 @@
   "notes": {
     "comment": "コメント",
     "comments": "コメント",
+    "confirmDelete": "このメモを削除しますか？この操作は元に戻せません。",
+    "deletedNote": "削除されたメモ",
+    "deletedNoteBy": "{name}のメモ、{posted} · {deleted}に削除",
+    "editedViewHistory": "（編集済み · 履歴を表示）",
+    "formatBold": "太字",
+    "formatBullets": "箇条書き",
+    "formatItalic": "斜体",
+    "formatNumbered": "番号付きリスト",
     "notes": "ノート",
     "notifyOff": "通知オフ",
     "notifyOn": "通知オン",
@@ -328,7 +360,8 @@
     "validate": {
       "content": "ノートを入力してください。"
     },
-    "viewAll": "View all"
+    "viewAll": "View all",
+    "viewHistory": "履歴を表示"
   },
   "person": {
     "email": "メール",
@@ -382,6 +415,14 @@
     },
     "zip": "郵便番号"
   },
+  "sermon": {
+    "back": "戻る",
+    "download": "ダウンロード",
+    "linkCopied": "リンクをコピーしました",
+    "playlists": "プレイリスト",
+    "share": "共有",
+    "unableToShare": "共有できません"
+  },
   "stockPhotos": {
     "photoBy": "写真撮影:",
     "providedBy": "ストック写真の提供"
@@ -402,15 +443,21 @@
     "required": "この項目は必須です"
   },
   "wrapper": {
+    "allCaughtUp": "すべて確認済みです！",
     "chatWith": "Chat with",
+    "clearAll": "すべてクリア",
+    "clearAllNotificationsConfirm": "すべての通知をクリアしますか？",
     "currentChurch": "現在の教会",
     "deleteChurch": "Delete",
+    "deleteNotification": "通知を削除",
     "editAccount": "アカウントを編集",
     "editChurchProfile": "教会プロフィールを編集",
     "editProfile": "プロフィールを編集",
     "logout": "Logout",
     "messages": "Messages",
+    "newBadge": "新着",
     "newPrivateMessage": "新しいプライベート メッセージ",
+    "noNotifications": "通知はありません",
     "notifications": "Notifications",
     "privateConversation": "プライベートな会話",
     "privateMessage": "プライベート メッセージ",
@@ -419,6 +466,7 @@
     "support": "Support",
     "sureRemoveChurch": "Are you sure you wish to delete this church? You no longer will be a member of {}.",
     "switchApp": "Switch App",
-    "switchChurch": "Switch Church"
+    "switchChurch": "Switch Church",
+    "viewDetails": "詳細を表示"
   }
 }

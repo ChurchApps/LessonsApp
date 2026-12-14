@@ -75,10 +75,12 @@
       "cover": "Tôi sẽ thêm {} một cách rộng rãi để chi trả phí giao dịch để bạn có thể giữ 100% quyên góp của bạn.",
       "donate": "Quyên góp",
       "editRecurring": "Chỉnh sửa quyên góp định kỳ",
+      "enterNewCard": "Nhập thẻ mới",
       "fees": "Áp dụng phí giao dịch {}.",
       "frequency": "Tần suất",
       "fund": "Quỹ",
       "funds": "Quỹ",
+      "loginToManage": "Đăng nhập để quản lý các khoản dâng hiến hiện có",
       "make": "Quyên góp",
       "makeRecurring": "Thực hiện quyên góp định kỳ",
       "method": "Phương pháp",
@@ -88,6 +90,7 @@
       "preview": "Xem trước quyên góp",
       "quarterly": "Hàng quý",
       "recurringUpdated": "Đã cập nhật quyên góp định kỳ.",
+      "saveCard": "Lưu thẻ này cho các lần dâng hiến sau",
       "startDate": "Ngày bắt đầu",
       "thankYou": "Cảm ơn bạn vì quyên góp!",
       "tooLow": "Số tiền quyên góp phải lớn hơn $0,50",
@@ -97,6 +100,7 @@
         "email": "Vui lòng nhập địa chỉ email của bạn.",
         "firstName": "Vui lòng nhập tên của bạn.",
         "lastName": "Vui lòng nhập họ của bạn.",
+        "negativeAmount": "Số tiền không được là số âm.",
         "validEmail": "Vui lòng nhập một địa chỉ email hợp lệ."
       },
       "walletFailed": "Wallet payment could not be completed. Please try again.",
@@ -145,8 +149,10 @@
       "addBank": "Thêm tài khoản ngân hàng",
       "addCard": "Thêm thẻ",
       "confirmDelete": "Bạn có chắc chắn muốn xóa phương thức thanh toán này không?",
+      "deleteFailed": "Không thể xóa phương thức thanh toán. Vui lòng thử lại.",
       "deleted": "Đã xóa phương thức thanh toán.",
-      "noMethod": "No Method",
+      "inUse": "Phương thức thanh toán này đang được dùng cho một khoản dâng định kỳ. Hãy chuyển khoản dâng sang phương thức thanh toán khác, sau đó xóa phương thức này.",
+      "noSavedMethods": "Không có phương thức thanh toán đã lưu.",
       "verify": "Xác minh tài khoản"
     },
     "paypal": {
@@ -238,12 +244,20 @@
   },
   "formSubmissionEdit": {
     "back": "Quay lại",
+    "captchaRequired": "Vui lòng hoàn tất xác minh reCAPTCHA",
+    "chooseFile": "Chọn tệp",
     "confirmDelete": "Bạn có chắc chắn muốn xóa dữ liệu biểu mẫu này không?",
     "continue": "Tiếp tục",
     "editForm": "Chỉnh sửa biểu mẫu",
+    "fileHelp": "PDF, JPG hoặc PNG, tối đa 10 MB.",
+    "fileTooLarge": "Tệp phải có dung lượng 10 MB trở xuống.",
+    "fileTypeError": "Vui lòng chọn tệp PDF, JPG hoặc PNG.",
     "isRequired": "là bắt buộc",
+    "removeFile": "Xóa",
     "stepProgress": "{current} / {total}",
-    "submit": "Gửi"
+    "submit": "Gửi",
+    "uploadFailed": "Không thể tải tệp lên. Vui lòng thử lại.",
+    "uploadsUnavailable": "Hiện không thể tải tệp lên cho biểu mẫu này."
   },
   "gallery": {
     "aspectRatio": "Tỉ lệ khung hình",
@@ -261,12 +275,19 @@
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
     "email": "Email",
+    "emailCode": "Gửi mã cho tôi qua email",
+    "emailCodeInstructions": "Nhập email của bạn và chúng tôi sẽ gửi cho bạn mã gồm 6 chữ số để đăng nhập.",
+    "emailCodeTitle": "Đăng nhập bằng mã",
     "enterCode": "Nhập mã xác minh",
     "enterCodeInstructions": "Nhập mã 6 chữ số mà chúng tôi vừa gửi qua email.",
     "expiredLink": "Liên kết hiện tại đã hết hạn.",
     "forgot": "Quên mật khẩu",
     "goLogin": "Go to Login",
     "login": "Đăng nhập",
+    "mfaCode": "Mã",
+    "mfaInstructions": "Nhập mã 6 chữ số từ ứng dụng xác thực của bạn hoặc một trong các mã dự phòng.",
+    "mfaInvalid": "Mã đó không hợp lệ. Vui lòng thử lại.",
+    "mfaTitle": "Đăng nhập hai bước",
     "noAcc": "Không có tài khoản?",
     "noAccountFound": "Không tìm thấy tài khoản nào với email đó. Vui lòng đăng ký để tiếp tục.",
     "or": "or",
@@ -279,12 +300,15 @@
     "resetInstructions": "Nhập địa chỉ email của bạn để yêu cầu đặt lại mật khẩu.",
     "resetPassword": "Đặt lại mật khẩu",
     "resetSent": "Password reset email sent!",
+    "sendCode": "Gửi mã",
     "setPassword": "Đặt mật khẩu",
     "signIn": "Đăng nhập",
     "signInTitle": "Vui lòng đăng nhập",
+    "usePassword": "Đăng nhập bằng mật khẩu",
     "validate": {
       "code": "Vui lòng nhập mã 6 chữ số.",
       "email": "Vui lòng nhập một địa chỉ email hợp lệ.",
+      "emailCode": "Mã đó không hợp lệ hoặc đã hết hạn. Vui lòng thử lại hoặc yêu cầu mã mới.",
       "firstName": "Vui lòng nhập tên của bạn.",
       "invalid": "Đăng nhập không hợp lệ. Vui lòng kiểm tra email hoặc mật khẩu của bạn.",
       "lastName": "Vui lòng nhập họ của bạn.",
@@ -320,6 +344,14 @@
   "notes": {
     "comment": "bình luận",
     "comments": "bình luận",
+    "confirmDelete": "Xóa ghi chú này? Thao tác này không thể hoàn tác.",
+    "deletedNote": "Ghi chú đã xóa",
+    "deletedNoteBy": "Ghi chú của {name}, {posted} · đã xóa {deleted}",
+    "editedViewHistory": "(đã chỉnh sửa · xem lịch sử)",
+    "formatBold": "Đậm",
+    "formatBullets": "Danh sách dấu đầu dòng",
+    "formatItalic": "Nghiêng",
+    "formatNumbered": "Danh sách đánh số",
     "notes": "Ghi chú",
     "notifyOff": "Notify Off",
     "notifyOn": "Notify On",
@@ -328,7 +360,8 @@
     "validate": {
       "content": "Vui lòng nhập ghi chú."
     },
-    "viewAll": "View all"
+    "viewAll": "View all",
+    "viewHistory": "Xem lịch sử"
   },
   "person": {
     "email": "Email",
@@ -382,6 +415,14 @@
     },
     "zip": "Mã bưu chính / Mã bưu chính"
   },
+  "sermon": {
+    "back": "Quay lại",
+    "download": "Tải xuống",
+    "linkCopied": "Đã sao chép liên kết",
+    "playlists": "Danh sách phát",
+    "share": "Chia sẻ",
+    "unableToShare": "Không thể chia sẻ"
+  },
   "stockPhotos": {
     "photoBy": "Ảnh của:",
     "providedBy": "Ảnh kho được cung cấp bởi"
@@ -402,15 +443,21 @@
     "required": "Trường này là bắt buộc"
   },
   "wrapper": {
+    "allCaughtUp": "Bạn đã xem hết!",
     "chatWith": "Chat with",
+    "clearAll": "Xóa tất cả",
+    "clearAllNotificationsConfirm": "Xóa tất cả thông báo?",
     "currentChurch": "Hội thánh hiện tại",
     "deleteChurch": "Delete",
+    "deleteNotification": "Xóa thông báo",
     "editAccount": "Chỉnh sửa tài khoản",
     "editChurchProfile": "Chỉnh sửa hồ sơ hội thánh",
     "editProfile": "Chỉnh sửa hồ sơ",
     "logout": "Logout",
     "messages": "Messages",
+    "newBadge": "Mới",
     "newPrivateMessage": "Tin nhắn riêng tư mới",
+    "noNotifications": "Không có thông báo",
     "notifications": "Notifications",
     "privateConversation": "Private Conversation",
     "privateMessage": "Tin nhắn riêng tư",
@@ -419,6 +466,7 @@
     "support": "Support",
     "sureRemoveChurch": "Are you sure you wish to delete this church? You no longer will be a member of {}.",
     "switchApp": "Switch App",
-    "switchChurch": "Switch Church"
+    "switchChurch": "Switch Church",
+    "viewDetails": "Xem chi tiết"
   }
 }
