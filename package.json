@@ -41,7 +41,7 @@
     }
   },
   "dependencies": {
-    "@churchapps/apphelper": "^1.18.0",
+    "@churchapps/apphelper": "^1.19.0",
     "@churchapps/helpers": "^2.18.3",
     "@mui/icons-material": "^7.3.11",
     "@mui/material": "^7.3.11",
