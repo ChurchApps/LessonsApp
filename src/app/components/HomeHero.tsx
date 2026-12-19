@@ -26,6 +26,10 @@ export function HomeHero({ programs, studies }: Props) {
           <div className={styles.ages}>
             {ages.map(age => <Link key={age} href={{ pathname: "/search", query: { age } }}>{age}</Link>)}
           </div>
+          <a className={styles.tvAnchor} href="#freeplay">
+            <Image src="/images/home/freeplay.png" alt="FreePlay" width={100} height={25} />
+            <span>Play lessons on your TV <span aria-hidden="true">↓</span></span>
+          </a>
         </Container>
       </div>
       {!!featured.length && <div className={styles.shelf}>

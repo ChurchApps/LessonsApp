@@ -73,7 +73,7 @@ export default function LessonClient({ lessonData: { venues } }: Props) {
   return (
     <Layout withoutNavbar>
       <CurriculumHeader program={venue.programName || ""} programSlug={venue.programSlug || ""}
-        study={venue.studyName} studySlug={venue.studySlug} title={venue.lessonName || ""} image={venue.lessonImage} format={venue.name}>
+        study={venue.studyName} studySlug={venue.studySlug} title={venue.lessonName || ""} lessonId={venue.lessonId} image={venue.lessonImage} format={venue.name}>
         <PresenterLink key={venue.id} selectedVenue={venue} />
       </CurriculumHeader>
       {venue.lessonDescription && <div className={styles.intro}><Container>{venue.lessonDescription}</Container></div>}

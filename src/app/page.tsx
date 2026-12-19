@@ -48,6 +48,7 @@ export default async function Home() {
   return (
     <Layout withoutNavbar>
       <HomeHero programs={programs} studies={studies} />
+      <HomeConnect />
       <Container sx={{ textAlign: "center", py: 4 }}>
         <p>We believe that limited church budgets should never stand in the way of teaching both children and adults
           the word of God in the most effective way possible.</p>
@@ -56,7 +57,6 @@ export default async function Home() {
       <HomeAbout />
       <Programs programs={programs} studies={studies} />
       <HomeTestimonials />
-      <HomeConnect />
 
       <FloatingSupportWrapper />
     </Layout>

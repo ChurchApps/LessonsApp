@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Button, Container, Dialog, DialogActions, DialogContent, DialogTitle, Snackbar } from "@mui/material";
+import { FreePlayGuide } from "./FreePlayGuide";
 import { Header } from "./Header";
 import styles from "./curriculum.module.css";
 
@@ -15,6 +16,7 @@ interface Props {
   title: string;
   image?: string;
   format?: string;
+  lessonId?: string;
   children?: React.ReactNode;
 }
 
@@ -42,6 +44,8 @@ export function CurriculumHeader(props: Props) {
             {props.study && <> / <Link href={"/" + props.programSlug + "/" + props.studySlug}>{props.study}</Link></>}
             <h1>{props.title}</h1>
             <div className={styles.actions}>
+              <FreePlayGuide program={props.program} study={props.study || props.title}
+                lessonId={props.lessonId} lesson={props.studySlug ? props.title : undefined} format={props.format} />
               {props.children}
               <button onClick={() => setPlanning(true)}>Plan in B1</button>
               <button onClick={() => copy(window.location.href, "Link copied")}>Copy link</button>

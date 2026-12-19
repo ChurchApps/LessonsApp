@@ -1,6 +1,5 @@
 import { Metadata } from "next";
 import { Button, Container, Grid } from "@mui/material";
-import { EmbeddedVideo } from "@/components/EmbeddedVideo";
 import { Layout } from "@/components/Layout";
 import { MetaHelper } from "@/helpers/MetaHelper";
 import { FloatingSupportWrapper } from "../../components/FloatingSupportWrapper";
@@ -15,10 +14,6 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ArkHome() {
-  const video = (
-    <EmbeddedVideo videoEmbedUrl="https://www.youtube.com/embed/MHcvK1IfOvE" title="Welcome to Lessons.church" />
-  );
-
   return (
     <Layout>
       <div id="hero" className="arkHero">
@@ -33,10 +28,10 @@ export default async function ArkHome() {
               color="primary"
               variant="contained"
               size="large"
-              href="/login?action=register"
+              href="/ark"
               target="_blank"
               sx={{ padding: "12px 32px", fontSize: "1.1rem" }}>
-              Start for Free
+              Browse Ark Kids
             </Button>
           </div>
         </Container>
@@ -142,9 +137,8 @@ export default async function ArkHome() {
                 className="arkUsp">
                 <h3 style={{ marginBottom: "1rem", color: "#24b8ff" }}>All-In-One Technology Solution</h3>
                 <p style={{ fontSize: "1.1rem", lineHeight: "1.6" }}>
-                  Our technology platform is designed to make it easy for you to manage your curriculum. We provide a
-                  website for scheduling your lessons, an Android TV app that makes it simple to run your lessons, and a
-                  mobile app to guide your volunteers.
+                  Plan lessons in B1 Admin, then use <a href="#freeplay">FreePlay</a> on Apple TV, Fire TV or Android TV
+                  to play them in your classroom. Volunteers can follow along with the B1 mobile app.
                 </p>
               </div>
             </Grid>
@@ -194,13 +188,6 @@ export default async function ArkHome() {
       <div className="homeSection" style={{ padding: "4rem 0", backgroundColor: "#f5f5f5" }}>
         <Container fixed>
           <h2 style={{ marginBottom: "2rem", textAlign: "center" }}>Our Story</h2>
-          <Grid container spacing={3}>
-            <Grid size={{ md: 2, sm: 0 }} />
-            <Grid size={{ md: 8, sm: 12 }} sx={{ textAlign: "center" }}>
-              {video}
-            </Grid>
-          </Grid>
-
           <Grid container spacing={3} style={{ marginTop: "3rem" }}>
             <Grid size={{ md: 1, sm: 0 }} />
             <Grid size={{ md: 10, sm: 12 }} sx={{ textAlign: "center" }}>

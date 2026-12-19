@@ -150,14 +150,14 @@
 }
 @media (min-width: 1280px) {
   /* MUI includes two 24px gutters in the container width. */
-  .hero .homeWidth, .shelf .homeWidth { max-width: min(1728px, calc(90% + 48px)); }
+  .hero .homeWidth, .shelf .homeWidth, .freeplay .homeWidth { max-width: min(1728px, calc(90% + 48px)); }
 }
 .hero h1 { max-width: 670px; font-size: clamp(2.2rem,5vw,3.85rem); }
 .hero .eyebrow { padding-top: clamp(1.5rem,5vw,4rem); text-transform: uppercase; letter-spacing: .1em; }
 .hero form { display: flex; max-width: 590px; background: white; border-radius: 12px; padding: 5px; }
 .hero input { border: none; }
 .hero button { background: #165bbe; color: white; border: none; border-radius: 9px; padding: .65rem 1.2rem; font: inherit; cursor: pointer; }
-.ages { padding: 1rem 0 2.8rem; }
+.ages { padding: 1rem 0 1.3rem; }
 .ages a { background: #10183370; }
 .shelf { padding: 2rem 0 2.5rem; }
 .shelf h2 { font-size: 1.65rem; color: white; }
@@ -207,3 +207,43 @@
     overflow-y: auto;
   }
 }
+
+.tvAnchor {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: 1.8rem;
+  color: white;
+  text-shadow: 0 1px 5px #101833;
+}
+.tvAnchor:hover { color: white; text-decoration: underline; }
+.freeplay {
+  color: white;
+  background: linear-gradient(115deg, #271645, #132954);
+  padding: clamp(2rem, 4vw, 4rem) 0 1.6rem;
+}
+.tvFeature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  max-width: 1440px;
+  margin: auto;
+}
+.tvFeature h2 { color: white; font-size: clamp(2rem, 3vw, 3.2rem); line-height: 1.1; margin: 1rem 0; }
+.tvFeature p { color: #e6eeff; font-size: 1.125rem; line-height: 1.6; max-width: 52ch; }
+.tvPhoto { width: 100%; height: auto; border-radius: 16px; }
+.tvLinks, .stores { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.3rem; margin-top: 1.25rem; }
+.freeplay a { color: white; text-decoration: underline; text-underline-offset: .22em; }
+.tvLinks a:first-child { color: #171539; background: #80e1ff; padding: .8rem 1.2rem; font-weight: 700; border-radius: 9px; text-decoration: none; }
+.tvLinks a:first-child:hover { background: white; }
+.stores, .mobileApps { font-size: .95rem; color: #d0def9; }
+.mobileApps { text-align: center; border-top: 1px solid #ffffff30; padding-top: 1.4rem; margin-top: 2rem; line-height: 1.8; }
+@media (max-width: 800px) {
+  .tvFeature { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+  .tvAnchor { font-size: .9rem; gap: .5rem; }
+}
+.tvPath { background: #eef5ff; border-radius: 12px; color: #142b51; font-weight: 600; padding: .75rem 1rem .75rem 2.6rem; overflow-wrap: anywhere; }
+.tvPath li { padding: .32rem; }
+.tvPath li::marker { color: #165bbe; }

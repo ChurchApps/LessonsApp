@@ -7,6 +7,9 @@ test("home page lists programs and studies", async ({ page }) => {
   await openPage(page, "/");
   await expect(page.locator('#aboutSection iframe, #navbar a[href^="/login"]')).toHaveCount(0);
   await expect(page.locator("#aboutSection h2")).toBeVisible();
+  await page.locator('a[href="#freeplay"]').click();
+  await expect(page.locator("#freeplay h2")).toBeInViewport();
+  await expect(page.locator('#freeplay a[href="https://freeplay.church/#download"]')).toBeVisible();
   const studies = await page.locator("a[href]").evaluateAll((as) => as.map((a) => a.getAttribute("href") || "").filter((h) => /^\/[\w-]+\/[\w-]+$/.test(h)));
   expect(studies.length, "study links on the home page").toBeGreaterThan(0);
 });
@@ -22,10 +25,16 @@ test("program, study and lesson pages render", async ({ page }) => {
   expect(studies.length, `study links on ${program}`).toBeGreaterThan(0);
 
   await openPage(page, studies[0]);
+  await page.getByRole("button", { name: "Find in FreePlay" }).click();
+  await expect(page.getByRole("dialog").getByRole("listitem")).toHaveCount(2);
+  await page.getByRole("button", { name: "Close" }).click();
   const lessons = await childLinks(page, studies[0]);
   expect(lessons.length, `lesson links on ${studies[0]}`).toBeGreaterThan(0);
 
   await openPage(page, lessons[0]);
+  await page.getByRole("button", { name: "Find in FreePlay" }).click();
+  await expect(page.getByRole("dialog").getByRole("listitem").nth(2)).toBeVisible();
+  await page.getByRole("button", { name: "Close" }).click();
   await page.getByRole("button", { name: "Share to B1 Group" }).click();
   await expect(page.getByRole("dialog")).toContainText(lessons[0]);
   await page.getByRole("button", { name: "Close" }).click();
