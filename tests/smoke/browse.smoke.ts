@@ -26,10 +26,10 @@ test("program, study and lesson pages render", async ({ page }) => {
   await openPage(page, lessons[0]);
 });
 
-test("search returns results", async ({ page }) => {
-  const search = page.waitForResponse((r) => r.url().includes("/api/search"), { timeout: 30000 });
-  await page.goto("/search?q=jesus");
-  const res = await search;
+test("search renders results and the autocomplete API returns matches", async ({ page, request }) => {
+  await openPage(page, "/search?q=jesus");
+  await expect(page.locator("main a h2").first()).toBeVisible();
+  const res = await request.get("/api/search?q=jesus&limit=8");
   expect(res.status()).toBeLessThan(400);
   expect(((await res.json()).results || []).length, "search results for 'jesus'").toBeGreaterThan(0);
 });
