@@ -137,6 +137,21 @@
   font: inherit;
 }
 .hero { background: linear-gradient(90deg,#0e1435 2%,#0c1136c4 42%,#0c11362b 96%), url('/images/home/home-hero.webp') center 30% / cover; }
+@media (min-width: 960px) {
+  /* Keep the photo and its edge fades aligned as the screen widens. */
+  .hero {
+    --photo-width: clamp(1050px, 94vw, 1620px);
+    background-color: #0e1435;
+    background-image: linear-gradient(90deg, #0e1435, #0e1435b0 24%, #0e143518 45%, #0e143518 72%, #0e1435 100%), url('/images/home/home-hero.webp');
+    background-repeat: no-repeat;
+    background-size: var(--photo-width) 100%, var(--photo-width) auto;
+    background-position: calc(50% + clamp(260px, 23vw, 400px)) 10%;
+  }
+}
+@media (min-width: 1280px) {
+  /* MUI includes two 24px gutters in the container width. */
+  .hero .homeWidth, .shelf .homeWidth { max-width: min(1728px, calc(90% + 48px)); }
+}
 .hero h1 { max-width: 670px; font-size: clamp(2.2rem,5vw,3.85rem); }
 .hero .eyebrow { padding-top: clamp(1.5rem,5vw,4rem); text-transform: uppercase; letter-spacing: .1em; }
 .hero form { display: flex; max-width: 590px; background: white; border-radius: 12px; padding: 5px; }

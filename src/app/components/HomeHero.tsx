@@ -19,7 +19,7 @@ export function HomeHero({ programs, studies }: Props) {
   return (
     <>
       <div className={styles.hero}>
-        <Container>
+        <Container className={styles.homeWidth}>
           <HeaderWrapper position="static" />
           <div className={styles.eyebrow}>Free Church Lessons</div>
           <h1>Completely Free Curriculum for Churches</h1>
@@ -33,12 +33,12 @@ export function HomeHero({ programs, studies }: Props) {
         </Container>
       </div>
       {!!featured.length && <div className={styles.shelf}>
-        <Container>
+        <Container className={styles.homeWidth}>
           <h2>Featured studies</h2>
           <div className={styles.cards}>
             {featured.map(({ program, study }) => (
               <Link key={study.id} href={`/${program.slug}/${study.slug}`}>
-                <Image src={study.image!} width={384} height={216} alt="" />
+                <Image src={study.image!} width={480} height={270} sizes="(max-width: 800px) 48vw, (max-width: 1866px) 22vw, 404px" alt="" />
                 <strong>{study.name}</strong>
                 <span>{program.name}</span>
               </Link>
