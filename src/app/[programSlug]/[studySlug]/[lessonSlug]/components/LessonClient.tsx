@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Container } from "@mui/material";
 import { MarkdownPreviewLight } from "@churchapps/apphelper/markdown";
 import { ErrorBoundary, Layout } from "@/components";
@@ -19,7 +19,36 @@ export default function LessonClient({ lessonData: { venues } }: Props) {
   const [index, setIndex] = useState(0);
   const [print, setPrint] = useState(false);
   const venue = venues[index] ?? venues[0];
-  const { navigation, emphasized } = lessonPresentation(venue.sections);
+  const { navigation, emphasized } = useMemo(() => lessonPresentation(venue.sections), [venue.sections]);
+  const [active, setActive] = useState<number>();
+
+  useEffect(() => {
+    if (!navigation.length) return;
+    const sections = navigation.map(({ index }) => ({ index, node: document.getElementById("section-" + index) }));
+    function update() {
+      let current = sections[0].index;
+      for (const { index, node } of sections) {
+        if (node && node.getBoundingClientRect().top <= 32) current = index;
+      }
+      setActive(current);
+    }
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [navigation]);
+
+  useEffect(() => {
+    const link = document.querySelector<HTMLElement>('nav[aria-label="Lesson sections"] a[aria-current]');
+    const sidebar = link?.closest("aside");
+    if (link && sidebar && sidebar.scrollHeight > sidebar.clientHeight) {
+      const offset = link.getBoundingClientRect().top - sidebar.getBoundingClientRect().top;
+      if (offset < 0 || offset + link.offsetHeight > sidebar.clientHeight) sidebar.scrollTop += offset - sidebar.clientHeight / 2;
+    }
+  }, [active]);
 
   useEffect(() => {
     const syncVenue = () => {
@@ -77,7 +106,7 @@ export default function LessonClient({ lessonData: { venues } }: Props) {
           <aside>
             {!!navigation.length && <nav aria-label="Lesson sections">
               <h3>Sections</h3>
-              {navigation.map(({ section, index: i }) => <a key={i} href={"#section-" + i}>{section.name}</a>)}
+              {navigation.map(({ section, index: i }) => <a key={i} aria-current={active === i ? "location" : undefined} href={"#section-" + i}>{section.name}</a>)}
             </nav>}
             {!!venue.downloads?.length && <>
               <h3>Downloads</h3>

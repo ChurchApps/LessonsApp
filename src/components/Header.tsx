@@ -58,16 +58,7 @@ export function Header(props: Props) {
         </Link>
       </Menu>
     </>
-  ) : (
-    <>
-      <Link href={"/login"} className="cta alt">
-        Login
-      </Link>
-      <Link href="/login?action=register" style={{ paddingRight: 15 }} className="cta">
-        Register
-      </Link>
-    </>
-  );
+  ) : null;
 
   return (
     <div>
@@ -80,11 +71,8 @@ export function Header(props: Props) {
               className="img-fluid"
             />
           </Link>
-          <Box sx={{ display: { xs: "none", md: "flex" }, alignItems: "center", mx: 2 }}>
-            <SearchBar placeholder="Search curriculum..." size="small" expandable />
-          </Box>
           <Box sx={{ display: "flex", alignItems: "center", whiteSpace: "nowrap" }}>
-            <Box sx={{ display: { xs: "flex", md: "none" }, alignItems: "center", mr: 1 }}>
+            <Box sx={{ display: "flex", alignItems: "center", mr: 1 }}>
               <SearchBar placeholder="Search..." size="small" expandable />
             </Box>
             {userAction}

@@ -126,7 +126,7 @@
 .row p { color: #344563; white-space: pre-line; line-height: 1.6; }
 .row strong { color: #14619f; }
 .filters { margin: 1.25rem 0; }
-.filters input, .hero input {
+.hero input {
   border: 1px solid #b6cbe1;
   color: #112040;
   background: white;
@@ -177,7 +177,7 @@
   .row img { width: 60%; margin-bottom: 1rem; }
   .hero { background-position: 64% center; }
   .hero h1 { text-shadow: 0 2px 6px #091537; }
-  .filters input { flex: 1 1 100%; }
+  .filters > :first-child { flex-basis: 100%; }
 }
 .catalog {
   display: grid;
@@ -191,3 +191,19 @@
 .catalog a:hover h3 { text-decoration: underline; }
 .catalog strong { color: #155998; }
 .catalog p { margin-top: .5rem; color: #354864; line-height: 1.6; }
+
+.document aside nav a[aria-current="location"] {
+  color: #10315c;
+  background: #e5f4ff;
+  box-shadow: inset 3px 0 #135a9b;
+  padding-left: .65rem;
+  font-weight: 700;
+}
+@media (min-width: 801px) {
+  .document aside:has(nav) {
+    position: sticky;
+    top: 1rem;
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+  }
+}

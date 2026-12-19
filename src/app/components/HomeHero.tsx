@@ -3,18 +3,14 @@ import Link from "next/link";
 import { Container } from "@mui/material";
 import type { ProgramInterface, StudyInterface } from "@/helpers/interfaces";
 import styles from "@/components/curriculum.module.css";
+import { featuredStudies } from "@/helpers/featuredStudies";
 import { HeaderWrapper } from "./HeaderWrapper";
 
 interface Props { programs: ProgramInterface[]; studies: StudyInterface[]; }
 
 export function HomeHero({ programs, studies }: Props) {
   const ages = [...new Set(programs.map(p => p.age).filter(Boolean))];
-  const featured = ages.flatMap(age => {
-    const program = programs.find(p => p.age === age && studies.some(s => s.programId === p.id && s.slug && s.image));
-    if (!program) return [];
-    const study = studies.find(s => s.programId === program.id && s.slug && s.image);
-    return study ? [{ program, study }] : [];
-  }).slice(0, 4);
+  const featured = featuredStudies(programs, studies, process.env.FEATURED_STUDY_IDS);
 
   return (
     <>
