@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Tab from "@mui/material/Tab";
 import Tabs from "@mui/material/Tabs";
 import { ArrayHelper } from "@churchapps/apphelper";
-import { Studies } from "@/components/Studies";
+import Image from "next/image";
+import Link from "next/link";
+import styles from "@/components/curriculum.module.css";
 import { ProgramInterface, StudyCategoryInterface, StudyInterface } from "@/helpers/interfaces";
 
 interface Props {
@@ -14,7 +16,6 @@ interface Props {
 }
 
 export function CategoriesAndStudies(props: Props) {
-  const [filteredStudies, setFilteredStudies] = useState(props.studies);
   const [category, setCategory] = useState("");
 
   const getCategoryList = () => {
@@ -25,36 +26,35 @@ export function CategoriesAndStudies(props: Props) {
     });
     return (
       <Tabs
-        id="studyCategoryTabs"
+        variant="scrollable"
+        aria-label="Study categories"
         value={category}
         onChange={(_e, newValue) => setCategory(newValue)}
-        TabIndicatorProps={{ style: { background: "transparent" } }}>
+>
         <Tab value="" label="All" />
         {tabs}
       </Tabs>
     );
   };
 
-  useEffect(() => {
-    if (category === "") {
-      setFilteredStudies(props.studies);
-    } else {
-      const filteredCategories = props.studyCategories
-        .filter(sc => sc.categoryName === category)
-        .sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0));
-      const result: StudyInterface[] = [];
-      filteredCategories.forEach(sc => {
-        const study = ArrayHelper.getOne(props.studies, "id", sc.studyId);
-        if (study) result.push(study);
-        setFilteredStudies(result);
-      });
-    }
-  }, [category]);
+  const studies = category ? props.studyCategories
+    .filter(sc => sc.categoryName === category)
+    .sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0))
+    .flatMap(sc => props.studies.filter(study => study.id === sc.studyId)) : props.studies;
 
   return (
     <>
-      {getCategoryList()}
-      {props.studies?.length > 0 && <Studies studies={filteredStudies} slug={`/${props.program.slug}`} />}
+      {!!props.studyCategories.length && getCategoryList()}
+      <div className={styles.catalog}>
+        {studies.map(study => (
+          <Link key={study.id} href={`/${props.program.slug}/${study.slug}`}>
+            {study.image && <Image src={study.image} alt="" width={480} height={270} />}
+            <h3>{study.name}</h3>
+            {!!study.lessonCount && <strong>{study.lessonCount} {study.lessonCount === 1 ? "lesson" : "lessons"}</strong>}
+            <p>{study.shortDescription}</p>
+          </Link>
+        ))}
+      </div>
     </>
   );
 }
