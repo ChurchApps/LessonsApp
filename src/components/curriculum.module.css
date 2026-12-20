@@ -233,7 +233,34 @@
 }
 .tvFeature h2 { color: white; font-size: clamp(2rem, 3vw, 3.2rem); line-height: 1.1; margin: 1rem 0; }
 .tvFeature p { color: #e6eeff; font-size: 1.125rem; line-height: 1.6; max-width: 52ch; }
-.tvPhoto { width: 100%; height: auto; border-radius: 16px; }
+.tour { position: relative; border-radius: 16px; overflow: hidden; background: #101833; }
+.tour video { width: 100%; height: auto; display: block; }
+.tour button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  padding: 4%;
+  border: 0;
+  background: linear-gradient(transparent 54%, #07112c98);
+  cursor: pointer;
+}
+.tour button:focus-visible { outline: 3px solid #80e1ff; outline-offset: -5px; }
+.tour button > span {
+  display: flex;
+  gap: .6rem;
+  align-items: center;
+  background: white;
+  color: #101833;
+  padding: .7rem 1rem;
+  border-radius: 2rem;
+  font-size: clamp(.82rem, 1.2vw, 1rem);
+  font-weight: 700;
+}
+.tour button:hover > span { background: #80e1ff; }
+.tourText { color: #e6eeff; margin-top: .75rem; font-size: .95rem; line-height: 1.6; }
+.tourText summary { cursor: pointer; }
 .tvLinks, .stores { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.3rem; margin-top: 1.25rem; }
 .freeplay a { color: white; text-decoration: underline; text-underline-offset: .22em; }
 .tvLinks a:first-child { color: #171539; background: #80e1ff; padding: .8rem 1.2rem; font-weight: 700; border-radius: 9px; text-decoration: none; }

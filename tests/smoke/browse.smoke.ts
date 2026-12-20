@@ -10,6 +10,10 @@ test("home page lists programs and studies", async ({ page }) => {
   await page.locator('a[href="#freeplay"]').click();
   await expect(page.locator("#freeplay h2")).toBeInViewport();
   await expect(page.locator('#freeplay a[href="https://freeplay.church/#download"]')).toBeVisible();
+  const tour = page.locator("#freeplay video");
+  await expect(tour).toHaveAttribute("preload", "none");
+  await page.getByRole("button", { name: /Watch the FreePlay tour/ }).click();
+  await expect.poll(() => tour.evaluate((el: HTMLVideoElement) => el.currentTime)).toBeGreaterThan(0);
   const studies = await page.locator("a[href]").evaluateAll((as) => as.map((a) => a.getAttribute("href") || "").filter((h) => /^\/[\w-]+\/[\w-]+$/.test(h)));
   expect(studies.length, "study links on the home page").toBeGreaterThan(0);
 });
