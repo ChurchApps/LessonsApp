@@ -20,7 +20,7 @@ export function FreePlayTour() {
         {!started && <button type="button" onClick={() => {
           video.current?.play().catch(() => setStarted(true));
         }}>
-          <span><span aria-hidden="true">▶</span> Watch the FreePlay tour · 0:56</span>
+          <span><span aria-hidden="true">▶</span> Watch the FreePlay tour · 0:57</span>
         </button>}
       </div>
       <details className={styles.tourText}>
