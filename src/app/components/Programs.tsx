@@ -3,11 +3,10 @@ import Link from "next/link";
 import React from "react";
 import { Container, Grid } from "@mui/material";
 import { ArrayHelper } from "@churchapps/apphelper";
-import { ProgramInterface, ProviderInterface, StudyInterface } from "@/helpers/interfaces";
+import { ProgramInterface, StudyInterface } from "@/helpers/interfaces";
 
 interface Props {
   programs: ProgramInterface[];
-  providers: ProviderInterface[];
   studies: StudyInterface[];
 }
 
@@ -66,12 +65,7 @@ const Programs = React.memo((props: Props) => {
   }, [getStudies]);
 
   const programDivs = React.useMemo(() => {
-    const divs: React.JSX.Element[] = [];
-    props.programs.forEach(program => {
-      //temp hack to exclude west ridge kids for now.
-      if (program.id !== "CjDN3VrEm3s") divs.push(getProgramDiv(program));
-    });
-    return divs;
+    return props.programs.map(getProgramDiv);
   }, [props.programs, getProgramDiv]);
 
   return (

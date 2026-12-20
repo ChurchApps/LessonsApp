@@ -29,3 +29,7 @@ NEXT_PUBLIC_GOOGLE_ANALYTICS=
 # TEST_LESSONS_ADMIN_PASSWORD=password
 # TEST_GRACE_EMAIL=demo@b1.church
 # TEST_GRACE_PASSWORD=password
+
+# Optional comma-separated public study IDs in homepage display order (up to four).
+# Unfilled slots use other age groups automatically.
+# FEATURED_STUDY_IDS=

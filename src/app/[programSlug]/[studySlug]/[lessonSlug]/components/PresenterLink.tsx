@@ -37,7 +37,7 @@ export function PresenterLink(props: Props) {
         href="#"
         onClick={e => { e.preventDefault(); loadPresenterData(); }}
         className="cta">
-        <Icon style={{ float: "left", marginRight: 10 }}>play_circle</Icon>Start Lesson
+        <Icon style={{ float: "left", marginRight: 10 }}>play_circle</Icon>Play in browser
       </a>
       {presenterFiles && (
         <Presenter
