@@ -11,7 +11,7 @@ const faqs = [
   },
   {
     question: "What curriculum is available on Lessons.church?",
-    answer: "We offer Ark Kids curriculum for children (preschool and elementary), For Ministry Resources for youth groups, Next Level for adult Bible studies, and curriculum from partner churches and ministries. Christian curriculum companies also donate their older or newly created content to help churches. All curriculum includes video lessons, downloadable materials, and leader guides. We're always looking for more open-source, quality, biblically-based curriculum. If you'd like to contribute, please contact support@churchapps.org."
+    answer: "We offer Ark Kids curriculum for children (preschool and elementary), For Ministry Resources for youth groups, Next Level for adult Bible studies, and curriculum from partner churches and ministries. Christian curriculum companies also donate their older or newly created content to help churches. Available videos, printable materials and leader guides vary by provider. We're always looking for more open-source, quality, biblically-based curriculum. If you'd like to contribute, please contact support@churchapps.org."
   },
   {
     question: "What age groups does Ark Kids curriculum cover?",
@@ -24,11 +24,11 @@ const faqs = [
   { question: "Can I use Lessons.church for multiple campuses?", answer: "Yes, there are no limits on the number of campuses or classrooms. Use Lessons.church across all your locations at no additional cost." },
   {
     question: "How does the classroom scheduling work?",
-    answer: "Our portal allows you to schedule which lessons play in each classroom. You can plan weeks or months in advance, and FreePlay will automatically display the scheduled content."
+    answer: "Use B1 Admin to schedule lessons and assign volunteers. In FreePlay, connect B1.church to access your plans, or browse Lessons.church directly on the TV."
   },
   {
     question: "What is FreePlay?",
-    answer: "FreePlay is a TV app for Android TV, Amazon Fire TV, and Apple TV that displays your scheduled lessons on classroom screens. Install it from freeplay.church, connect it to your church account, and it will automatically play the correct lesson for each classroom."
+    answer: "FreePlay is a free app for Apple TV, Amazon Fire TV and Android TV. Select Lessons.church, open Lessons and choose a program, study and lesson. Download the lesson on your TV and use the remote to play it, even offline."
   },
   {
     question: "Is there a mobile app for volunteers?",
@@ -56,7 +56,7 @@ const faqs = [
   },
   {
     question: "How do I get started with Lessons.church?",
-    answer: "Simply register for a free account at lessons.church, browse the available curriculum, schedule lessons for your classrooms, and download FreePlay. You can be up and running in minutes."
+    answer: "Browse by age group or search for a topic. On a study or lesson page, choose Find in FreePlay for directions to the same content on your TV. You can browse Lessons.church without signing in."
   },
   { question: "Is Lessons.church open source?", answer: "Yes, all our code is open source and available on GitHub at github.com/ChurchApps. Churches can contribute improvements, and developers can see exactly how the platform works." }
 ];
@@ -133,9 +133,9 @@ export default function FAQPage() {
                 variant="contained"
                 color="primary"
                 size="large"
-                href="/login?action=register"
+                href="/#freeplay"
               >
-                Start Free Today
+                Get FreePlay
               </Button>
               <Button
                 variant="outlined"

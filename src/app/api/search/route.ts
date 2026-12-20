@@ -11,7 +11,7 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const response = await textSearch(query, limit);
+    const response = await textSearch(query, limit, { age: searchParams.get("age") || "", type: searchParams.get("type") || "" });
     return NextResponse.json(response);
   } catch (error) {
     console.error("Search error:", error);

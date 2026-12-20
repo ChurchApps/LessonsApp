@@ -57,6 +57,8 @@ export const VideoModal: React.FC<Props> = (props: Props) => {
       } else if (props.url.startsWith("https://player.vimeo.com/video/")) {
         const vimeoId = props.url.split("?")[0].replace("https://player.vimeo.com/video/", "");
         result = getVimeo(vimeoId);
+      } else {
+        result = <video controls playsInline loop={props.loopVideo} src={props.url} style={{ width: "100%", maxHeight: "80vh" }} />;
       }
     }
     return result;
@@ -67,7 +69,7 @@ export const VideoModal: React.FC<Props> = (props: Props) => {
       <Dialog open={true} onClose={props.onClose} fullScreen={true}>
         <DialogTitle>Preview Video</DialogTitle>
         <DialogContent>
-          <div style={{ minWidth: 500 }}>{getVideoElement()}</div>
+          <div style={{ width: "100%" }}>{getVideoElement()}</div>
         </DialogContent>
         <DialogActions sx={{ paddingX: "16px", paddingBottom: "12px" }}>
           <Button variant="outlined" onClick={props.onClose}>

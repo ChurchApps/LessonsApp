@@ -1,48 +1,36 @@
-import { Container, Grid, Stack } from "@mui/material";
+import Image from "next/image";
+import { Container } from "@mui/material";
+import { FreePlayTour } from "./FreePlayTour";
+import styles from "@/components/curriculum.module.css";
 
 export function HomeConnect() {
   return (
-    <div className="homeSection">
-      <Container fixed>
-        <div className="apps">
-          <Grid container justifyContent="center" spacing={3}>
-            <Grid size={{ md: 6, xs: 12 }}>
-              <img src="/images/home/apps.webp" alt="FreePlay TV app and B1 mobile app" width={708} height={443} loading="lazy" className="img-fluid" />
-            </Grid>
-            <Grid size={{ md: 6, xs: 12 }}>
-              <div className="title">
-                <span>DOWNLOAD OUR</span>
-              </div>
-              <h2 style={{ color: "#FFF", marginBottom: 0 }}>TV and Mobile Apps</h2>
-              <p>
-                Great curriculum can make your teaching far more effective, but only if you can reliably deliver it each
-                week.
-              </p>
-              <div>FREEPLAY</div>
-              <Stack direction="row" spacing={2}>
-                <a href="https://play.google.com/store/apps/details?id=church.freeplay">
-                  <img src="/images/apps/google.png" alt="Google Play" className="img-fluid" />
-                </a>
-                <a href="https://apps.apple.com/us/app/id6758970546">
-                  <img src="/images/apps/apple.png" alt="Apple TV" className="img-fluid" />
-                </a>
-                <a href="https://www.amazon.com/dp/B0GMC4S3RS">
-                  <img src="/images/apps/amazon.png" alt="Amazon App Store" className="img-fluid" />
-                </a>
-              </Stack>
-              <div style={{ marginTop: 10 }}>MOBILE APP</div>
-              <Stack direction="row" spacing={2}>
-                <a href="https://play.google.com/store/apps/details?id=church.b1.mobile">
-                  <img src="/images/apps/google.png" alt="Google Play" className="img-fluid" />
-                </a>
-                <a href="https://apps.apple.com/us/app/b1-church/id1610587256">
-                  <img src="/images/apps/apple.png" alt="Apple App Store" className="img-fluid" />
-                </a>
-              </Stack>
-            </Grid>
-          </Grid>
+    <section id="freeplay" className={styles.freeplay} aria-labelledby="freeplay-heading">
+      <Container className={styles.homeWidth}>
+        <div className={styles.tvFeature}>
+          <div>
+            <Image src="/images/home/freeplay.png" alt="FreePlay" width={172} height={43} />
+            <h2 id="freeplay-heading">Teach from your classroom TV</h2>
+            <p>Open FreePlay on your TV and select <strong>Lessons.church</strong>. Download your lesson ahead of time,
+              then press play with the remote. It’s free and works offline. No Lessons.church sign-in required.</p>
+            <div className={styles.tvLinks}>
+              <a href="https://freeplay.church/#download">Get FreePlay <span aria-hidden="true">→</span></a>
+              <a href="https://freeplay.church/#how-it-works">See how it works</a>
+            </div>
+            <div className={styles.stores}>
+              <a href="https://apps.apple.com/us/app/freeplay-church/id6758970546">Apple TV</a>
+              <a href="https://www.amazon.com/dp/B0GMC4S3RS">Fire TV</a>
+              <a href="https://play.google.com/store/apps/details?id=church.freeplay">Android TV</a>
+            </div>
+          </div>
+          <FreePlayTour />
+        </div>
+        <div className={styles.mobileApps}>
+          Plan in <a href="https://admin.b1.church/serving/plans">B1 Admin</a> and follow the lesson on your phone with B1 for{" "}
+          <a href="https://apps.apple.com/us/app/b1-church/id1610587256">iOS</a> or{" "}
+          <a href="https://play.google.com/store/apps/details?id=church.b1.mobile">Android</a>.
         </div>
       </Container>
-    </div>
+    </section>
   );
 }

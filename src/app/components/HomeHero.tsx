@@ -1,75 +1,51 @@
-"use client";
+import Image from "next/image";
+import Link from "next/link";
+import { Container } from "@mui/material";
+import type { ProgramInterface, StudyInterface } from "@/helpers/interfaces";
+import styles from "@/components/curriculum.module.css";
+import { featuredStudies } from "@/helpers/featuredStudies";
+import { HeaderWrapper } from "./HeaderWrapper";
 
-import { Container, Fade, Grid, Link, Slide, Stack } from "@mui/material";
-import { ProviderStatsInterface } from "@/helpers/interfaces";
-import { Header } from "../../components/Header";
-import { Stats } from "./Stats";
+interface Props { programs: ProgramInterface[]; studies: StudyInterface[]; }
 
-interface Props { stats?: ProviderStatsInterface; }
-
-export function HomeHero(props: Props) {
-  const getAppBar = () => <Header position="static" />;
-
-  const getLeftContent = () => (
-    <>
-      <Grid container spacing={3}>
-        <Grid size={{ md: 7, xs: 12 }}>
-          <Slide direction="up" in={true} timeout={800}>
-            <Fade in={true} timeout={800}>
-              <div>
-                <div className="title">Free Church Lessons</div>
-                <h1>Completely Free Curriculum for Churches</h1>
-              </div>
-            </Fade>
-          </Slide>
-          <p>
-            We believe that limited church budgets should never stand in the way of teaching both children and adults
-            the word of God in the most effective way possible.
-          </p>
-          <Link href="/login?action=register" className="cta" underline="none" style={{ color: "#FFF" }}>
-            Join for <b>FREE</b> Curriculum
-          </Link>
-          <Stats stats={props.stats} />
-        </Grid>
-      </Grid>
-    </>
-  );
-
-  const getAge = (name: string, anchor: string) => (
-    <a href={"#" + anchor} className="ageBox" key={anchor}>
-      <div className="ageIcon">
-        <img src={"/images/home/hero-" + name.toLowerCase() + ".webp"} alt={name + " curriculum"} width={290} height={230} className="img-fluid" />
-      </div>
-    </a>
-  );
-
-  const getAges = () => {
-    const result = [getAge("Preschool", "ark-preschool"), getAge("Elementary", "ark"), getAge("Teen", "forministryresources"), getAge("Adult", "next-level")];
-
-    return (
-      <Fade in={true} timeout={2000}>
-        <div>
-          <Stack spacing={1} style={{ padding: "50px 5px 0px 5px" }} direction={{ xs: "row", md: "column" }}>
-            {result}
-          </Stack>
-        </div>
-      </Fade>
-    );
-  };
+export function HomeHero({ programs, studies }: Props) {
+  const ages = [...new Set(programs.map(p => p.age).filter(Boolean))];
+  const featured = featuredStudies(programs, studies, process.env.FEATURED_STUDY_IDS);
 
   return (
-    <div id="hero">
-      <Container fixed>
-        {getAppBar()}
-        <Grid container spacing={3}>
-          <Grid size={{ md: 10, xs: 12 }}>
-            {getLeftContent()}
-          </Grid>
-          <Grid size={{ md: 2, xs: 12 }}>
-            {getAges()}
-          </Grid>
-        </Grid>
-      </Container>
-    </div>
+    <>
+      <div className={styles.hero}>
+        <Container className={styles.homeWidth}>
+          <HeaderWrapper position="static" />
+          <div className={styles.eyebrow}>Free Church Lessons</div>
+          <h1>Completely Free Curriculum for Churches</h1>
+          <form action="/search" role="search">
+            <input name="q" type="search" aria-label="Search lessons and studies" placeholder="Search lessons and studies" required />
+            <button type="submit">Search</button>
+          </form>
+          <div className={styles.ages}>
+            {ages.map(age => <Link key={age} href={{ pathname: "/search", query: { age } }}>{age}</Link>)}
+          </div>
+          <a className={styles.tvAnchor} href="#freeplay">
+            <Image src="/images/home/freeplay.png" alt="FreePlay" width={100} height={25} />
+            <span>Play lessons on your TV <span aria-hidden="true">↓</span></span>
+          </a>
+        </Container>
+      </div>
+      {!!featured.length && <div className={styles.shelf}>
+        <Container className={styles.homeWidth}>
+          <h2>Featured studies</h2>
+          <div className={styles.cards}>
+            {featured.map(({ program, study }) => (
+              <Link key={study.id} href={`/${program.slug}/${study.slug}`}>
+                <Image src={study.image!} width={480} height={270} sizes="(max-width: 800px) 48vw, (max-width: 1866px) 22vw, 404px" alt="" />
+                <strong>{study.name}</strong>
+                <span>{program.name}</span>
+              </Link>
+            ))}
+          </div>
+        </Container>
+      </div>}
+    </>
   );
 }

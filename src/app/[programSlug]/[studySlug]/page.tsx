@@ -4,12 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import Container from "@mui/material/Container";
-import Grid from "@mui/material/Grid";
+import styles from "@/components/curriculum.module.css";
 import { ApiHelper } from "@churchapps/apphelper";
-import { HeaderWrapper } from "@/app/components/HeaderWrapper";
+import { CurriculumHeader } from "@/components/CurriculumHeader";
 import { MarkdownWrapper } from "@/app/components/MarkdownWrapper";
 import { Layout } from "@/components/Layout";
-import { Lessons } from "@/components/Lessons";
+
 import { EnvironmentHelper } from "@/helpers";
 import { MetaHelper } from "@/helpers/MetaHelper";
 import { SITE_URL, SeoHelper } from "@/helpers/SeoHelper";
@@ -89,44 +89,22 @@ export default async function StudyPage({ params }: { params: Promise<PageParams
   return (
     <>
       <Layout withoutNavbar>
-        <div id="studyHero">
-          <div className="content">
-            <Container fixed>
-              <HeaderWrapper position="static" />
-              <Grid container spacing={2}>
-                <Grid size={{ md: 7, xs: 12 }}>
-                  <div className="breadcrumb">
-                    <Link href={"/" + program!.slug}>{program!.name}</Link>
-                  </div>
-                  <h1>{study!.name}</h1>
-                </Grid>
-              </Grid>
-
-              <div style={{ height: 50 }}></div>
-              <Image
-                className="badge"
-                src={study!.image ?? "/not-found"}
-                alt={`${study!.name} - ${program!.name} curriculum`}
-                width={320}
-                height={180}
-                loading="eager"
-                priority={true}
-                quality={75}
-              />
-            </Container>
+        <CurriculumHeader program={program!.name || ""} programSlug={program!.slug || ""} title={study.name || ""} image={study.image} />
+        {study.description && <div className={styles.intro}><Container><MarkdownWrapper value={study.description} /></Container></div>}
+        <Container>
+          <div className={styles.list}>
+            {lessons?.map(lesson => (
+              <Link key={lesson.id} href={`/${program!.slug}/${study.slug}/${lesson.slug}`} className={styles.row}>
+                {lesson.image && <Image src={lesson.image} alt="" width={384} height={216} />}
+                <div>
+                  {lesson.title && <strong>{lesson.name}</strong>}
+                  <h2>{lesson.title || lesson.name}</h2>
+                  <p>{lesson.description}</p>
+                </div>
+              </Link>
+            ))}
           </div>
-        </div>
-        <div className="pageSection">
-          <Container fixed>
-            <div id="studyIntro">
-              <h2>Lessons</h2>
-              <div>
-                <MarkdownWrapper value={study!.description ?? ""} />
-              </div>
-            </div>
-            {lessons && lessons.length > 0 && <Lessons lessons={lessons} slug={`/${program!.slug}/${study!.slug}`} />}
-          </Container>
-        </div>
+        </Container>
 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: SeoHelper.jsonLd(getJsonLd(program!, study!, lessons?.length ?? 0)) }} />
       </Layout>

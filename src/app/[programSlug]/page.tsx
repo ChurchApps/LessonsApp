@@ -6,6 +6,7 @@ import { Container } from "@mui/material";
 import { ApiHelper } from "@churchapps/apphelper";
 import { HeaderWrapper } from "@/app/components/HeaderWrapper";
 import { MarkdownWrapper } from "@/app/components/MarkdownWrapper";
+import styles from "@/components/curriculum.module.css";
 import { Layout } from "@/components/Layout";
 import { EnvironmentHelper } from "@/helpers";
 import { MetaHelper } from "@/helpers/MetaHelper";
@@ -85,45 +86,30 @@ export default async function ProgramPage({ params }: { params: Promise<PagePara
   // The slug lookup is case-insensitive; send /Ark-Preschool to /ark-preschool instead of serving a duplicate.
   if (props.program.slug && props.program.slug !== programSlug) permanentRedirect("/" + props.program.slug);
 
+  const { program } = props;
   return (
     <Layout withoutNavbar>
-      <div id="programHero" style={{ backgroundImage: "url('/images/programs/" + props.program!.slug + ".jpg')" }}>
-        <div className="content">
-          <Container fixed>
-            <HeaderWrapper position="static" />
-            <h1>{props.program!.name}</h1>
-            <div style={{ marginBottom: 20 }}>{props.program!.shortDescription}</div>
-            <ProgramVideo program={props.program!} />
-            <div style={{ height: 90 }}></div>
-            <Image
-              src={props.program!.image || "/not-found"}
-              alt={props.program!.name || ""}
-              width={320}
-              height={180}
-              className="badge"
-              loading="eager"
-              priority={true}
-              quality={75}
-            />
-          </Container>
-        </div>
-      </div>
-      <div className="pageSection">
-        <Container fixed>
-          <div id="programIntro">
-            <h2>Studies</h2>
+      <div className={styles.cover} style={{ backgroundImage: `linear-gradient(90deg, #101633e8, #10163333), url('/images/programs/${program.slug}.jpg')`, backgroundSize: "cover", backgroundPosition: "center 25%" }}>
+        <Container>
+          <HeaderWrapper position="static" />
+          <div className={styles.headline}>
             <div>
-              <MarkdownWrapper value={props.program!.description ?? ""} />
+              <strong>{program.age}</strong>
+              <h1>{program.name}</h1>
+              <p>{program.shortDescription}</p>
+              <div className={styles.actions}><ProgramVideo program={program} /></div>
             </div>
+            {program.image && <Image src={program.image} alt={program.name || ""} width={480} height={270} priority />}
           </div>
-
-          <CategoriesAndStudies
-            program={props.program!}
-            studies={props.studies ?? []}
-            studyCategories={props.studyCategories ?? []}
-          />
         </Container>
       </div>
+      {program.description && <div className={styles.intro}><Container><MarkdownWrapper value={program.description} /></Container></div>}
+      <Container>
+        <div className={styles.list}>
+          <h2>Studies</h2>
+          <CategoriesAndStudies program={program} studies={props.studies ?? []} studyCategories={props.studyCategories ?? []} />
+        </div>
+      </Container>
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: SeoHelper.jsonLd(getJsonLd(props.program!)) }} />
     </Layout>
