@@ -49,6 +49,7 @@ export function PresenterSlide(props: Props) {
         src={props.file.url || ""}
         style={{ width: "100vw", height: "100vh" }}
         autoPlay={true}
+        loop={props.file.loopVideo === true}
         playsInline
       />
     );

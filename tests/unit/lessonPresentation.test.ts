@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { lessonPresentation } from "../../src/helpers/lessonPresentation.ts";
+import { countLabel, lessonPresentation, previewFiles } from "../../src/helpers/lessonPresentation.ts";
 
 const media = (url: string) => ({ actionType: "play", files: [{ url }] });
 const say = { actionType: "say", content: "Welcome!" };
@@ -25,4 +25,13 @@ it("retains source indexes for duplicate headings and ignores empty navigation s
   const { navigation, emphasized } = lessonPresentation(sections);
   assert.deepEqual(navigation.map(item => item.index), [0, 2]);
   assert.equal(emphasized, undefined);
+});
+
+it("counts and lists every slide of a set, skipping files with no preview", () => {
+  const files = [{ url: "1.png" }, { url: "2.jpg" }, { url: "notes.pdf" }, { url: "3.png" }];
+  const slides = previewFiles({ actionType: "play", files });
+  assert.deepEqual(slides.map(f => f.url), ["1.png", "2.jpg", "3.png"]);
+  assert.equal(countLabel(slides), "3 slides");
+  assert.equal(countLabel([{ url: "1.png" }, { url: "2.mp4" }]), "2 items");
+  assert.equal(countLabel([{ url: "1.png" }]), "");
 });

@@ -1,7 +1,16 @@
-import type { FeedActionInterface, FeedSectionInterface } from "./interfaces";
+import type { FeedActionInterface, FeedFileInterface, FeedSectionInterface } from "./interfaces";
 
-export function mediaKind(action: FeedActionInterface) {
-  const file = action.files?.[0];
+export const mediaKind = (action: FeedActionInterface) => fileKind(action.files?.[0]);
+
+// The images and videos of a slide set, in order. Other files have no preview to step to.
+export const previewFiles = (action: FeedActionInterface) => (action.files || []).filter(file => ["image", "video"].includes(fileKind(file)));
+
+export function countLabel(files: FeedFileInterface[]) {
+  if (files.length < 2) return "";
+  return files.length + (files.every(file => fileKind(file) === "image") ? " slides" : " items");
+}
+
+export function fileKind(file?: FeedFileInterface) {
   if (!file?.url && !file?.streamUrl) return "missing";
   const path = (file.url || "").split(/[?#]/)[0];
   const type = file.fileType || "";

@@ -10,35 +10,23 @@ import { Presenter } from "@/components/Presenter";
 import { OlfActionEdit } from "@/components/open-lesson/OlfActionEdit";
 import { OlfPrintPreview } from "@/components/open-lesson/OlfPrintPreview";
 import { OlfSectionEdit } from "@/components/open-lesson/OlfSectionEdit";
-import { FeedActionInterface, FeedSectionInterface, FeedVenueInterface, PlaylistFileInterface } from "@/helpers";
+import { FeedActionInterface, FeedSectionInterface, FeedVenueInterface } from "@/helpers";
 
 export default function OlfInner() {
   const [data, setData] = useState<FeedVenueInterface>({} as FeedVenueInterface);
   const [editSectionIndex, setEditSectionIndex] = useState<number | null>(null);
   const [editActionIndex, setEditActionIndex] = useState<number | null>(null);
   const [showPrintPreview, setShowPrintPreview] = useState(false);
-  const [presenterFiles, setPresenterFiles] = useState<PlaylistFileInterface[] | null>(null);
+  const [presenting, setPresenting] = useState(false);
 
   const searchParams = useSearchParams();
 
-  const loadPresenterData = () => {
-    const result: PlaylistFileInterface[] = [];
-    data?.sections?.forEach(s => {
-      s.actions?.forEach(a => {
-        a.files?.forEach(f => {
-          const file: PlaylistFileInterface = {
-            name: f.name || "",
-            url: f.url || "",
-            seconds: f.seconds || 3600,
-            loopVideo: f.loop || false
-          };
-          result.push(file);
-        });
-      });
-    });
-
-    setPresenterFiles(result);
-  };
+  const loadPlaylist = async () => ({
+    messages: (data?.sections || []).map(section => ({
+      name: section.name,
+      files: (section.actions || []).flatMap(a => a.files || []).map(f => ({ name: f.name || "", url: f.url || "", seconds: f.seconds || 3600, loopVideo: f.loop || false }))
+    }))
+  });
 
   const handleMarkdownChange = (newValue: string) => {
     const d = { ...data };
@@ -408,7 +396,7 @@ export default function OlfInner() {
                     text="Print Preview"
                     onClick={() => { setShowPrintPreview(true); }}
                   />
-                  <SmallButton icon="play_arrow" text="Play Media" onClick={loadPresenterData} />
+                  <SmallButton icon="play_arrow" text="Play Media" onClick={() => setPresenting(true)} />
                 </Stack>
                 <input id="fileUpload" type="file" onChange={handleFileChange} style={{ display: "none" }} />
                 <Box
@@ -497,12 +485,7 @@ export default function OlfInner() {
             onClose={() => { setShowPrintPreview(false); }}
           />
         )}
-        {presenterFiles && (
-          <Presenter
-            files={presenterFiles}
-            onClose={() => { setPresenterFiles(null); }}
-          />
-        )}
+        {presenting && <Presenter loadPlaylist={loadPlaylist} onClose={() => setPresenting(false)} />}
       </>
     );
   }

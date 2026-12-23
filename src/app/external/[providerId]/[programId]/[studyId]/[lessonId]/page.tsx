@@ -11,7 +11,7 @@ import { Layout, Venue } from "@/components";
 import { Header } from "@/components/Header";
 import { Presenter } from "@/components/Presenter";
 import { LessonSidebar } from "@/components/lesson/LessonSidebar";
-import { ApiHelper, FeedVenueInterface, LessonFeedDataInterface, PlaylistFileInterface, PlaylistMessageInterface, PlaylistResponseInterface } from "@/helpers";
+import { ApiHelper, FeedVenueInterface, LessonFeedDataInterface } from "@/helpers";
 import { ExternalProviderHelper } from "@/helpers/ExternalProviderHelper";
 
 type PageParams = { providerId: string; programId: string; studyId: string; lessonId: string };
@@ -22,7 +22,7 @@ export default function LessonsPage() {
   const [lessonData, setLessonData] = React.useState<LessonFeedDataInterface | null>(null);
   const [selectedVenue, setSelectedVenue] = React.useState<FeedVenueInterface>(lessonData?.venues?.[0] as FeedVenueInterface);
   const [print, setPrint] = React.useState<number>(0);
-  const [presenterFiles, setPresenterFiles] = React.useState<PlaylistFileInterface[] | null>(null);
+  const [presenting, setPresenting] = React.useState(false);
 
   const loadData = async () => {
     const lessonList = await ApiHelper.getAnonymous("/externalProviders/" + params.providerId + "/lessons", "LessonsApi");
@@ -42,21 +42,16 @@ export default function LessonsPage() {
     setSelectedVenue(data?.venues?.[0]);
   };
 
-  const loadPresenterData = (loaded: LessonFeedDataInterface) => {
+  const startPresenter = () => {
     try {
       AnalyticsHelper.logEvent("Presenter", "Start", selectedVenue.name);
     } catch (error) {
       console.warn("Analytics logging failed:", error);
     }
-    const url = `/externalProviders/playlist/${loaded.providerId}/${loaded.programId}/${loaded.studyId}/${loaded.lessonId}/${loaded.venueId}`;
-    ApiHelper.get(url, "LessonsApi").then((data: PlaylistResponseInterface) => {
-      const result: PlaylistFileInterface[] = [];
-      data?.messages?.forEach((m: PlaylistMessageInterface) => {
-        m.files?.forEach((f: PlaylistFileInterface) => { result.push(f); });
-      });
-      setPresenterFiles(result);
-    });
+    setPresenting(true);
   };
+
+  const loadPlaylist = () => ApiHelper.get(`/externalProviders/playlist/${lessonData?.providerId}/${lessonData?.programId}/${lessonData?.studyId}/${lessonData?.lessonId}/${lessonData?.venueId}`, "LessonsApi");
 
   useEffect(() => { loadData(); }, []);
 
@@ -87,7 +82,7 @@ export default function LessonsPage() {
                 )}
                 <a
                   href="about:blank"
-                  onClick={e => { e.preventDefault(); loadPresenterData(lessonData); }}
+                  onClick={e => { e.preventDefault(); startPresenter(); }}
                   className="cta">
                   <Icon style={{ float: "left", marginRight: 10 }}>play_circle</Icon>Start Lesson
                 </a>
@@ -124,12 +119,7 @@ export default function LessonsPage() {
         </Grid>
       </Grid>
 
-      {presenterFiles && (
-        <Presenter
-          files={presenterFiles}
-          onClose={() => { setPresenterFiles(null); }}
-        />
-      )}
+      {presenting && <Presenter loadPlaylist={loadPlaylist} onClose={() => setPresenting(false)} />}
     </Layout>
   );
 }
