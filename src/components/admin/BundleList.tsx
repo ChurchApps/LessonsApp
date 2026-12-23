@@ -12,13 +12,7 @@ import {
   ResourceInterface,
   VariantInterface
 } from "@/helpers";
-
-function formatBytes(bytes?: number): string {
-  if (!bytes || bytes < 0) return "";
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
-  return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
-}
+import { formatBytes } from "@/helpers/formatBytes";
 import { AssetEdit } from "./AssetEdit";
 import { BulkAssetAdd } from "./BulkAssetAdd";
 import { BundleEdit } from "./BundleEdit";
