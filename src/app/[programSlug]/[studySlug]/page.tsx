@@ -13,6 +13,7 @@ import { Layout } from "@/components/Layout";
 import { EnvironmentHelper } from "@/helpers";
 import { MetaHelper } from "@/helpers/MetaHelper";
 import { SITE_URL, SeoHelper } from "@/helpers/SeoHelper";
+import { canonicalRedirect, slugPath } from "@/helpers/slugPath";
 import { LessonInterface, ProgramInterface, StudyInterface } from "@/helpers/interfaces";
 
 type PageParams = { programSlug: string; studySlug: string };
@@ -42,8 +43,8 @@ const loadSharedData = async (params: Promise<PageParams>): Promise<LoadDataResu
 };
 
 const getJsonLd = (program: ProgramInterface, study: StudyInterface, lessonCount: number) => {
-  const programUrl = SITE_URL + "/" + program.slug;
-  const url = programUrl + "/" + study.slug;
+  const programUrl = SITE_URL + slugPath(program.slug);
+  const url = SITE_URL + slugPath(program.slug, study.slug);
   const programName = SeoHelper.cleanName(program.name);
   const name = SeoHelper.cleanName(study.name);
   return {
@@ -71,7 +72,7 @@ export async function generateMetadata({ params }: { params: Promise<PageParams>
     const studyName = SeoHelper.cleanName(props.study.name);
     const title = SeoHelper.studyTitle(programName, studyName);
     const description = SeoHelper.studyDescription(programName, studyName, props.lessons?.length, props.study.description);
-    return MetaHelper.getMetaData(title, description, props.study.image, undefined, "/" + props.program?.slug + "/" + props.study.slug);
+    return MetaHelper.getMetaData(title, description, props.study.image, undefined, slugPath(props.program?.slug, props.study.slug));
   }
   return MetaHelper.getMetaData();
 }
@@ -84,7 +85,8 @@ export default async function StudyPage({ params }: { params: Promise<PageParams
   if (!study?.id) notFound();
   // Slug lookups are case-insensitive; redirect case variants to the one canonical URL.
   const { programSlug, studySlug } = await params;
-  if (program?.slug && study.slug && (program.slug !== programSlug || study.slug !== studySlug)) permanentRedirect("/" + program.slug + "/" + study.slug);
+  const redirectPath = program?.slug && study.slug && canonicalRedirect([programSlug, studySlug], [program.slug, study.slug]);
+  if (redirectPath) permanentRedirect(redirectPath);
 
   return (
     <>

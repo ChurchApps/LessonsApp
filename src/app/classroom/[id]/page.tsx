@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useParams, useSearchParams } from "next/navigation";
+import { notFound, useParams, useSearchParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { AppBar, Container, Grid, Stack } from "@mui/material";
 import { ArrayHelper, ChurchInterface, DateHelper, UserHelper } from "@churchapps/apphelper";
@@ -16,6 +16,7 @@ import {
   ScheduleInterface,
   StudyInterface
 } from "@/helpers";
+import { loadClassroom } from "@/helpers/classroomLoader";
 import { ExternalProviderHelper } from "@/helpers/ExternalProviderHelper";
 
 type PageParams = { id: string };
@@ -32,17 +33,25 @@ export default function Venue() {
   const [church, setChurch] = useState<ChurchInterface | null>(null);
   const [churchSettings, setChurchSettings] = useState<Record<string, string>>({});
 
+  const [missing, setMissing] = useState(false);
+  const [error, setError] = useState("");
+
   const id = params.id;
   const upcoming = searchParams.get("upcoming") === "1";
 
-  useEffect(() => { loadData(); }, [params.id]);
+  useEffect(() => {
+    setMissing(false);
+    setError("");
+    loadData().catch(() => setError("This classroom could not be loaded. Please try again later."));
+  }, [params.id]);
 
   const loadData = async () => {
     EnvironmentHelper.init();
     if (id) {
       ApiHelper.getAnonymous("/programs/public", "LessonsApi").then((p: ProgramInterface[]) => setPrograms(p));
 
-      const c = await ApiHelper.getAnonymous("/classrooms/" + id, "LessonsApi");
+      const c = await loadClassroom(ApiHelper.getConfig("LessonsApi")!.url, id);
+      if (!c) { setMissing(true); return; }
       setClassroom(c);
 
       // Parents are anonymous; /churches/:id needs a member token, so the name only shows for the church's own users.
@@ -152,6 +161,8 @@ export default function Venue() {
     return result;
   };
 
+  if (missing) notFound();
+
   let logoUrl = "/images/logo-dark.png";
   if (churchSettings?.logoDark) logoUrl = churchSettings.logoDark;
 
@@ -178,6 +189,7 @@ export default function Venue() {
       </div>
       <Container fixed>
         <h1>{classroom?.name} Lesson</h1>
+        {error && <p role="alert">{error}</p>}
         {getRows()}
       </Container>
 
