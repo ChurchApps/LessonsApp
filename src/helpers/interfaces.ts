@@ -248,6 +248,8 @@ export interface PlaylistFileInterface {
   loopVideo: boolean;
 }
 
+export interface PresenterSlideInterface extends PlaylistFileInterface { section?: string; }
+
 export interface FeedActionInterface {
   actionType?: string;
   content?: string;
@@ -355,7 +357,7 @@ export interface LessonTreeInterface {
   }>;
 }
 
-export interface PlaylistMessageInterface { files?: PlaylistFileInterface[]; }
+export interface PlaylistMessageInterface { name?: string; files?: PlaylistFileInterface[]; }
 
 export interface PlaylistResponseInterface { messages?: PlaylistMessageInterface[]; }
 

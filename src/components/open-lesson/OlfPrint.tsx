@@ -1,14 +1,17 @@
 import Image from "next/image";
 import { MarkdownPreviewLight } from "@churchapps/apphelper/markdown";
 import { FeedActionInterface, FeedSectionInterface, FeedVenueInterface } from "@/helpers";
+import { groupActions } from "@/helpers/printFeed";
+import { SupplyList } from "./SupplyList";
 
 interface Props { feed: FeedVenueInterface; }
 
 export function OlfPrint(props: Props) {
   const getActionGroups = (section: FeedSectionInterface) => {
-    const blocks = groupActions(section.actions || []);
+    const blocks = groupActions(section.actions);
     const result: React.JSX.Element[] = [];
     blocks.forEach(b => {
+      if (b.role) result.push(<div className="olfRole">{b.role}</div>);
       result.push(<div className="olfActionBlock">
         <table>
           <tr>
@@ -33,25 +36,12 @@ export function OlfPrint(props: Props) {
     return result;
   };
 
-  const groupActions = (actions: FeedActionInterface[]) => {
-    let lastActionType = "";
-    const result: { actions: FeedActionInterface[] }[] = [];
-    actions?.forEach(a => {
-      if (lastActionType !== a.actionType || result.length === 0) {
-        result.push({ actions: [a] });
-        lastActionType = a.actionType || "";
-      } else {
-        result[result.length - 1].actions.push(a);
-      }
-    });
-    return result;
-  };
-
   const getSections = () => {
     const result: React.JSX.Element[] = [];
     props.feed?.sections?.forEach((s, sectionIndex) => {
       result.push(<div className="olfSection" key={"section" + sectionIndex}>
         <h2>{s.name}</h2>
+        {s.materials && <div className="olfMaterials"><b>Materials:</b> {s.materials}</div>}
         {getActionGroups(s)}
       </div>);
     });
@@ -80,6 +70,7 @@ export function OlfPrint(props: Props) {
           <MarkdownPreviewLight value={props.feed.lessonDescription || ""} />
         </div>
         <div style={{ clear: "both" }}></div>
+        <SupplyList feed={props.feed} />
       </div>
       <div className="olfBody">{getSections()}</div>
     </div>

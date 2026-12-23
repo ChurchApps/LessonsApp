@@ -7,6 +7,7 @@ interface Props {
   streamUrl?: string;
   url?: string;
   loopVideo?: boolean;
+  steps?: React.ReactNode;
 }
 
 export const VideoModal: React.FC<Props> = (props: Props) => {
@@ -72,6 +73,7 @@ export const VideoModal: React.FC<Props> = (props: Props) => {
           <div style={{ width: "100%" }}>{getVideoElement()}</div>
         </DialogContent>
         <DialogActions sx={{ paddingX: "16px", paddingBottom: "12px" }}>
+          {props.steps}
           <Button variant="outlined" onClick={props.onClose}>
             Close
           </Button>

@@ -63,7 +63,9 @@ export function SimpleCarousel({
       {(navButtonsAlwaysVisible || children.length > 1) && (
         <>
           <IconButton
+            aria-label="Previous slide"
             onClick={handlePrevious}
+            onMouseDown={e => e.preventDefault()} // keep focus off the button so the space key still advances
             sx={{
               position: "absolute",
               left: 8,
@@ -78,7 +80,9 @@ export function SimpleCarousel({
           </IconButton>
 
           <IconButton
+            aria-label="Next slide"
             onClick={handleNext}
+            onMouseDown={e => e.preventDefault()}
             sx={{
               position: "absolute",
               right: 8,
