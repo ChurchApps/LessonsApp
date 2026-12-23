@@ -2,6 +2,7 @@ import { Icon } from "@mui/material";
 import { AnalyticsHelper, CommonEnvironmentHelper } from "@churchapps/apphelper";
 import { FeedDownloadInterface, UserHelper } from "@/helpers";
 import { logDownload } from "@/helpers/DownloadLogger";
+import { formatBytes } from "@/helpers/formatBytes";
 
 interface Props { downloads: FeedDownloadInterface[]; lessonId: string; }
 
@@ -33,13 +34,14 @@ export function Downloads(props: Props) {
     const result: React.JSX.Element[] = [];
     props.downloads?.forEach((d, idx) => {
       if (!d.files || !d.files[0]) return;
+      const size = formatBytes(d.files[0].bytes);
       result.push(<li key={"download-" + idx}>
         <a
           href={d.files[0].url}
           onClick={_e => { trackDownload(d); }}
           download={true}>
           <Icon>download</Icon>
-          {d?.name}
+          {d?.name}{size && ` (${size})`}
         </a>
       </li>);
     });

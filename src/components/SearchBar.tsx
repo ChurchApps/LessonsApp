@@ -1,10 +1,10 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ClearIcon from "@mui/icons-material/Clear";
 import SearchIcon from "@mui/icons-material/Search";
-import { Box, Chip, CircularProgress, ClickAwayListener, IconButton, InputAdornment, List, ListItem, ListItemAvatar, ListItemText, Paper, TextField, Typography } from "@mui/material";
+import { Autocomplete, Box, Chip, CircularProgress, ClickAwayListener, IconButton, InputAdornment, ListItemAvatar, ListItemText, TextField, Typography } from "@mui/material";
 import { resultLink } from "@/app/search/resultLink";
 import type { SearchResult } from "@/helpers/SearchHelper";
 
@@ -23,57 +23,45 @@ export function SearchBar({ placeholder = "Search curriculum (e.g., 'peace', 'ad
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchResult[]>([]);
   const [loading, setLoading] = useState(false);
-  const [showDropdown, setShowDropdown] = useState(false);
+  const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
-  const debounceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const tooShort = query.trim().length < 2;
 
-  const performSearch = useCallback(async (searchQuery: string) => {
-    if (!searchQuery.trim()) {
-      setResults([]);
-      setLoading(false);
-      return;
-    }
-
-    setLoading(true);
-    try {
-      const response = await fetch(`/api/search?q=${encodeURIComponent(searchQuery)}&limit=8`);
-      const data = await response.json();
-      setResults(data.results || []);
-    } catch (error) {
-      console.error("Search error:", error);
-      setResults([]);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value;
-    setQuery(value);
-    setShowDropdown(true);
-
-    if (debounceTimer.current) { clearTimeout(debounceTimer.current); }
-
-    debounceTimer.current = setTimeout(() => { performSearch(value); }, 300);
-  };
+  useEffect(() => {
+    setResults([]);
+    setLoading(!tooShort);
+    if (tooShort) return;
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      try {
+        const response = await fetch(`/api/search?q=${encodeURIComponent(query)}&limit=8`, { signal: controller.signal });
+        const data = await response.json();
+        if (!controller.signal.aborted) setResults(data.results || []);
+      } catch (error) {
+        if (!controller.signal.aborted) console.error("Search error:", error);
+      } finally {
+        if (!controller.signal.aborted) setLoading(false);
+      }
+    }, 300);
+    return () => { clearTimeout(timer); controller.abort(); };
+  }, [query, tooShort]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (query.trim()) { setShowDropdown(false); router.push(`/search?q=${encodeURIComponent(query)}`); }
+    if (query.trim()) { setOpen(false); router.push(`/search?q=${encodeURIComponent(query)}`); }
   };
 
-  const handleResultClick = (result: SearchResult) => {
-    setShowDropdown(false);
+  const handleSelect = (result: SearchResult | null) => {
+    if (!result) return;
+    setOpen(false);
     setQuery("");
-
     router.push(resultLink(result));
   };
 
   const handleClear = () => {
     setQuery("");
-    setResults([]);
-    setShowDropdown(false);
+    setOpen(false);
     if (expandable) {
       setExpanded(false);
     } else {
@@ -82,17 +70,11 @@ export function SearchBar({ placeholder = "Search curriculum (e.g., 'peace', 'ad
   };
 
   const handleClickAway = () => {
-    setShowDropdown(false);
+    setOpen(false);
     if (expandable && !query) { setExpanded(false); }
   };
 
   const handleExpand = () => { setExpanded(true); setTimeout(() => inputRef.current?.focus(), 100); };
-
-  useEffect(() => {
-    return () => {
-      if (debounceTimer.current) { clearTimeout(debounceTimer.current); }
-    };
-  }, []);
 
   if (expandable && !expanded) {
     return (
@@ -129,170 +111,113 @@ export function SearchBar({ placeholder = "Search curriculum (e.g., 'peace', 'ad
     <ClickAwayListener onClickAway={handleClickAway}>
       <Box
         sx={{
-          position: "relative",
-          width: expandable ? 400 : fullWidth ? "100%" : "auto",
+          // The header has no room beside the logo on small screens, so there the open search covers the bar.
+          position: expandable ? { xs: "absolute", md: "static" } : "static",
+          left: 8,
+          right: 8,
+          zIndex: 1,
+          width: expandable ? { xs: "auto", md: 400 } : fullWidth ? "100%" : "auto",
           height: expandable ? 40 : "auto",
           display: "flex",
-          alignItems: "center",
-          transition: "width 0.2s ease-in-out"
+          alignItems: "center"
         }}>
-        <form onSubmit={handleSubmit} style={{ width: "100%", margin: 0 }}>
-          <TextField
-            inputRef={inputRef}
+        <form onSubmit={handleSubmit} role="search" style={{ width: "100%", margin: 0 }}>
+          <Autocomplete
             fullWidth
-            variant={variant}
             size={size}
-            placeholder={placeholder}
-            value={query}
-            onChange={handleChange}
-            onFocus={() => { if (query) setShowDropdown(true); }}
-            autoFocus={autoFocus || expandable}
-            slotProps={{
-              input: {
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <SearchIcon color="action" />
-                  </InputAdornment>
-                ),
-                endAdornment: (
-                  <InputAdornment position="end">
-                    {loading ? (
-                      <CircularProgress size={20} />
-                    ) : query ? (
-                      <IconButton size="small" onClick={handleClear}>
-                        <ClearIcon fontSize="small" />
-                      </IconButton>
-                    ) : null}
-                  </InputAdornment>
-                )
-              }
-            }}
-            sx={{
-              "& .MuiOutlinedInput-root": {
-                backgroundColor: "rgba(255, 255, 255, 0.95)",
-                borderRadius: 2,
-                ...(expandable && { height: 40 }),
-                "&:hover": { backgroundColor: "white" },
-                "&.Mui-focused": { backgroundColor: "white" }
-              }
-            }}
+            options={results}
+            value={null}
+            inputValue={query}
+            open={open && !!query}
+            onOpen={() => setOpen(true)}
+            onClose={() => setOpen(false)}
+            onInputChange={(_, value, reason) => { if (reason === "input") { setQuery(value); setOpen(true); } }}
+            onChange={(_, result) => handleSelect(result)}
+            filterOptions={items => items}
+            getOptionKey={result => result.id}
+            getOptionLabel={result => result.name}
+            clearOnBlur={false}
+            loading={loading}
+            loadingText="Searching..."
+            noOptionsText={tooShort ? "Type at least 2 characters to search" : `No results found for "${query}"`}
+            renderOption={({ key, ...optionProps }, result) => (
+              <li key={key} {...optionProps}>
+                <ListItemAvatar sx={{ mr: 2 }}>
+                  <Box sx={{ width: 80, height: 45, borderRadius: 1, overflow: "hidden", backgroundColor: "grey.200" }}>
+                    {result.image ? (
+                      <img src={result.image} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                    ) : (
+                      <Box sx={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100%", color: "grey.500" }}>
+                        {result.name?.charAt(0)}
+                      </Box>
+                    )}
+                  </Box>
+                </ListItemAvatar>
+                <ListItemText
+                  sx={{ overflow: "hidden" }}
+                  primary={
+                    <Box component="span" sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                      <Typography component="span" variant="body2" fontWeight="medium" color="text.primary" noWrap>
+                        {result.name}
+                      </Typography>
+                      <Chip component="span" label={result.type} size="small" variant="outlined" sx={{ fontSize: "0.6rem", height: 18, flexShrink: 0 }} />
+                    </Box>
+                  }
+                  secondary={
+                    <Typography variant="caption" color="text.secondary" component="span" noWrap sx={{ display: "block" }}>
+                      {[
+                        result.type === "study" && result.programName,
+                        result.age,
+                        result.categories,
+                        result.lessonCount ? `${result.lessonCount} lessons` : ""
+                      ].filter(Boolean).join(" • ")}
+                    </Typography>
+                  }
+                />
+              </li>
+            )}
+            renderInput={params => (
+              <TextField
+                {...params}
+                inputRef={inputRef}
+                variant={variant}
+                placeholder={placeholder}
+                autoFocus={autoFocus || expandable}
+                slotProps={{
+                  htmlInput: { ...params.inputProps, "aria-label": "Search curriculum" },
+                  input: {
+                    ...params.InputProps,
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <SearchIcon color="action" />
+                      </InputAdornment>
+                    ),
+                    endAdornment: (
+                      <InputAdornment position="end">
+                        {loading ? (
+                          <CircularProgress size={20} />
+                        ) : query ? (
+                          <IconButton size="small" aria-label="Clear search" onClick={handleClear}>
+                            <ClearIcon fontSize="small" />
+                          </IconButton>
+                        ) : null}
+                      </InputAdornment>
+                    )
+                  }
+                }}
+                sx={{
+                  "& .MuiOutlinedInput-root": {
+                    backgroundColor: "rgba(255, 255, 255, 0.95)",
+                    borderRadius: 2,
+                    ...(expandable && { height: 40 }),
+                    "&:hover": { backgroundColor: "white" },
+                    "&.Mui-focused": { backgroundColor: "white" }
+                  }
+                }}
+              />
+            )}
           />
         </form>
-
-        {showDropdown && (query || results.length > 0) && (
-          <Paper
-            elevation={4}
-            sx={{
-              position: "absolute",
-              top: "100%",
-              left: 0,
-              right: 0,
-              mt: 0.5,
-              maxHeight: 400,
-              overflow: "auto",
-              zIndex: 1300,
-              borderRadius: 2,
-              backgroundColor: "#fff",
-              color: "#000",
-              textShadow: "none",
-              "& *": { textShadow: "none !important" },
-              "& p, & span, & .MuiTypography-root": { color: "#333 !important", textShadow: "none !important" }
-            }}>
-            {results.length > 0 ? (
-              <>
-                <List dense>
-                  {results.map(result => (
-                    <ListItem
-                      key={result.id}
-                      onClick={() => handleResultClick(result)}
-                      sx={{
-                        cursor: "pointer",
-                        "&:hover": { backgroundColor: "action.hover" }
-                      }}>
-                      <ListItemAvatar sx={{ mr: 2 }}>
-                        <Box
-                          sx={{
-                            width: 80,
-                            height: 45,
-                            position: "relative",
-                            borderRadius: 1,
-                            overflow: "hidden",
-                            backgroundColor: "grey.200"
-                          }}>
-                          {result.image ? (
-                            <img
-                              src={result.image}
-                              alt={result.name}
-                              style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                            />
-                          ) : (
-                            <Box sx={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100%", color: "grey.500" }}>
-                              {result.name?.charAt(0)}
-                            </Box>
-                          )}
-                        </Box>
-                      </ListItemAvatar>
-                      <ListItemText
-                        sx={{ overflow: "hidden" }}
-                        primary={
-                          <Box
-                            sx={{
-                              display: "flex",
-                              alignItems: "center",
-                              gap: 1
-                            }}>
-                            <Typography variant="body2" fontWeight="medium" color="text.primary" noWrap sx={{ overflow: "hidden", textOverflow: "ellipsis" }}>
-                              {result.name}
-                            </Typography>
-                            <Chip label={result.type} size="small" variant="outlined" sx={{ fontSize: "0.6rem", height: 18, flexShrink: 0 }} />
-                          </Box>
-                        }
-                        secondary={
-                          <Typography variant="caption" color="text.secondary" component="span" noWrap sx={{ textShadow: "none", display: "block", overflow: "hidden", textOverflow: "ellipsis" }}>
-                            {result.type === "study" && result.programName && <>{result.programName} • </>}
-                            {result.age && <>{result.age} • </>}
-                            {result.categories && <>{result.categories}</>}
-                            {result.lessonCount ? ` • ${result.lessonCount} lessons` : ""}
-                          </Typography>
-                        }
-                      />
-                    </ListItem>
-                  ))}
-                </List>
-                <Box
-                  sx={{
-                    p: 1,
-                    borderTop: 1,
-                    borderColor: "divider",
-                    textAlign: "center"
-                  }}>
-                  <Typography variant="caption" color="primary" sx={{ cursor: "pointer" }} onClick={handleSubmit}>
-                    View all results for &quot;{query}&quot;
-                  </Typography>
-                </Box>
-              </>
-            ) : loading ? (
-              <Box sx={{ p: 2, textAlign: "center" }}>
-                <CircularProgress size={24} />
-                <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
-                  Searching...
-                </Typography>
-              </Box>
-            ) : query.length >= 2 ? (
-              <Box sx={{ p: 2, textAlign: "center" }}>
-                <Typography variant="body2" color="text.secondary">
-                  No results found for &quot;{query}&quot;
-                </Typography>
-              </Box>
-            ) : query.length > 0 ? (
-              <Box sx={{ p: 2, textAlign: "center" }}>
-                <Typography variant="body2" color="text.secondary">
-                  Type at least 2 characters to search
-                </Typography>
-              </Box>
-            ) : null}
-          </Paper>
-        )}
       </Box>
     </ClickAwayListener>
   );
