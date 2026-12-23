@@ -1,13 +1,14 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import React from "react";
 import { Container } from "@mui/material";
 import { ApiHelper, DateHelper } from "@churchapps/apphelper";
 import { Layout } from "@/components/Layout";
+import { loadClassroom } from "@/helpers/classroomLoader";
 import { EnvironmentHelper } from "@/helpers/EnvironmentHelper";
 import { MetaHelper } from "@/helpers/MetaHelper";
-import { ClassroomInterface, ScheduleInterface } from "@/helpers/interfaces";
+import { ScheduleInterface } from "@/helpers/interfaces";
 
 type PageParams = { id: string };
 
@@ -17,7 +18,8 @@ export default async function Classroom({ params }: { params: Promise<PageParams
   EnvironmentHelper.init();
   const loadData = async () => {
     const { id } = await params;
-    const classroom: ClassroomInterface = await ApiHelper.getAnonymous("/classrooms/" + id, "LessonsApi");
+    const classroom = await loadClassroom(ApiHelper.getConfig("LessonsApi")!.url, id);
+    if (!classroom) notFound();
     const schedules: ScheduleInterface[] = await ApiHelper.getAnonymous("/schedules/public/classroom/" + classroom.id, "LessonsApi");
     return { classroom, schedules };
   };

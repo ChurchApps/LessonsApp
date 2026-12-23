@@ -22,4 +22,13 @@ test.describe("Classroom presenter mode", () => {
     ).toBeVisible({ timeout: 30000 });
     await expect(page.getByText(/Creation|Noah'?s Ark/).first()).toBeVisible({ timeout: 15000 });
   });
+
+  test("tells parents when the classroom link is not valid", async ({ page }) => {
+    await page.goto("/classroom/no-such-room");
+    await expect(page.getByRole("heading", { name: "Classroom Not Found" })).toBeVisible({ timeout: 30000 });
+
+    const response = await page.goto("/b1/classroom/no-such-room");
+    expect(response?.status()).toBe(404);
+    await expect(page.getByRole("heading", { name: "Classroom Not Found" })).toBeVisible();
+  });
 });

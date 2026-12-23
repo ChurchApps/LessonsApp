@@ -11,6 +11,7 @@ import { Layout } from "@/components/Layout";
 import { EnvironmentHelper } from "@/helpers";
 import { MetaHelper } from "@/helpers/MetaHelper";
 import { SITE_URL, SeoHelper } from "@/helpers/SeoHelper";
+import { canonicalRedirect, slugPath } from "@/helpers/slugPath";
 import { ProgramInterface, StudyCategoryInterface, StudyInterface } from "@/helpers/interfaces";
 import { CategoriesAndStudies } from "./components/CategoriesAndStudies";
 import { ProgramVideo } from "./components/ProgramVideo";
@@ -47,7 +48,7 @@ const loadSharedData = async (programSlug: string): Promise<LoadDataResult> => {
 };
 
 const getJsonLd = (program: ProgramInterface) => {
-  const url = SITE_URL + "/" + program.slug;
+  const url = SITE_URL + slugPath(program.slug);
   const name = SeoHelper.cleanName(program.name);
   return {
     "@context": "https://schema.org",
@@ -72,7 +73,7 @@ export async function generateMetadata({ params }: { params: Promise<PageParams>
   const program = props.program;
   if (!props.errorMessage && program?.id) {
     const name = SeoHelper.cleanName(program.name);
-    return MetaHelper.getMetaData(name + " - Free Church Curriculum", SeoHelper.programDescription(name, program.age, program.description), program.image, undefined, "/" + program.slug);
+    return MetaHelper.getMetaData(name + " - Free Church Curriculum", SeoHelper.programDescription(name, program.age, program.description), program.image, undefined, slugPath(program.slug));
   }
   return MetaHelper.getMetaData();
 }
@@ -84,7 +85,8 @@ export default async function ProgramPage({ params }: { params: Promise<PagePara
   if (props.errorMessage) throw new Error(props.errorMessage);
   if (!props.program?.id) notFound();
   // The slug lookup is case-insensitive; send /Ark-Preschool to /ark-preschool instead of serving a duplicate.
-  if (props.program.slug && props.program.slug !== programSlug) permanentRedirect("/" + props.program.slug);
+  const redirectPath = props.program.slug && canonicalRedirect([programSlug], [props.program.slug]);
+  if (redirectPath) permanentRedirect(redirectPath);
 
   const { program } = props;
   return (
