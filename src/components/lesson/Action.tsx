@@ -4,14 +4,15 @@ import { AnalyticsHelper } from "@churchapps/apphelper";
 import { MarkdownPreviewLight } from "@churchapps/apphelper/markdown";
 import { FeedActionInterface, FeedFileInterface, UserHelper } from "@/helpers";
 import { logDownload } from "@/helpers/DownloadLogger";
-import { mediaKind } from "@/helpers/lessonPresentation";
+import { countLabel, fileKind, mediaKind, previewFiles } from "@/helpers/lessonPresentation";
 import { ImageModal } from "../ImageModal";
+import { PreviewSteps } from "../PreviewSteps";
 import { VideoModal } from "../VideoModal";
 
 interface Props { action: FeedActionInterface; lessonId: string; }
 
 export function Action(props: Props) {
-  const [showPreview, setShowPreview] = React.useState(false);
+  const [previewIndex, setPreviewIndex] = React.useState<number | null>(null);
 
   let result = <></>;
 
@@ -41,6 +42,10 @@ export function Action(props: Props) {
     case "play": {
       const f = props.action.files?.[0];
       const kind = mediaKind(props.action);
+      const files = previewFiles(props.action);
+      const count = kind === "file" ? "" : countLabel(files);
+      const preview = previewIndex === null ? undefined : files[previewIndex];
+      const steps = files.length > 1 && previewIndex !== null ? <PreviewSteps index={previewIndex} count={files.length} onChange={setPreviewIndex} /> : undefined;
       if (!f || kind === "missing") {
         result = (
         <div className="playAction">
@@ -68,12 +73,12 @@ export function Action(props: Props) {
             rel="noopener noreferrer"
             onClick={e => { if (kind !== "file") { e.preventDefault(); handlePreviewClick(f); } }}
             className="text">
-            {props.action.content}
+            {props.action.content}{count && ` (${count})`}
           </a>
-          {kind === "video" && showPreview && (
-            <VideoModal onClose={() => setShowPreview(false)} url={f.streamUrl || f.url} loopVideo={f.loop} />
+          {fileKind(preview) === "video" && (
+            <VideoModal key={previewIndex} onClose={() => setPreviewIndex(null)} url={preview!.streamUrl || preview!.url} loopVideo={preview!.loop} steps={steps} />
           )}
-          {kind === "image" && showPreview && <ImageModal onClose={() => setShowPreview(false)} url={f.url} />}
+          {fileKind(preview) === "image" && <ImageModal onClose={() => setPreviewIndex(null)} url={preview!.url} steps={steps} />}
         </div>
         );
       }
@@ -100,7 +105,7 @@ export function Action(props: Props) {
       fileName: file.name
     };
     logDownload(download);
-    setShowPreview(true);
+    setPreviewIndex(0);
   };
 
   return result;

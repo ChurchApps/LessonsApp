@@ -6,6 +6,7 @@ import { ApiHelper } from "@churchapps/apphelper";
 import { EnvironmentHelper, FeedVenueInterface, LessonFeedDataInterface } from "@/helpers";
 import { MetaHelper } from "@/helpers/MetaHelper";
 import { SITE_URL, SeoHelper } from "@/helpers/SeoHelper";
+import { canonicalRedirect, decodeSlug, slugPath } from "@/helpers/slugPath";
 import LessonClient from "./components/LessonClient";
 
 type PageParams = { programSlug: string; studySlug: string; lessonSlug: string };
@@ -15,7 +16,8 @@ export const revalidate = 3600;
 export async function generateStaticParams(): Promise<PageParams[]> { return []; }
 
 // Lesson slugs are always lowercase, and the API matches slugs case-insensitively.
-const getCanonicalPath = (venue: FeedVenueInterface, lessonSlug: string) => "/" + venue.programSlug + "/" + venue.studySlug + "/" + lessonSlug.toLowerCase();
+const canonicalLessonSlug = (lessonSlug: string) => decodeSlug(lessonSlug).toLowerCase();
+const getCanonicalPath = (venue: FeedVenueInterface, lessonSlug: string) => slugPath(venue.programSlug, venue.studySlug, canonicalLessonSlug(lessonSlug));
 
 // A lesson with no venues has nothing to show, so it 404s like a missing one.
 const loadData = async (params: PageParams): Promise<{ lessonData?: LessonFeedDataInterface | null; errorMessage: string }> => {
@@ -46,8 +48,8 @@ export async function generateMetadata({ params }: { params: Promise<PageParams>
 }
 
 const getJsonLd = (venue: FeedVenueInterface, lessonSlug: string) => {
-  const programUrl = SITE_URL + "/" + venue.programSlug;
-  const studyUrl = programUrl + "/" + venue.studySlug;
+  const programUrl = SITE_URL + slugPath(venue.programSlug);
+  const studyUrl = SITE_URL + slugPath(venue.programSlug, venue.studySlug);
   const url = SITE_URL + getCanonicalPath(venue, lessonSlug);
   const programName = SeoHelper.cleanName(venue.programName);
   const studyName = SeoHelper.cleanName(venue.studyName);
@@ -83,8 +85,8 @@ export default async function LessonsPage({ params }: { params: Promise<PagePara
   if (!lessonData) notFound();
   const { programSlug, studySlug, lessonSlug } = await params;
   const venue = lessonData.venues[0];
-  const canonicalPath = getCanonicalPath(venue, lessonSlug);
-  if (venue.programSlug && venue.studySlug && canonicalPath !== "/" + programSlug + "/" + studySlug + "/" + lessonSlug) permanentRedirect(canonicalPath);
+  const redirectPath = venue.programSlug && venue.studySlug && canonicalRedirect([programSlug, studySlug, lessonSlug], [venue.programSlug, venue.studySlug, canonicalLessonSlug(lessonSlug)]);
+  if (redirectPath) permanentRedirect(redirectPath);
   return (
     <>
       <LessonClient lessonData={lessonData} />

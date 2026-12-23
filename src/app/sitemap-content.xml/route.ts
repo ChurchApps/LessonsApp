@@ -1,6 +1,7 @@
 import { ApiHelper } from "@churchapps/apphelper";
 import { EnvironmentHelper } from "@/helpers";
 import { LessonInterface, ProgramInterface, StudyInterface } from "@/helpers/interfaces";
+import { slugPath } from "@/helpers/slugPath";
 
 // Programs, studies and lessons come from the database, so next-sitemap's build-time crawl never sees them.
 export const revalidate = 3600;
@@ -18,12 +19,12 @@ export async function GET() {
   const lessons: LessonInterface[] = studyIds.length > 0 ? await ApiHelper.getAnonymous("/lessons/public/studies?ids=" + studyIds.join(","), "LessonsApi") : [];
 
   programs.filter((p) => p.slug).forEach((program) => {
-    const programPath = "/" + program.slug;
+    const programPath = slugPath(program.slug);
     paths.push(programPath);
     studies.filter((s) => s.programId === program.id && s.slug).forEach((study) => {
-      const studyPath = programPath + "/" + study.slug;
+      const studyPath = slugPath(program.slug, study.slug);
       paths.push(studyPath);
-      lessons.filter((l) => l.studyId === study.id && l.slug).forEach((lesson) => paths.push(studyPath + "/" + lesson.slug));
+      lessons.filter((l) => l.studyId === study.id && l.slug).forEach((lesson) => paths.push(slugPath(program.slug, study.slug, lesson.slug)));
     });
   });
 

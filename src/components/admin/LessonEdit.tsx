@@ -5,6 +5,7 @@ import { Alert, Box, Button, FormControl, IconButton, InputLabel, MenuItem, Pape
 import { SlugHelper } from "@churchapps/apphelper";
 import { Controller, useForm } from "react-hook-form";
 import { ApiHelper, LessonInterface, ProgramInterface, StudyInterface } from "@/helpers";
+import { findSlugConflict } from "@/helpers/slugConflict";
 
 const ImageEditor = dynamic(() => import("./ImageEditor").then(mod => ({ default: mod.ImageEditor })), { loading: () => <div>Loading image editor...</div> });
 
@@ -17,6 +18,8 @@ const LessonEdit = React.memo((props: Props) => {
   const [program, setProgram] = useState<ProgramInterface>({});
   const [showImageEditor, setShowImageEditor] = useState<boolean>(false);
   const [error, setError] = useState("");
+  const [slugWarning, setSlugWarning] = useState("");
+  const [warnedSlug, setWarnedSlug] = useState("");
   const [checked, setChecked] = useState<boolean>();
   const [slugCheckError, setSlugCheckError] = useState(false);
 
@@ -62,6 +65,16 @@ const LessonEdit = React.memo((props: Props) => {
     };
     setError("");
     try {
+      // Warn once per slug; saving again keeps it, so a record that already shares a slug can still be edited.
+      if (l.slug && l.slug !== warnedSlug) {
+        const conflict = findSlugConflict(l, await ApiHelper.get("/lessons/study/" + l.studyId, "LessonsApi"));
+        if (conflict) {
+          setWarnedSlug(l.slug);
+          setSlugWarning(`Another lesson (${conflict.name || "unnamed"}) already uses this URL slug, so only one of them can be opened from its link. Change the slug, or press Save again to keep it.`);
+          return;
+        }
+      }
+      setSlugWarning("");
       const data: LessonInterface[] = await ApiHelper.post("/lessons", [l], "LessonsApi");
       props.updatedCallback(data[0]);
     } catch (err) { setError((err instanceof Error ? err.message : "") || "Unable to save."); }
@@ -86,6 +99,8 @@ const LessonEdit = React.memo((props: Props) => {
 
   useEffect(() => {
     if (props.lesson) {
+      setSlugWarning("");
+      setWarnedSlug("");
       reset({
         name: props.lesson.name || "",
         title: props.lesson.title || "",
@@ -199,6 +214,7 @@ const LessonEdit = React.memo((props: Props) => {
           </Stack>
         </Box>
 
+        {slugWarning && <Alert severity="warning" sx={{ mx: 3, mb: 2 }}>{slugWarning}</Alert>}
         <Box sx={{ p: 2, borderTop: "1px solid var(--admin-border)", backgroundColor: "var(--admin-bg)", display: "flex", justifyContent: "flex-end", gap: 1 }}>
           <Button size="small" startIcon={<SaveIcon />} onClick={handleSubmit(onValid)} disabled={formState.isSubmitting} variant="contained" sx={{ backgroundColor: "var(--c1)", "&:hover": { backgroundColor: "var(--c1d1)" } }}>Save</Button>
           <Button size="small" startIcon={<CancelIcon />} onClick={handleCancel} variant="outlined" sx={{ color: "var(--c1d2)", borderColor: "var(--c1d2)" }}>Cancel</Button>

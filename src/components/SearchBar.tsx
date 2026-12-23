@@ -5,7 +5,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import ClearIcon from "@mui/icons-material/Clear";
 import SearchIcon from "@mui/icons-material/Search";
 import { Box, Chip, CircularProgress, ClickAwayListener, IconButton, InputAdornment, List, ListItem, ListItemAvatar, ListItemText, Paper, TextField, Typography } from "@mui/material";
-import { SearchResult } from "@/helpers/SearchHelper";
+import { resultLink } from "@/app/search/resultLink";
+import type { SearchResult } from "@/helpers/SearchHelper";
 
 interface Props {
   placeholder?: string;
@@ -66,13 +67,7 @@ export function SearchBar({ placeholder = "Search curriculum (e.g., 'peace', 'ad
     setShowDropdown(false);
     setQuery("");
 
-    if (result.type === "program") {
-      router.push(`/${result.programSlug}`);
-    } else if (result.type === "lesson") {
-      router.push(`/${result.programSlug}/${result.studySlug}/${result.lessonSlug}`);
-    } else {
-      router.push(`/${result.programSlug}/${result.studySlug}`);
-    }
+    router.push(resultLink(result));
   };
 
   const handleClear = () => {

@@ -2,7 +2,7 @@ import Image from "next/image";
 import React from "react";
 import { Button, Dialog, DialogActions, DialogContent, DialogTitle } from "@mui/material";
 
-interface Props { onClose: () => void; url?: string; }
+interface Props { onClose: () => void; url?: string; steps?: React.ReactNode; }
 
 export const ImageModal: React.FC<Props> = (props: Props) => {
   const getImageElement = () => {
@@ -27,6 +27,7 @@ export const ImageModal: React.FC<Props> = (props: Props) => {
           <div style={{ minWidth: 500 }}>{getImageElement()}</div>
         </DialogContent>
         <DialogActions sx={{ paddingX: "16px", paddingBottom: "12px" }}>
+          {props.steps}
           <Button variant="outlined" onClick={props.onClose}>
             Close
           </Button>
