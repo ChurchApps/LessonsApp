@@ -62,8 +62,8 @@ const faqs = [
 ];
 
 export async function generateMetadata(): Promise<Metadata> {
-  const description = "Frequently asked questions about Lessons.church - free church curriculum for children, youth, and adults. Learn about our features, pricing (free!), and how to get started.";
-  return MetaHelper.getMetaData("FAQ - Lessons.church", description, undefined, undefined, "/faq");
+  const description = "Learn which Bible lessons fit your age group, how to download teaching materials and how to play Sunday school videos offline with FreePlay.";
+  return MetaHelper.getMetaData("Free Church Curriculum FAQ | Lessons.church", description, undefined, undefined, "/faq");
 }
 
 export default function FAQPage() {
@@ -78,7 +78,7 @@ export default function FAQPage() {
   };
 
   return (
-    <Layout pageTitle="FAQ - Lessons.church" metaDescription="Frequently asked questions about Lessons.church free church curriculum">
+    <Layout pageTitle="Free Church Curriculum FAQ | Lessons.church" metaDescription="Frequently asked questions about Lessons.church free church curriculum">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}

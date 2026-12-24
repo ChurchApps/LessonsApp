@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { slugPath } from "@/helpers/slugPath";
 import React from "react";
 import { Container, Grid } from "@mui/material";
 import { ArrayHelper } from "@churchapps/apphelper";
@@ -16,7 +17,7 @@ const Programs = React.memo((props: Props) => {
     const result: React.JSX.Element[] = [];
     for (let i = 0; i < 6; i++) {
       const link = studies.length > i ? (
-            <Link href={"/" + program.slug + "/" + studies[i].slug}>
+            <Link href={slugPath(program.slug, studies[i].slug)}>
               <Image
                 src={studies[i].image ?? "/not-found"}
                 alt={studies[i].name}
@@ -36,7 +37,7 @@ const Programs = React.memo((props: Props) => {
   }, [props.studies]);
 
   const getProgramDiv = React.useCallback((program: ProgramInterface) => {
-    const url = "/" + program.slug + "/";
+    const url = slugPath(program.slug);
     return (
       <div
         key={program.slug}
@@ -51,7 +52,7 @@ const Programs = React.memo((props: Props) => {
                 <h2>{program.name}</h2>
                 <p style={{ width: "67%" }}>{program.shortDescription}</p>
                 <Link href={url} className="cta">
-                    Learn More
+                    Explore {program.name}
                 </Link>
               </Grid>
             </Grid>

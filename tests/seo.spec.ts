@@ -25,6 +25,10 @@ test.describe("SEO", () => {
   test("home page canonical stays on the root", async ({ request }) => {
     const html = await (await request.get("/")).text();
     expect(linkHref(html, "canonical")).toEqual([SITE]);
+    const catalog = jsonLd(html).find(node => node["@type"] === "CollectionPage");
+    expect(catalog.mainEntity.itemListElement).toContainEqual(expect.objectContaining({ url: SITE + programPath }));
+    expect(html).toContain(`href="${programPath}"`);
+    expect(metaContent(html, "og:image")).toEqual([SITE + "/images/og-image.png"]);
   });
 
   for (const [label, parent] of [["program", ""], ["study", programPath], ["lesson", studyPath]]) {

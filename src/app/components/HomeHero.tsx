@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { slugPath } from "@/helpers/slugPath";
 import { Container } from "@mui/material";
 import type { ProgramInterface, StudyInterface } from "@/helpers/interfaces";
 import styles from "@/components/curriculum.module.css";
@@ -37,7 +38,7 @@ export function HomeHero({ programs, studies }: Props) {
           <h2>Featured studies</h2>
           <div className={styles.cards}>
             {featured.map(({ program, study }) => (
-              <Link key={study.id} href={`/${program.slug}/${study.slug}`}>
+              <Link key={study.id} href={slugPath(program.slug, study.slug)}>
                 <Image src={study.image!} width={480} height={270} sizes="(max-width: 800px) 48vw, (max-width: 1866px) 22vw, 404px" alt="" />
                 <strong>{study.name}</strong>
                 <span>{program.name}</span>
