@@ -7,10 +7,8 @@ import { HomeConnect } from "../../components/HomeConnect";
 import { Videos } from "./components/videos";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const description = "Church budgets prohibit teaching the word of God in the most effective way possible. We provide high quality content to churches completely free of charge, thanks to our generous partners.";
-  const ogDescription = "We provide high quality content to churches completely free of charge, thanks to our generous partners.";
-  const pageImage = "https://lessons.church/images/og-image.png";
-  return MetaHelper.getMetaData("The Ark Church Children's Curriculum", description, pageImage, ogDescription, "/landing/ark");
+  const description = "Explore free Ark Kids Bible lessons for preschool and elementary Sunday school. Preview videos and learn how to plan lessons and play them on your classroom TV.";
+  return MetaHelper.getMetaData("Ark Kids | Free Children’s Church Curriculum", description, undefined, undefined, "/landing/ark");
 }
 
 export default async function ArkHome() {
@@ -18,8 +16,8 @@ export default async function ArkHome() {
     <Layout>
       <div id="hero" className="arkHero">
         <Container fixed>
-          <h1>Children's Ministry Can be Complicated</h1>
-          <h2 style={{ color: "#24b8ff", marginBottom: "2rem" }}>We Want to Make it Easy</h2>
+          <h1>Free Ark Kids Curriculum</h1>
+          <h2 style={{ color: "#24b8ff", marginBottom: "2rem" }}>Bible lessons for preschool and elementary classes</h2>
           <div style={{ textAlign: "center" }}>
             <h3 style={{ marginBottom: "1rem" }}>High Quality Video Curriculum</h3>
             <h3 style={{ marginBottom: "1rem" }}>All-in-One Technology Solution</h3>
