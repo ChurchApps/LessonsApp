@@ -9,7 +9,8 @@ import { HomeConnect } from "@/app/components/HomeConnect";
 import { HomeHero } from "@/app/components/HomeHero";
 import { HomeTestimonials } from "@/app/components/HomeTestimonials";
 import { Programs } from "@/app/components/Programs";
-import Error from "@/components/Error";
+import { SITE_URL, WEBSITE_ID, SeoHelper } from "@/helpers/SeoHelper";
+import { slugPath } from "@/helpers/slugPath";
 import { Layout } from "@/components/Layout";
 import { EnvironmentHelper } from "@/helpers/EnvironmentHelper";
 import { MetaHelper } from "@/helpers/MetaHelper";
@@ -40,18 +41,37 @@ export async function generateMetadata(): Promise<Metadata> { return MetaHelper.
 export default async function Home() {
   const { programs, studies, stats, errorMessage } = await loadSharedData();
 
-  if (errorMessage) return <Error message={errorMessage} />;
+  // Let Next retry a failed load instead of caching an error as the homepage.
+  if (errorMessage) throw new Error(errorMessage);
+
+  const catalog = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Free Sunday School Lessons and Church Curriculum",
+    url: SITE_URL + "/",
+    isPartOf: { "@id": WEBSITE_ID },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: programs.filter(p => p.slug && p.name).map((program, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: SeoHelper.cleanName(program.name),
+        url: SITE_URL + slugPath(program.slug)
+      }))
+    }
+  };
 
   // The hero background is the desktop LCP element; CSS backgrounds are otherwise discovered late.
   preload("/images/home/home-hero.webp", { as: "image", fetchPriority: "high" });
 
   return (
     <Layout withoutNavbar>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: SeoHelper.jsonLd(catalog) }} />
       <HomeHero programs={programs} studies={studies} />
       <HomeConnect />
       <Container sx={{ textAlign: "center", py: 4 }}>
-        <p>We believe that limited church budgets should never stand in the way of teaching both children and adults
-          the word of God in the most effective way possible.</p>
+        <p>Find free Sunday school lessons for preschool and elementary classes, youth group studies and adult Bible studies.
+          Choose a program below to explore its videos, leader guides and printable activities.</p>
         {stats && <Stats stats={stats} />}
       </Container>
       <HomeAbout />
