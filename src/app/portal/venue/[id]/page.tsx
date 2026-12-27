@@ -80,7 +80,8 @@ export default function Venue() {
       setVenue(v);
       ApiHelper.get("/lessons/public/" + v.lessonId, "LessonsApi").then((data: LessonInterface) => {
         setLesson(data);
-        ApiHelper.get("/studies/public/" + data.studyId, "LessonsApi").then((d: StudyInterface) => { setStudy(d); });
+        // A lesson that is no longer public comes back empty.
+        if (data?.studyId) ApiHelper.get("/studies/public/" + data.studyId, "LessonsApi").then((d: StudyInterface) => { setStudy(d); });
       });
       ApiHelper.get("/sections/public/venue/" + v.id, "LessonsApi").then((data: SectionInterface[]) => { setSections(data); });
       ApiHelper.get("/roles/public/lesson/" + v.lessonId, "LessonsApi").then((data: RoleInterface[]) => { setRoles(data); });
