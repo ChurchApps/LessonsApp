@@ -25,6 +25,8 @@ const PHRASE_FACTOR = 2;
 const VERSE_MATCH = 10;
 const CHAPTER_MATCH = 5;
 const NAME_REF_FACTOR = 1.5;
+// Each word and reference is compared with every document, so a pasted page of text would tie up the server.
+const MAX_QUERY_LENGTH = 200;
 
 const STOP_WORDS = new Set([
   "a", "an", "and", "at", "by", "for", "from", "in", "is", "of", "on", "or", "the", "to", "with"
@@ -94,6 +96,7 @@ function scoreWords(doc: SearchDocument, terms: string[]): { score: number; matc
 
 // Documents matching the query, best first. `ignore` is a word already applied as a filter, such as an age.
 export function rankDocuments<T extends SearchDocument>(docs: T[], query: string, ignore = ""): (T & { score: number })[] {
+  query = query.slice(0, MAX_QUERY_LENGTH);
   const rank = (score: (doc: SearchDocument) => number) => docs
     .map(doc => ({ ...doc, score: score(doc) * (TYPE_BOOST[doc.type] || 1) }))
     .filter(doc => doc.score > 0)
