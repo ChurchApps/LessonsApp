@@ -54,4 +54,9 @@ describe("rankDocuments", () => {
     assert.deepEqual(search("prodigal zebra"), ["prodigal"]);
     assert.deepEqual(search("zebra"), []);
   });
+
+  it("reads only the first 200 characters of a query", () => {
+    assert.deepEqual(search("zzz ".repeat(10) + "prodigal"), ["prodigal"]);
+    assert.deepEqual(search("zzz ".repeat(50) + "prodigal"), []);
+  });
 });
